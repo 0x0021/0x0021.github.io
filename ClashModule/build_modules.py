@@ -92,7 +92,7 @@ def fetch_qingr_lists():
         api = f"https://api.github.com/repos/{SRC_REPO}/git/trees/main?recursive=1"
         req = urllib.request.Request(
             api,
-            headers={"User-Agent": "ClashModule-Builder",
+            headers={"User-Agent": "Loon/2.8.3",
                      "Accept": "application/vnd.github+json"},
         )
         with urllib.request.urlopen(req, timeout=30) as r:

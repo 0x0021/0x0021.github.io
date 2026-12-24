@@ -20,7 +20,6 @@
 :root {
   color-scheme: dark;
   --bg: #15171c;
-  --bg-sunken: #101216;
   --glow-1: rgba(16, 168, 112, .22);
   --glow-2: rgba(10, 132, 255, .18);
   --glow-3: rgba(124, 92, 220, .14);
@@ -38,23 +37,19 @@
   --accent-2: #34d399;
   --accent-dim: rgba(16, 185, 129, .14);
   --blue: #0a84ff;
-  --blue-dim: rgba(10, 132, 255, .14);
-  --warn: #ff9f0a;
-  --danger: #ff453a;
   --shadow-sm: 0 1px 2px rgba(0,0,0,.16), 0 2px 8px rgba(0,0,0,.10);
   --shadow: 0 2px 8px rgba(0,0,0,.18), 0 14px 34px rgba(0,0,0,.22);
   --shadow-lg: 0 8px 24px rgba(0,0,0,.24), 0 32px 72px rgba(0,0,0,.32);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
           "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --r-sm: 10px; --r: 16px; --r-lg: 22px;
+  --r: 16px; --r-lg: 22px;
   --maxw: 1140px;
   --ease: cubic-bezier(.22,.61,.36,1);
 }
 [data-theme="light"] {
   color-scheme: light;
   --bg: #eceef2;
-  --bg-sunken: #e2e6ec;
   --glow-1: rgba(16, 168, 112, .24);
   --glow-2: rgba(90, 150, 240, .30);
   --glow-3: rgba(168, 132, 226, .22);
@@ -72,9 +67,6 @@
   --accent-2: #00b87b;
   --accent-dim: rgba(0, 158, 104, .11);
   --blue: #0071e3;
-  --blue-dim: rgba(0, 113, 227, .10);
-  --warn: #b25e09;
-  --danger: #d70015;
   --shadow-sm: 0 1px 2px rgba(20,28,44,.06), 0 2px 8px rgba(20,28,44,.05);
   --shadow: 0 2px 8px rgba(20,28,44,.07), 0 14px 34px rgba(20,28,44,.09);
   --shadow-lg: 0 8px 24px rgba(20,28,44,.10), 0 32px 72px rgba(20,28,44,.14);
@@ -128,12 +120,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .nav-links a:hover, .nav-links button:hover { color: var(--ink); background: var(--surface-hi); }
 .nav-links .nav-cta {
-  color: var(--on-accent, #fff); background: var(--accent); border-color: transparent;
+  color: #fff; background: var(--accent); border-color: transparent;
   font-weight: 600; margin-left: 4px;
 }
 .nav-links .nav-cta:hover { background: var(--accent-2); color: #fff; transform: translateY(-1px); }
 .theme-toggle { font-size: 16px !important; line-height: 1; }
-.menu-btn { display: none; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -190,7 +181,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.03) 40%, rgba(0,0,0,.24));
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-lg), var(--inset-hi);
-  transition: transform .35s var(--ease);
 }
 .device-screen {
   border-radius: 30px; overflow: hidden; background: #eef5f2; position: relative;
@@ -219,82 +209,30 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 600;
 }
 
-/* ---------- Section scaffold ---------- */
-.section { padding: 72px 0; }
+/* ---------- Section ---------- */
+.section { padding: 64px 0; }
 .section + .section { border-top: 1px solid var(--line); }
-.sec-head { margin-bottom: 34px; }
-.sec-no { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .08em; }
-.sec-head h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.03em; line-height: 1.25; margin: 6px 0 8px; }
-.sec-head p { color: var(--ink-2); max-width: 660px; font-size: 15px; }
+.sec-head { margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.03em; line-height: 1.25; }
+.sec-head p { margin-top: 8px; color: var(--ink-2); font-size: 14.5px; }
 
-/* ---------- Feature grid ---------- */
-.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+/* ---------- Features ---------- */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .card {
-  padding: 24px; border-radius: var(--r-lg); background: var(--surface);
+  padding: 22px; border-radius: var(--r-lg); background: var(--surface);
   border: 1px solid var(--line); box-shadow: var(--shadow-sm), var(--inset-hi);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   transition: transform .28s var(--ease), background .28s, box-shadow .28s;
 }
 .card:hover { transform: translateY(-3px); background: var(--surface-hi); box-shadow: var(--shadow); }
 .f-icon {
-  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-  background: var(--accent-dim); color: var(--accent); margin-bottom: 16px;
+  width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--accent-dim); color: var(--accent); margin-bottom: 14px;
   border: 1px solid var(--line);
 }
-.f-icon svg { width: 20px; height: 20px; }
-.card h3 { font-size: 16px; font-weight: 650; margin-bottom: 7px; letter-spacing: -.01em; }
-.card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.72; }
-.card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.chip {
-  font-size: 11px; padding: 3px 9px; border-radius: 999px; color: var(--ink-2);
-  background: var(--surface-hi); border: 1px solid var(--line); font-family: var(--mono);
-}
-
-/* ---------- Architecture ---------- */
-.arch {
-  padding: 30px; border-radius: var(--r-lg); background: var(--surface);
-  border: 1px solid var(--line); box-shadow: var(--shadow), var(--inset-hi);
-}
-.arch-flow { display: grid; grid-template-columns: 1fr 62px 1.6fr; gap: 14px; align-items: center; }
-.arch-col { display: flex; flex-direction: column; gap: 10px; }
-.arch-label { font-size: 11px; font-family: var(--mono); color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
-.arch-node {
-  padding: 14px 16px; border-radius: var(--r); background: var(--surface-solid);
-  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-}
-.arch-node b { display: block; font-size: 14px; font-weight: 650; }
-.arch-node span { font-size: 12px; color: var(--ink-3); }
-.arch-node.hl { border-color: var(--accent); background: var(--accent-dim); }
-.arch-node.hl b { color: var(--accent); }
-.arch-arrow { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--accent); }
-.arch-arrow svg { width: 26px; height: 26px; }
-.arch-arrow small { font-family: var(--mono); font-size: 10px; color: var(--ink-3); white-space: nowrap; text-align: center; }
-.arch-inner {
-  padding: 18px; border-radius: var(--r-lg); background: var(--bg-sunken);
-  border: 1px dashed var(--line-strong); display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-}
-.arch-inner .arch-node { background: var(--surface); }
-.arch-foot {
-  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding-top: 18px;
-  border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3);
-}
-.arch-foot span { display: inline-flex; align-items: center; gap: 6px; }
-.arch-foot svg { width: 14px; height: 14px; color: var(--accent); }
-
-/* ---------- Model table ---------- */
-.table-wrap {
-  border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm), var(--inset-hi); overflow: hidden;
-}
-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); }
-th { font-size: 11.5px; color: var(--ink-3); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; background: var(--surface-hi); }
-tr:last-child td { border-bottom: 0; }
-tbody tr:hover { background: var(--surface-hi); }
-td .model-name { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
-td small { color: var(--ink-3); font-size: 11.5px; }
-.vendor { display: inline-block; font-size: 10.5px; font-weight: 650; padding: 2px 7px; border-radius: 6px; background: var(--accent-dim); color: var(--accent); margin-right: 6px; }
-.note { margin-top: 14px; font-size: 12.5px; color: var(--ink-3); }
+.f-icon svg { width: 19px; height: 19px; }
+.card h3 { font-size: 15px; font-weight: 650; margin-bottom: 6px; letter-spacing: -.01em; }
+.card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; text-wrap: pretty; }
 
 /* ---------- Quick start ---------- */
 .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -314,68 +252,22 @@ td small { color: var(--ink-3); font-size: 11.5px; }
 .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
 pre {
   padding: 18px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px;
-  line-height: 1.8; color: var(--ink-2);
+  line-height: 1.85; color: var(--ink-2);
 }
 pre .c { color: var(--ink-3); }
-pre .k { color: var(--accent); }
-pre .s { color: var(--blue); }
 
-/* ---------- Screenshots ---------- */
-.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.gallery figure {
-  border-radius: var(--r); overflow: hidden; background: var(--surface);
-  border: 1px solid var(--line); box-shadow: var(--shadow-sm); cursor: zoom-in;
-  transition: transform .28s var(--ease), box-shadow .28s;
-}
-.gallery figure:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.gallery img { width: 100%; height: 220px; object-fit: cover; object-position: top center; background: #eef5f2; }
-.gallery figcaption { padding: 10px 12px; font-size: 12px; color: var(--ink-2); border-top: 1px solid var(--line); }
-.gallery figcaption b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 1px; }
-
-/* ---------- Safety ---------- */
-.safety { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.safety-card { padding: 24px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm), var(--inset-hi); }
-.safety-card h3 { font-size: 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-.safety-card h3 svg { width: 18px; height: 18px; }
-.safety-card.ok h3 { color: var(--accent); }
-.safety-card.no h3 { color: var(--warn); }
-.safety-card ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-.safety-card li { font-size: 13.5px; color: var(--ink-2); padding-left: 18px; position: relative; }
-.safety-card li::before {
-  content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent);
-}
-.safety-card.no li::before { background: var(--warn); }
-
-/* ---------- CTA & Footer ---------- */
-.cta-band {
-  padding: 44px; border-radius: var(--r-lg); text-align: center;
-  background: linear-gradient(135deg, var(--accent-dim), var(--blue-dim));
-  border: 1px solid var(--line-strong); box-shadow: var(--shadow), var(--inset-hi);
-}
-.cta-band h2 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -.03em; margin-bottom: 10px; }
-.cta-band p { color: var(--ink-2); margin-bottom: 24px; font-size: 14.5px; }
-footer { padding: 36px 0 48px; border-top: 1px solid var(--line); margin-top: 40px; }
+/* ---------- Footer ---------- */
+footer { padding: 32px 0 44px; border-top: 1px solid var(--line); }
 .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--ink-3); }
 .foot-inner a:hover { color: var(--accent); }
 
-/* ---------- Reveal & Lightbox ---------- */
+/* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   * { animation-duration: .001ms !important; }
-}
-.lightbox {
-  position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 24px;
-  background: rgba(8, 10, 14, .82); backdrop-filter: blur(12px);
-}
-.lightbox.open { display: grid; }
-.lightbox img { max-width: min(92vw, 900px); max-height: 88vh; object-fit: contain; border-radius: 18px; box-shadow: var(--shadow-lg); background: #eef5f2; }
-.lightbox button {
-  position: absolute; top: 20px; right: 24px; width: 38px; height: 38px; border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.1); color: #fff; font-size: 20px;
 }
 
 /* ---------- Responsive ---------- */
@@ -385,21 +277,14 @@ footer { padding: 36px 0 48px; border-top: 1px solid var(--line); margin-top: 40
   .showcase { order: -1; }
   .device { width: min(100%, 290px); }
   .features { grid-template-columns: repeat(2, 1fr); }
-  .arch-flow { grid-template-columns: 1fr; }
-  .arch-arrow { transform: rotate(90deg); margin: 2px 0; }
-  .arch-arrow small { transform: rotate(-90deg); }
-  .gallery { grid-template-columns: repeat(2, 1fr); }
   .nav-links a:not(.nav-cta):not(.theme-toggle) { display: none; }
 }
 @media (max-width: 640px) {
   .wrap, .nav-inner { width: min(100% - 32px, var(--maxw)); }
   .hero-stats { grid-template-columns: repeat(2, 1fr); }
-  .features, .code-grid, .safety, .arch-inner { grid-template-columns: 1fr; }
+  .features, .code-grid { grid-template-columns: 1fr; }
   .hero-cta .btn { flex: 1; }
-  .section { padding: 54px 0; }
-  .cta-band { padding: 30px 20px; }
-  .table-wrap { overflow-x: auto; }
-  table { min-width: 520px; }
+  .section { padding: 48px 0; }
 }
 </style>
 </head>
@@ -419,10 +304,7 @@ footer { padding: 36px 0 48px; border-top: 1px solid var(--line); margin-top: 40
     </a>
     <div class="nav-links">
       <a href="#features">特性</a>
-      <a href="#architecture">架构</a>
-      <a href="#models">模型</a>
       <a href="#start">快速开始</a>
-      <a href="#screenshots">界面</a>
       <a class="nav-cta" href="https://github.com/0x0021/kun-ai-server" target="_blank" rel="noopener">GitHub ↗</a>
       <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题" title="切换主题">◐</button>
     </div>
@@ -437,10 +319,8 @@ footer { padding: 36px 0 48px; border-top: 1px solid var(--line); margin-top: 40
         <div class="eyebrow"><span class="dot"></span> Open Source · MIT · v1.1.0</div>
         <h1>把 Android 手机，<br />变成 <span class="grad">7×24 小时的<br />私有 AI 推理节点</span></h1>
         <p class="hero-lead">
-          <strong>Kun AI Server</strong> 是基于 Termux + llama.cpp + GGUF 的边缘推理服务器，
-          向局域网提供 OpenAI 兼容的 <span class="mono">/v1</span> 接口。
-          <strong>无需刷机、不解锁 Bootloader、不改分区、不关 SELinux</strong>，
-          插上电源就是一台常驻的本地大模型主机。
+          <strong>Kun AI Server</strong> 用 Termux + llama.cpp + GGUF，在局域网里提供 OpenAI 兼容的
+          <span class="mono">/v1</span> 接口。不刷机、不解 BL、不改分区、不关 SELinux，插电即用。
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://github.com/0x0021/kun-ai-server" target="_blank" rel="noopener">
@@ -448,7 +328,6 @@ footer { padding: 36px 0 48px; border-top: 1px solid var(--line); margin-top: 40
             查看开源仓库
           </a>
           <a class="btn" href="#start">快速开始 ↓</a>
-          <a class="btn" href="#screenshots">管理 App 界面</a>
         </div>
         <div class="hero-stats">
           <div class="stat"><b>3 种</b><span>Vulkan / OpenCL / CPU</span></div>
@@ -478,127 +357,30 @@ footer { padding: 36px 0 48px; border-top: 1px solid var(--line); margin-top: 40
   <section class="section" id="features">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-no">01 / FEATURES</span>
-        <h2>一台手机，该有的能力一样不少</h2>
-        <p>从推理后端、常驻保活到原生管理 App，围绕「插电即用、长期在线」重新设计每一层。</p>
+        <h2>该有的能力，一样不少</h2>
       </div>
       <div class="features">
         <article class="card reveal">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
           <h3>三种推理后端，一键切换</h3>
-          <p>Turnip Vulkan 直接在骁龙 Adreno 上加速（免 root），OpenCL 追求更长上下文，纯 CPU 兜底兼容。切换即重启，状态页实时反馈。</p>
-          <div class="tags"><span class="chip">Turnip Vulkan</span><span class="chip">OpenCL</span><span class="chip">CPU</span></div>
+          <p>Turnip Vulkan 免 root 加速，OpenCL 与纯 CPU 兜底，切换即重启。</p>
         </article>
         <article class="card reveal">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></div>
-          <h3>7×24 小时常驻在线</h3>
-          <p>看门狗每 30 秒自检自愈，息屏保活三道保险（禁 Wi-Fi 挂起 / 关 Doze / WakeLock），APatch root 开机自启。以 root 常驻，抵御厂商后台清理。</p>
-          <div class="tags"><span class="chip">watchdog</span><span class="chip">keepalive</span><span class="chip">boot</span></div>
+          <h3>7×24 常驻在线</h3>
+          <p>看门狗 30 秒自检自愈，息屏保活 + 开机自启，root 常驻抗后台清理。</p>
         </article>
         <article class="card reveal">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="2" fill="currentColor" stroke="none"/></svg></div>
           <h3>多厂商模型目录</h3>
-          <p>内置 Qwen / Llama / Gemma / DeepSeek / Phi / SmolLM 等 0.6B~9B 的 Q4_K_M GGUF，按体积升序选配，ModelScope 与 HF 双源、断点续传、SHA256 校验。</p>
-          <div class="tags"><span class="chip">GGUF</span><span class="chip">SHA256</span><span class="chip">断点续传</span></div>
-        </article>
-        <article class="card reveal">
-          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
-          <h3>OpenAI 兼容 API</h3>
-          <p>标准 <span class="mono">/v1/chat/completions</span> 与 <span class="mono">/v1/models</span>，Bearer 鉴权。Cherry Studio、Open WebUI 或任意 OpenAI SDK 改个 Base URL 直接接入。</p>
-          <div class="tags"><span class="chip">/v1</span><span class="chip">Bearer Auth</span><span class="chip">SSE Stream</span></div>
+          <p>Qwen / Llama / Gemma / DeepSeek / Phi / SmolLM，0.6B~9B，断点续传 + SHA256。</p>
         </article>
         <article class="card reveal">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 5h4M10 19h4"/><rect x="9" y="8" width="6" height="8" rx="1"/></svg></div>
-          <h3>产品级原生管理 App</h3>
-          <p>Kotlin + Jetpack Compose / Material 3。状态、日志、参数、API 测试、模型管理五Tab；亮/暗/跟随系统主题与多套配色，横竖屏自适应，逐级返回栈。</p>
-          <div class="tags"><span class="chip">Compose</span><span class="chip">Material 3</span><span class="chip">横竖屏</span></div>
-        </article>
-        <article class="card reveal">
-          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3>清晰的安全边界</h3>
-          <p>仅监听局域网，API Key 只存在手机本地且 App 内默认掩码显示、从不写日志；不刷机、不解 BL、不改 vendor、不关 SELinux，不伪造 GPU 结果。</p>
-          <div class="tags"><span class="chip">LAN Only</span><span class="chip">Local Key</span><span class="chip">MIT</span></div>
+          <h3>原生管理 App</h3>
+          <p>状态 / 日志 / 参数 / API 测试 / 模型管理，亮暗主题，横竖屏适配。</p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- Architecture -->
-  <section class="section" id="architecture">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-no">02 / ARCHITECTURE</span>
-        <h2>数据全程留在你的局域网</h2>
-        <p>从客户端请求到 GGUF 推理，链路透明可控，没有任何外部中转。</p>
-      </div>
-      <div class="arch reveal">
-        <div class="arch-flow">
-          <div class="arch-col">
-            <div class="arch-label">LAN Clients</div>
-            <div class="arch-node"><b>Cherry Studio / Open WebUI</b><span>桌面与浏览器对话客户端</span></div>
-            <div class="arch-node"><b>OpenAI SDK / curl</b><span>脚本与自动化集成</span></div>
-            <div class="arch-node"><b>Kun AI Server App</b><span>手机上的状态与模型管理</span></div>
-          </div>
-          <div class="arch-arrow" aria-hidden="true">
-            <small>HTTP :8080</small>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <small>/v1 + Bearer</small>
-          </div>
-          <div>
-            <div class="arch-label" style="margin-bottom:8px">Android Device · Termux + Root Service</div>
-            <div class="arch-inner">
-              <div class="arch-node hl"><b>llama-server</b><span>OpenAI 兼容 /v1 · KV cache 复用</span></div>
-              <div class="arch-node"><b>GGUF 模型</b><span>Q4_K_M · 0.6B ~ 9B</span></div>
-              <div class="arch-node"><b>watchdog + keepalive</b><span>自检自愈 · 息屏保活 · 开机自启</span></div>
-              <div class="arch-node"><b>推理后端</b><span>Turnip Vulkan / OpenCL / CPU</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="arch-foot">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>root 常驻，抗厂商后台清理</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>cache_prompt 多轮上下文复用</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>密钥仅存本地，不写入日志</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Models -->
-  <section class="section" id="models">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-no">03 / MODEL CATALOG</span>
-        <h2>按设备内存，挑一个跑得动的模型</h2>
-        <p>目录按体积升序排列，App 内可一键下载、校验、切换，自动同步模型 ID 与上下文配置。</p>
-      </div>
-      <div class="table-wrap reveal">
-        <table>
-          <thead><tr><th>档位</th><th>代表模型（Q4_K_M）</th><th>体积</th><th>适用设备</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><span class="vendor">轻量</span></td>
-              <td><span class="model-name">Qwen3-0.6B · gemma-3-1b · Llama-3.2-1B · DeepSeek-R1-Distill-1.5B</span></td>
-              <td>~0.4–1.1 GB</td><td>低内存设备 / 功能尝鲜</td>
-            </tr>
-            <tr>
-              <td><span class="vendor">主流</span></td>
-              <td><span class="model-name">Qwen3-1.7B · Qwen3.5-2B · SmolLM3-3B · Llama-3.2-3B</span></td>
-              <td>~1.1–2.0 GB</td><td>6–8 GB RAM 日常对话</td>
-            </tr>
-            <tr>
-              <td><span class="vendor">均衡</span></td>
-              <td><span class="model-name">gemma-3-4b · Phi-4-mini · Qwen3-4B · Qwen3.5-4B</span></td>
-              <td>~2.4–2.7 GB</td><td>≥ 10 GB RAM，推荐主力</td>
-            </tr>
-            <tr>
-              <td><span class="vendor">高配</span></td>
-              <td><span class="model-name">Qwen3-8B · Qwen3.5-9B</span></td>
-              <td>~4.9–5.4 GB</td><td>≥ 12 GB RAM + GPU 加速</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">上下文长度 <span class="mono">CTX_SIZE</span> 会线性增加 KV cache 与内存占用（App 可调至 65536）；请按设备可用内存选择模型与上下文组合。</p>
     </div>
   </section>
 
@@ -606,101 +388,31 @@ footer { padding: 36px 0 48px; border-top: 1px solid var(--line); margin-top: 40
   <section class="section" id="start">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-no">04 / QUICK START</span>
-        <h2>三步，把服务跑起来</h2>
-        <p>需要一部 Android 10+ 手机（建议 ≥ 8 GB RAM）、Termux 与 adb 环境。</p>
+        <h2>快速开始</h2>
+        <p>一部 Android 10+ 手机（建议 ≥ 8GB RAM）、Termux、adb 与 root。</p>
       </div>
       <div class="code-grid reveal">
         <div class="code-card">
           <div class="code-head"><span>① 手机端部署</span><button class="copy-btn" type="button" data-copy="deploy">复制</button></div>
-          <pre id="deploy"><span class="c"># 推送配置与脚本到手机（需 adb 与 root）</span>
+          <pre id="deploy"><span class="c"># 推送脚本并生成 API Key</span>
 ./scripts/sync-phone.sh
-
-<span class="c"># 生成 API Key（仅存手机，勿提交仓库）</span>
 adb shell 'echo -n "your-random-key" &gt; ~/ai/config/api_key'
 
-<span class="c"># 启动服务（默认 Turnip Vulkan）</span>
+<span class="c"># 启动服务（默认 Turnip Vulkan）并检查</span>
 adb shell '~/ai/scripts/start.sh turnip'
-
-<span class="c"># 健康检查</span>
 curl http://&lt;手机IP&gt;:8080/health</pre>
         </div>
         <div class="code-card">
           <div class="code-head"><span>② 客户端接入 / 构建 App</span><button class="copy-btn" type="button" data-copy="client">复制</button></div>
           <pre id="client"><span class="c"># 任意 OpenAI 兼容客户端</span>
 Base URL : http://&lt;手机IP&gt;:8080/v1
-API Key  : &lt;手机 ~/ai/config/api_key 的内容&gt;
-Model    : qwen3.5-4b   <span class="c"># 切换模型后自动更新</span>
+API Key  : 手机 ~/ai/config/api_key 的内容
+Model    : qwen3.5-4b
 
-<span class="c"># 构建并安装原生管理 App</span>
+<span class="c"># 构建并安装管理 App</span>
 cd android-app &amp;&amp; ./build.sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-
-<span class="c"># 或直接调用</span>
-curl http://&lt;手机IP&gt;:8080/v1/chat/completions \
-  -H "Authorization: Bearer $KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"qwen3.5-4b","messages":[{"role":"user","content":"你好"}]}'</pre>
+adb install -r app/build/outputs/apk/debug/app-debug.apk</pre>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Screenshots -->
-  <section class="section" id="screenshots">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-no">05 / INTERFACE</span>
-        <h2>真机界面一览</h2>
-        <p>状态、参数、日志、API 测试与模型管理，紧凑一屏与横竖屏布局兼顾。点击图片可放大查看。</p>
-      </div>
-      <div class="gallery reveal">
-        <figure data-full="assets/status-portrait.webp"><img src="assets/status-portrait.webp" alt="竖屏运行状态页" loading="lazy" /><figcaption><b>运行状态</b>后端、看门狗、保活、温度与接入信息</figcaption></figure>
-        <figure data-full="assets/models-portrait.webp"><img src="assets/models-portrait.webp" alt="模型管理页" loading="lazy" /><figcaption><b>模型管理</b>多厂商目录 · SHA256 校验 · 一键切换</figcaption></figure>
-        <figure data-full="assets/status-landscape.webp"><img src="assets/status-landscape.webp" alt="横屏状态双列布局" loading="lazy" /><figcaption><b>横屏双列</b>NavigationRail + 高信息密度卡片</figcaption></figure>
-        <figure data-full="assets/settings-landscape.webp"><img src="assets/settings-landscape.webp" alt="横屏设置页" loading="lazy" /><figcaption><b>外观与后端</b>三态主题 · 多套配色 · 后端切换</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Safety -->
-  <section class="section" id="safety">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-no">06 / BOUNDARIES</span>
-        <h2>明确能做什么，也明确不做什么</h2>
-        <p>把设备改造成推理节点，不需要以牺牲系统完整性为代价。</p>
-      </div>
-      <div class="safety reveal">
-        <div class="safety-card ok">
-          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m9 12 2 2 4-4"/></svg>我们坚持的</h3>
-          <ul>
-            <li>服务与看门狗仅监听局域网，不映射公网端口</li>
-            <li>API Key 仅存手机本地，App 内掩码显示、不落日志</li>
-            <li>使用真实推理结果与真实健康检查，不伪造 GPU 成功状态</li>
-            <li>全部脚本与配置开源可审计，MIT 许可</li>
-          </ul>
-        </div>
-        <div class="safety-card no">
-          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>我们不会做的</h3>
-          <ul>
-            <li>不刷机、不解锁 Bootloader、不改动系统分区与 /vendor</li>
-            <li>不关闭 SELinux、不替换厂商底层组件</li>
-            <li>不经用户同意代为下载任何大模型权重</li>
-            <li>不在文档、截图或仓库中暴露密钥与本机地址</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section">
-    <div class="wrap">
-      <div class="cta-band reveal">
-        <h2>让闲置的 Android，开始为你推理</h2>
-        <p>欢迎 Star、提 Issue 与 PR，一起把边缘 AI 玩得更扎实。</p>
-        <a class="btn btn-primary" href="https://github.com/0x0021/kun-ai-server" target="_blank" rel="noopener">前往 GitHub · 0x0021/kun-ai-server ↗</a>
       </div>
     </div>
   </section>
@@ -712,11 +424,6 @@ curl http://&lt;手机IP&gt;:8080/v1/chat/completions \
     <span><a href="../index.html">← 返回博客</a> &nbsp;·&nbsp; <a href="https://github.com/0x0021/kun-ai-server" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/0x0021" target="_blank" rel="noopener">0x0021</a></span>
   </div>
 </footer>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-label="图片预览">
-  <button type="button" aria-label="关闭预览">×</button>
-  <img id="lightboxImg" src="" alt="大图预览" />
-</div>
 
 <script>
 (function () {
@@ -774,21 +481,6 @@ curl http://&lt;手机IP&gt;:8080/v1/chat/completions \
   } else {
     items.forEach(function (el) { el.classList.add('in'); });
   }
-
-  // Lightbox
-  var lb = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lightboxImg');
-  document.querySelectorAll('.gallery figure').forEach(function (f) {
-    f.addEventListener('click', function () {
-      lbImg.src = f.dataset.full;
-      lbImg.alt = f.querySelector('img').alt;
-      lb.classList.add('open');
-    });
-  });
-  var closeLb = function () { lb.classList.remove('open'); };
-  lb.querySelector('button').addEventListener('click', closeLb);
-  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 })();
 </script>
 </body>

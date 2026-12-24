@@ -181,14 +181,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.03) 40%, rgba(0,0,0,.24));
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-lg), var(--inset-hi);
+  transition: width .35s var(--ease), border-radius .35s var(--ease);
 }
 .device-screen {
   border-radius: 30px; overflow: hidden; background: #eef5f2; position: relative;
-  aspect-ratio: 1240 / 2772;
+  aspect-ratio: 1240 / 2772; transition: border-radius .35s var(--ease);
 }
 .device-screen img { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; }
-.device-screen.is-wide { aspect-ratio: 2772 / 1240; }
-.device-screen.is-wide img { object-fit: contain; }
+.showcase.is-landscape .device { width: min(100%, 560px); border-radius: 28px; }
+.showcase.is-landscape .device-screen { aspect-ratio: 2772 / 1240; border-radius: 20px; }
+.showcase.is-landscape .device-screen img { object-fit: contain; }
 .device-badge {
   position: absolute; top: 14px; right: -6px; z-index: 2;
   display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
@@ -316,7 +318,7 @@ footer { padding: 32px 0 44px; border-top: 1px solid var(--line); }
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Open Source · MIT · v1.1.1</div>
+        <div class="eyebrow"><span class="dot"></span> Open Source · MIT · v1.1.2</div>
         <h1>把 Android 手机，<br />变成 <span class="grad">7×24 小时的<br />私有 AI 推理节点</span></h1>
         <p class="hero-lead">
           <strong>Kun AI Server</strong> 用 Termux + llama.cpp + GGUF，在局域网里提供 OpenAI 兼容的
@@ -431,7 +433,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</pre>
 
   // Device showcase switcher
   var img = document.getElementById('deviceImg');
-  var screen = document.getElementById('deviceScreen');
+  var showcase = document.querySelector('.showcase');
   var buttons = document.querySelectorAll('.shot-switch button');
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -441,7 +443,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</pre>
       setTimeout(function () {
         img.src = b.dataset.src;
         img.alt = b.dataset.caption;
-        screen.classList.toggle('is-wide', b.dataset.wide === '1');
+        showcase.classList.toggle('is-landscape', b.dataset.wide === '1');
         img.style.opacity = '1';
       }, 140);
     });

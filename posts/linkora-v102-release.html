@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Linkora v1.0.2：补上安全更新，顺手修几处召回与回复 · 0x0021</title>
+<meta name="description" content="灵桥 Linkora v1.0.2：升级 transformers 与 huggingface_hub 修复高危安全告警，核查 Pillow 告警；修复知识库全文检索漏召回、几类异常回复、过期 JWT 消耗登录限流额度与待办误建。" />
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<div class="post-progress" aria-hidden="true"></div>
+
+<nav>
+  <a href="../index.html" class="nav-brand">0x0021</a>
+  <div class="nav-links">
+    <a href="../index.html#blog">文章</a>
+    <a href="../index.html#timeline">动态</a>
+    <a href="../index.html#projects">项目</a>
+    <a href="https://github.com/0x0021" target="_blank" rel="noopener">GitHub</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">◑</button>
+  </div>
+</nav>
+
+<main class="post">
+  <a class="post-back" href="../index.html">← 返回博客</a>
+  <header class="post-header">
+    <div class="post-meta">2026-12-25 · 发布记录</div>
+    <h1>Linkora v1.0.2：补上安全更新，顺手修几处召回与回复</h1>
+    <div class="post-tags">
+      <span class="tag">AI Agent</span>
+      <span class="tag green">v1.0.2</span>
+      <span class="tag">安全更新</span>
+      <span class="tag">RAG</span>
+    </div>
+  </header>
+
+  <article class="post-content">
+    <p>这是个补丁版，主要把依赖安全告警清掉，顺带把最近攒下的几个召回和回复问题一起修了。</p>
+
+    <h2>依赖安全更新</h2>
+    <p>transformers 升到 5.27.1，修掉了 serve 接口未校验模型固定参数的高危漏洞（GHSA-p9cj-vqc4-6qf6）。新版要求 huggingface-hub 2.4 以上，所以 huggingface_hub 一并升到 2.8.0。两份锁文件重新同步生成，避免本地和 CI 装的不是同一套依赖。</p>
+    <p>另外三条 Pillow 告警（GHSA-rr9w-vmjp-9cg9）核查后按「未使用」关闭：13.0.0 就是当前最新版，上游还没发修复版；问题出在 ImageMath 的整数除和取模，我们只用 PIL 做缩略图和文档解析，没调用过 ImageMath。等上游发版再跟进。</p>
+
+    <h2>知识库召回</h2>
+    <p>全文检索以前会按数据库里的物理行序提前截断再打分，后排入库的精确问答块容易漏掉。现在改成全量评分排序后再取前几名，并把全文和向量两路结果做排名融合。之前「问会议室却召回钉盘扩容文档」这类串题也一并纠偏，本地离线重排同步激活。</p>
+
+    <h2>几类不像人话的回复</h2>
+    <p>拦掉了几种实际见过的退化输出：开头复述姓名称呼、照抄上下文里的历史格式、只剩「[卡片]」或单个句点，以及模型把内部判定策略直接写成一段自述发出。另外结论加粗和编号列表排版不再误伤审批里的动宾短语，没实义的追问会回溯上一轮话题，降级重搜也不会编造精确事实。</p>
+
+    <h2>登录限流与待办</h2>
+    <p>页面刷新时过期的 JWT 不再消耗 IP 登录限流额度，免得并发 401 把账号堵在 429 上。工作时间外 AI 已经秒回闭环的留言，也不再误建「待回复」待办。</p>
+
+    <h2>升级注意</h2>
+    <p>无破坏性配置变更，拉代码重启即可；依赖升级按新锁文件重装一遍。</p>
+
+    <h2>延伸阅读</h2>
+    <ul>
+      <li><a href="https://github.com/0x0021/Linkora/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">完整变更日志（CHANGELOG）</a></li>
+      <li><a href="https://github.com/0x0021/Linkora/releases/tag/v1.0.2" target="_blank" rel="noopener">GitHub Release v1.0.2</a></li>
+      <li><a href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">项目源码</a></li>
+    </ul>
+  </article>
+  <footer class="post-footer">
+    <a class="post-back" href="../index.html">← 返回博客</a>
+  </footer>
+</main>
+<script src="../assets/main.js"></script>
+</body>
+</html>

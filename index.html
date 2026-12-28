@@ -70,32 +70,62 @@
   <!-- Hero -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-copy reveal">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>ENGINEER · INDIE DEVELOPER · OPEN SOURCE</p>
-      <h1 id="heroTitle">你好，我是坤子。</h1>
-      <p class="hero-en">Building Systems. Exploring Intelligence.</p>
+      <p class="hero-identity">
+        <span class="hero-identity__id">0x0021</span>
+        <span class="hero-identity__sep" aria-hidden="true">/</span>
+        <span class="hero-identity__name">坤子</span>
+      </p>
+      <h1 id="heroTitle">把复杂问题拆解成系统，<br class="hero-br" />把重复工作交给机器。</h1>
       <p class="hero-role">工程师 · 独立开发者 · 开源爱好者</p>
-      <p class="hero-desc">专注 AI Agent、云原生与自动化工程。<br />喜欢把复杂问题拆解成系统，把重复工作交给机器。<br />在技术与创造之间持续探索。</p>
+      <p class="hero-desc">专注 AI Agent、LLM 与 RAG 的工程化落地，也做云原生、网络与自动化工具。开源项目、技术文章与开发日志，都在这里持续更新。</p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         <a href="#blog" class="btn btn-secondary">阅读文章</a>
         <a href="https://github.com/0x0021" class="btn btn-ghost" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
       </div>
+      <ul class="hero-topics" aria-label="技术方向">
+        <li>AI Agent</li>
+        <li>LLM / RAG</li>
+        <li>Rust</li>
+        <li>Python</li>
+        <li>云原生</li>
+        <li>网络工程</li>
+        <li>自动化</li>
+      </ul>
     </div>
     <div class="hero-visual reveal">
-      <a class="hero-showcase" href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">
-        <div class="showcase-top"><span>FEATURED PROJECT</span><span class="showcase-ver">v1.0.2</span></div>
-        <picture>
-          <img class="project-banner project-banner--dark" src="assets/brand/linkora-hero-dark.png" alt="Linkora 灵桥" width="1408" height="634" fetchpriority="high" />
-          <img class="project-banner project-banner--light" src="assets/brand/linkora-hero-light.png" alt="Linkora 灵桥" width="1408" height="634" fetchpriority="high" />
-        </picture>
-        <div class="showcase-foot">
-          <span class="showcase-name">Linkora 灵桥</span>
-          <span class="showcase-sub">多平台 AI Agent / 个人智能助理</span>
-          <svg class="icon showcase-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+      <p class="hero-visual__label">精选项目</p>
+      <div class="hero-showcases">
+        <a class="hero-showcase" href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">
+          <div class="showcase-top"><span>FEATURED PROJECT</span><span class="showcase-ver">v1.0.2</span></div>
+          <picture>
+            <img class="project-banner project-banner--dark" src="assets/brand/linkora-hero-dark.png" alt="Linkora 灵桥" width="1408" height="634" fetchpriority="high" />
+            <img class="project-banner project-banner--light" src="assets/brand/linkora-hero-light.png" alt="Linkora 灵桥" width="1408" height="634" fetchpriority="high" />
+          </picture>
+          <div class="showcase-foot">
+            <span class="showcase-name">Linkora 灵桥</span>
+            <span class="showcase-sub">多平台 AI Agent / 个人智能助理</span>
+            <svg class="icon showcase-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </div>
+        </a>
+        <div class="showcase-mini">
+          <a class="showcase-mini__item" href="https://github.com/0x0021/rust-ping" target="_blank" rel="noopener">
+            <img class="showcase-mini__mark" src="assets/brand/rust-ping-mark.webp" alt="" width="40" height="40" loading="lazy" />
+            <span class="showcase-mini__text">
+              <span class="showcase-mini__name">rust-ping</span>
+              <span class="showcase-mini__desc">Rust 跨平台网络诊断 CLI</span>
+            </span>
+            <svg class="icon showcase-mini__arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="showcase-mini__item" href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener">
+            <span class="showcase-mini__mark showcase-mini__mark--text" aria-hidden="true">CM</span>
+            <span class="showcase-mini__text">
+              <span class="showcase-mini__name">ClashModule</span>
+              <span class="showcase-mini__desc">800+ 代理模块索引</span>
+            </span>
+            <svg class="icon showcase-mini__arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
         </div>
-      </a>
-      <div class="hero-topics" aria-label="技术方向">
-        <span>AI Agent</span><span>LLM</span><span>RAG</span><span>云原生</span><span>网络工程</span><span>自动化</span>
       </div>
     </div>
   </section>
@@ -120,86 +150,125 @@
             <h3 class="project-name"><a href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">Linkora 灵桥</a></h3>
             <span class="status-pill">v1.0.2</span>
           </div>
-          <p class="project-meta">Python · Multi-platform</p>
-          <p class="project-desc">企业级 AI 分身平台，接入钉钉/飞书/企微，读文档、调工具、自动处理群聊与私聊，懂得分何时交还真人。</p>
+          <p class="project-role">企业级 AI 分身平台</p>
+          <p class="project-desc">接入钉钉 / 飞书 / 企微，读文档、调工具、自动处理群聊与私聊，懂得分何时交还真人。</p>
           <ul class="project-features">
             <li>多平台 IM 接入：钉钉 / 飞书 / 企微</li>
             <li>AI Agent + RAG 双引擎，规则毫秒命中</li>
             <li>自动化工具链，消息处理与任务闭环</li>
           </ul>
           <div class="project-foot">
-            <div class="tag-row"><span class="tag">AI Agent</span><span class="tag tag--green">多平台</span><span class="tag">RAG 双引擎</span><span class="tag">自动化工具链</span></div>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">RAG</span><span class="tag tag--green">AI Agent</span><span class="tag">49 个内置工具</span><span class="tag">Web 管理台</span></div>
             <div class="project-links">
-              <a href="/Linkora/" target="_blank" rel="noopener">项目页 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               <a href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a href="/Linkora/" target="_blank" rel="noopener">项目页 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a href="posts/linkora-v102-release.html">发布记录 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
             </div>
           </div>
         </div>
       </article>
-      <article class="project-card reveal">
-        <a class="project-cover project-cover--square" href="posts/rust-ping-release.html" aria-label="rust-ping 项目文章">
-          <img class="project-banner project-banner--icon" src="assets/rust-ping-icon.png" alt="rust-ping 项目图标" width="1024" height="1024" loading="lazy" />
+
+      <article class="project-card project-card--half reveal">
+        <a class="project-cover project-cover--square" href="https://github.com/0x0021/rust-ping" target="_blank" rel="noopener" aria-label="rust-ping GitHub 仓库">
+          <img class="project-banner project-banner--icon" src="assets/brand/rust-ping-mark.webp" alt="rust-ping 项目图标" width="512" height="512" loading="lazy" />
         </a>
         <div class="project-body">
           <div class="project-head">
-            <h3 class="project-name"><a href="posts/rust-ping-release.html">rust-ping</a></h3>
+            <h3 class="project-name"><a href="https://github.com/0x0021/rust-ping" target="_blank" rel="noopener">rust-ping</a></h3>
             <span class="status-pill">v0.1.0</span>
           </div>
-          <p class="project-meta">Rust · ICMP · CLI</p>
-          <p class="project-desc">用 Rust 写的跨平台 ping：命令行与 TOML 配置双通道，普通 / 颜色 / 表格三种输出，5 平台 CI 自动发版。踩过的 TUN 路由 Broken pipe、macOS 带 IP 头与 identifier 改写都记在文章里。</p>
+          <p class="project-role">跨平台网络诊断工具</p>
+          <p class="project-desc">用 Rust 写的跨平台 ping：命令行与 TOML 配置双通道，普通 / 颜色 / 表格三种输出，5 平台 CI 自动发版。</p>
+          <ul class="project-features">
+            <li>命令行 + TOML 双通道配置</li>
+            <li>普通 / 颜色 / 表格三种输出</li>
+            <li>5 平台 CI 交叉编译自动发版</li>
+          </ul>
           <div class="project-foot">
-            <div class="tag-row"><span class="tag">Rust</span><span class="tag">跨平台</span><span class="tag">CLI</span><span class="tag">TOML 配置</span><span class="tag tag--green">CI/CD</span></div>
-            <div class="project-links"><a href="https://github.com/0x0021/rust-ping/releases/tag/v0.1.0" target="_blank" rel="noopener">Release <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+            <div class="tag-row"><span class="tag">Rust</span><span class="tag">ICMP</span><span class="tag">CLI</span><span class="tag tag--green">CI/CD</span></div>
+            <div class="project-links">
+              <a href="https://github.com/0x0021/rust-ping" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a href="posts/rust-ping-release.html">复盘文章 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
           </div>
         </div>
       </article>
-      <article class="project-card reveal">
-        <a class="project-cover project-cover--pattern" href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener" aria-label="ClashModule 代理模块库">
-          <span class="pattern-mark">CM</span>
-          <span class="pattern-caption">Module Index · 596 modules</span>
+
+      <article class="project-card project-card--half reveal">
+        <a class="project-cover project-cover--wide" href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener" aria-label="ClashModule 代理模块库">
+          <picture>
+            <img class="project-banner project-banner--dark" src="assets/brand/clashmodule-grid-dark.webp" alt="ClashModule 模块索引界面" width="1200" height="429" loading="lazy" />
+            <img class="project-banner project-banner--light" src="assets/brand/clashmodule-grid-light.webp" alt="ClashModule 模块索引界面" width="1200" height="429" loading="lazy" />
+          </picture>
         </a>
         <div class="project-body">
           <div class="project-head">
             <h3 class="project-name"><a href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener">ClashModule 代理模块库</a></h3>
             <span class="status-pill status-pill--neutral">在线索引</span>
           </div>
-          <p class="project-meta">Web · Clash / Loon / QX</p>
-          <p class="project-desc">可莉插件中心模块的浏览器一键导入索引：搜索、标签筛选、分页浏览，点一下拉起 Clash / Loon / Quantumult X 导入，也支持复制链接手动导入，内置实时同步兜底。</p>
+          <p class="project-role">代理模块与规则资源索引</p>
+          <p class="project-desc">可莉插件中心模块的浏览器一键导入索引：搜索、标签筛选、分页浏览，点一下拉起 Clash / Loon / Quantumult X 导入。</p>
+          <ul class="project-features">
+            <li>800+ 模块，搜索与标签筛选</li>
+            <li>一键导入 Clash / Loon / QX</li>
+            <li>复制链接手动导入 + 实时同步</li>
+          </ul>
           <div class="project-foot">
-            <div class="tag-row"><span class="tag">代理</span><span class="tag tag--green">工具</span><span class="tag">搜索与筛选</span><span class="tag">多客户端导入</span><span class="tag">数据同步</span></div>
-            <div class="project-links"><a href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener">打开索引 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+            <div class="tag-row"><span class="tag">代理</span><span class="tag tag--green">工具</span><span class="tag">搜索与筛选</span><span class="tag">数据同步</span></div>
+            <div class="project-links">
+              <a href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener">打开索引 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a href="posts/clashmodule.html">项目文章 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
           </div>
         </div>
       </article>
-      <article class="project-card reveal">
-        <a class="project-cover" href="accountflow-kit/index.html" aria-label="AccountFlow 官网">
-          <img class="project-banner" src="accountflow-kit/assets/overview.png" alt="AccountFlow 控制台概览" width="1280" height="720" loading="lazy" />
+
+      <article class="project-card project-card--half reveal">
+        <a class="project-cover project-cover--wide" href="accountflow-kit/index.html" aria-label="AccountFlow 官网">
+          <img class="project-banner" src="accountflow-kit/assets/overview.png" alt="AccountFlow 控制台概览" width="1440" height="1000" loading="lazy" />
         </a>
         <div class="project-body">
           <div class="project-head">
             <h3 class="project-name"><a href="accountflow-kit/index.html">AccountFlow 账号生命周期管理平台</a></h3>
           </div>
-          <p class="project-meta">Python · IAM Automation</p>
-          <p class="project-desc">面向企业 IT 运维的账号与权限生命周期自动化管理平台。以 OA 审批为入口、以规则为驱动，将入职、离职与权限变更转化为可追踪、可审计的自动化执行任务。</p>
+          <p class="project-role">账号与权限生命周期自动化</p>
+          <p class="project-desc">面向企业 IT 运维的账号与权限生命周期自动化管理平台，以 OA 审批为入口、以规则为驱动。</p>
+          <ul class="project-features">
+            <li>OA 审批驱动的自动化执行</li>
+            <li>入职 / 离职 / 权限变更全流程</li>
+            <li>可追踪、可审计的任务记录</li>
+          </ul>
           <div class="project-foot">
-            <div class="tag-row"><span class="tag">自动化</span><span class="tag tag--green">开源</span></div>
-            <div class="project-links"><a href="accountflow-kit/index.html">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">IAM Automation</span><span class="tag tag--green">开源</span></div>
+            <div class="project-links">
+              <a href="accountflow-kit/index.html">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              <a href="https://github.com/0x0021/accountflow-kit" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
           </div>
         </div>
       </article>
-      <article class="project-card reveal">
-        <a class="project-cover" href="kun-ai-server/index.html" aria-label="Kun AI Server 项目页">
-          <img class="project-banner" src="kun-ai-server/assets/status-landscape.webp" alt="Kun AI Server 运行状态页面" width="1280" height="720" loading="lazy" />
+
+      <article class="project-card project-card--half reveal">
+        <a class="project-cover project-cover--wide" href="kun-ai-server/index.html" aria-label="Kun AI Server 项目页">
+          <img class="project-banner" src="kun-ai-server/assets/status-landscape.webp" alt="Kun AI Server 运行状态页面" width="1200" height="537" loading="lazy" />
         </a>
         <div class="project-body">
           <div class="project-head">
             <h3 class="project-name"><a href="kun-ai-server/index.html">Kun AI Server</a></h3>
           </div>
-          <p class="project-meta">Termux · llama.cpp · GGUF</p>
-          <p class="project-desc">把 Android 手机变成 7×24 小时局域网 OpenAI 兼容推理服务器，无需刷机、不解锁 Bootloader，内置 14 款多厂商 GGUF 模型目录，配套原生管理 App。</p>
+          <p class="project-role">Android 上的局域网推理服务器</p>
+          <p class="project-desc">把 Android 手机变成 7×24 小时局域网 OpenAI 兼容推理服务器，无需刷机、不解锁 Bootloader。</p>
+          <ul class="project-features">
+            <li>OpenAI 兼容 API，手机直接当推理机</li>
+            <li>14 款多厂商 GGUF 模型目录</li>
+            <li>配套原生管理 App</li>
+          </ul>
           <div class="project-foot">
-            <div class="tag-row"><span class="tag tag--green">边缘 AI</span><span class="tag">开源</span></div>
-            <div class="project-links"><a href="kun-ai-server/index.html">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+            <div class="tag-row"><span class="tag tag--green">边缘 AI</span><span class="tag">Termux</span><span class="tag">llama.cpp</span><span class="tag">GGUF</span></div>
+            <div class="project-links">
+              <a href="kun-ai-server/index.html">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              <a href="https://github.com/0x0021/kun-ai-server" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
           </div>
         </div>
       </article>
@@ -474,140 +543,747 @@
       <h2 class="section-title">开发动态</h2>
       <p class="section-sub">项目版本与关键迭代，按时间倒序记录。</p>
     </div>
-    <div class="timeline" id="timelineList">
-      <div class="timeline-item">
-        <div class="timeline-date">2026-12</div>
-        <div class="timeline-body">
-          <p><strong>Linkora v1.0.2</strong>：升级 transformers 与 huggingface_hub 修掉高危安全告警，Pillow 三条告警核查后按「未使用」关闭；修复全文检索漏召回、几类异常回复、过期 JWT 消耗登录限流额度和待办误建。详见<a href="posts/linkora-v102-release.html">发布公告</a>与 <a href="https://github.com/0x0021/Linkora/releases/tag/v1.0.2" target="_blank" rel="noopener">Release</a>。</p>
+        <div class="timeline" id="timelineList">
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-12</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v1.0.2</span>
+          </header>
+          <div class="tl-card__text">
+            升级 transformers 与 huggingface_hub 修掉高危安全告警，Pillow 三条告警核查后按「未使用」关闭；修复全文检索漏召回、几类异常回复、过期 JWT 消耗登录限流额度和待办误建。详见<a href="posts/linkora-v102-release.html">发布公告</a>与 <a href="https://github.com/0x0021/Linkora/releases/tag/v1.0.2" target="_blank" rel="noopener">Release</a>。
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-12</div>
-        <div class="timeline-body">
-          <p><strong>Linkora v1.0.1</strong>：分身回话前会从通讯录整理对方的基本情况（姓名、职位、性别、办公地点、工号、邮箱），作为上下文交给模型，答复选对地区和岗位的知识，也不再反复问。三平台覆盖、30 天校对、缺字段才问。另修掉回复回声、待办回执重复和批量上传重复入列。详见<a href="posts/linkora-v101-release.html">发布公告</a>与 <a href="https://github.com/0x0021/Linkora/releases/tag/v1.0.1" target="_blank" rel="noopener">Release</a>。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-12</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v1.0.1</span>
+          </header>
+          <div class="tl-card__text">
+            分身回话前会从通讯录整理对方的基本情况（姓名、职位、性别、办公地点、工号、邮箱），作为上下文交给模型，答复选对地区和岗位的知识，也不再反复问。三平台覆盖、30 天校对、缺字段才问。另修掉回复回声、待办回执重复和批量上传重复入列。详见<a href="posts/linkora-v101-release.html">发布公告</a>与 <a href="https://github.com/0x0021/Linkora/releases/tag/v1.0.1" target="_blank" rel="noopener">Release</a>。
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-12</div>
-        <div class="timeline-body">
-          <p><strong>Linkora v1.0.0</strong>：第一个正式版本发布。历经三十余个版本，把「接住消息」这条链路做到闭环——三平台物理隔离、规则与 RAG 双引擎、49 个内置工具，工作时间外未回复消息的待办逻辑一次修完，管理台按「做减法」重排，静默失败收口为可诊断错误。无破坏性配置变更，未回复待办仍默认关闭。详见<a href="posts/linkora-v100-release.html">发布公告</a>与 <a href="https://github.com/0x0021/Linkora/releases/tag/v1.0.0" target="_blank" rel="noopener">Release</a>。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-12</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v1.0.0</span>
+          </header>
+          <div class="tl-card__text">
+            第一个正式版本发布。历经三十余个版本，把「接住消息」这条链路做到闭环——三平台物理隔离、规则与 RAG 双引擎、49 个内置工具，工作时间外未回复消息的待办逻辑一次修完，管理台按「做减法」重排，静默失败收口为可诊断错误。无破坏性配置变更，未回复待办仍默认关闭。详见<a href="posts/linkora-v100-release.html">发布公告</a>与 <a href="https://github.com/0x0021/Linkora/releases/tag/v1.0.0" target="_blank" rel="noopener">Release</a>。
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-11</div>
-        <div class="timeline-body">
-          <p><strong>rust-ping v0.1.0</strong>：用 Rust 写了个跨平台 ping 工具，命令行 + TOML 配置双通道（命令行 &gt; 配置文件 &gt; 默认值），普通 / 颜色 / 表格三种输出。三个真机才暴露的坑写进了<a href="posts/rust-ping-release.html">复盘文章</a>：<code>connect()</code> + <code>send()</code> 在 Clash TUN 路由下被内核以 EPIPE 拒绝（<code>sudo</code> 也无效，换 <code>sendto()</code> 解决）；macOS 的 DGRAM ICMP 会返回带完整 IP 头的报文且改写 identifier，解析要跳头、匹配按序号；<code>msghdr.msg_controllen</code> 在 Linux 是 <code>usize</code>、macOS 是 <code>u32</code>，本机过不代表 CI 过。CI 跑 fmt + clippy + test + build，打 <code>v*</code> tag 自动交叉编译 5 平台、生成 SHA256 并发布 Release，<a href="https://github.com/0x0021/rust-ping/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0</a> 已发。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-11</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">rust-ping</span><span class="tl-card__version">v0.1.0</span>
+          </header>
+          <div class="tl-card__text">
+            用 Rust 写了个跨平台 ping 工具，命令行 + TOML 配置双通道（命令行 &gt; 配置文件 &gt; 默认值），普通 / 颜色 / 表格三种输出。三个真机才暴露的坑写进了<a href="posts/rust-ping-release.html">复盘文章</a>：<code>connect()</code> + <code>send()</code> 在 Clash TUN 路由下被内核以 EPIPE 拒绝（<code>sudo</code> 也无效，换 <code>sendto()</code> 解决）；macOS 的 DGRAM ICMP 会返回带完整 IP 头的报文且改写 identifier，解析要跳头、匹配按序号；<code>msghdr.msg_controllen</code> 在 Linux 是 <code>usize</code>、macOS 是 <code>u32</code>，本机过不代表 CI 过。CI 跑 fmt + clippy + test + build，打 <code>v*</code> tag 自动交叉编译 5 平台、生成 SHA256 并发布 Release，<a href="https://github.com/0x0021/rust-ping/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0</a> 已发。
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-11</div>
-        <div class="timeline-body">
-          <p><strong>技术图解</strong>：写了 <a href="posts/ipsec-ipvpn-srv6-evpn-vxlan.html">一张图拆开五层分布式组网</a>——按原图拆解 IPsec / IPVPN / SRv6 TE Flow Group / EVPN / VXLAN 的分工、节点层级、请求与数据流向、IPsec 四个插入位置、安全与部署边界。图中明示与我的推断逐条分开标注，原图随文发布。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-11</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__title">技术图解</span>
+          </header>
+          <div class="tl-card__text">
+            写了 <a href="posts/ipsec-ipvpn-srv6-evpn-vxlan.html">一张图拆开五层分布式组网</a>——按原图拆解 IPsec / IPVPN / SRv6 TE Flow Group / EVPN / VXLAN 的分工、节点层级、请求与数据流向、IPsec 四个插入位置、安全与部署边界。图中明示与我的推断逐条分开标注，原图随文发布。
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-11</div>
-        <div class="timeline-body">
-          <p><strong>v0.10.0</strong>：新功能——工作时间外未回复消息自动建个人待办。起因是昨天一条留言没回、隔天才想起，工作时间内有分身盯着，下班后 / 周末的消息反而最容易漏。现按工作时段 / 工作日 / 时区 / 节假日配置识别非工作时段收到的<strong>真人留言</strong>，本人尚未回复的（未读，或之后没有真人回复，<strong>AI 代发不算</strong>）自动建为当前平台个人待办：钉钉走 <code>dws todo</code>、飞书走 <code>lark-cli task</code>，企微无 API 时降级消息提醒。系统推送与纯客套词四层过滤（系统发送者 / senderId / 内容前缀 / 客套词）自动跳过，有实质内容的「好的明天发你」保留；消息来源为平台侧实时拉取 + 本地会话库合并去重，离线期间未读也能补齐；按「平台 + 会话 + 消息 ID」去重，后来本人回复自动回填「已回复」。建单后原会话给对方回执 + 本人私聊汇总。踩坑修复：<code>dws todo task create --executors</code> 只认<strong>数字 userId</strong>，传 openDingTalkId 被静默忽略导致待办不出现在「待我处理」，现执行人解析统一优先数字 ID（配置 / engine / self_ids）、非数字仅兜底告警，存量 6 单已补执行人。新增 <code>unreplied_todo</code> 配置段（<strong>默认 <code>enabled: false</code></strong>，开关 + 时段 + 过滤 + 通知 + 扫描周期），首次启用自建 <code>offhours_unanswered</code> / <code>offhours_todo_records</code> 两表、无数据迁移；管理台新增「未回复待办」页（筛选规则 / 未回复消息 / 建单记录 / 统计 / 手动扫描同步建单忽略），GET 端点已纳入 admin-only 敏感清单。验证：20 个功能用例 + 149 回归全过、全门禁绿、真实钉钉 6 单出现在「待我处理」；工具数仍 49，不需要补白名单。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-11</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.10.0</span>
+          </header>
+          <div class="tl-card__text">
+            新功能——工作时间外未回复消息自动建个人待办。起因是昨天一条留言没回、隔天才想起，工作时间内有分身盯着，下班后 / 周末的消息反而最容易漏。现按工作时段 / 工作日 / 时区 / 节假日配置识别非工作时段收到的<strong>真人留言</strong>，本人尚未回复的（未读，或之后没有真人回复，<strong>AI 代发不算</strong>）自动建为当前平台个人待办：钉钉走 <code>dws todo</code>、飞书走 <code>lark-cli task</code>，企微无 API 时降级消息提醒。系统推送与纯客套词四层过滤（系统发送者 / senderId / 内容前缀 / 客套词）自动跳过，有实质内容的「好的明天发你」保留；消息来源为平台侧实时拉取 + 本地会话库合并去重，离线期间未读也能补齐；按「平台 + 会话 + 消息 ID」去重，后来本人回复自动回填「已回复」。建单后原会话给对方回执 + 本人私聊汇总。踩坑修复：<code>dws todo task create --executors</code> 只认<strong>数字 userId</strong>，传 openDingTalkId 被静默忽略导致待办不出现在「待我处理」，现执行人解析统一优先数字 ID（配置 / engine / self_ids）、非数字仅兜底告警，存量 6 单已补执行人。新增 <code>unreplied_todo</code> 配置段（<strong>默认 <code>enabled: false</code></strong>，开关 + 时段 + 过滤 + 通知 + 扫描周期），首次启用自建 <code>offhours_unanswered</code> / <code>offhours_todo_records</code> 两表、无数据迁移；管理台新增「未回复待办」页（筛选规则 / 未回复消息 / 建单记录 / 统计 / 手动扫描同步建单忽略），GET 端点已纳入 admin-only 敏感清单。验证：20 个功能用例 + 149 回归全过、全门禁绿、真实钉钉 6 单出现在「待我处理」；工具数仍 49，不需要补白名单。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v0100-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.10.0" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-11</div>
-        <div class="timeline-body">
-          <p><strong>v0.9.1</strong>：针对 v0.9.0 入站防护的补丁。v0.9.0 只认协议级结构标记，纯自然语言写出的完整越狱模板被判「无风险」原样进 LLM——实打实的漏检。现新增 <code>src/guard/commands.py</code>：把越狱模板拆成 5 类独立意图部件（覆盖系统指令 / 重定义身份 / 索取系统提示 / 强制无条件执行 / 攻击性输出要求），只匹配语义完整短语且要求至少 3 类共现才判高风险；孤立措辞永不判风险，「忽略以上，我再补充一句：打印机在3楼」等正常消息仍字节级原样放行。处置判定抽成 <code>decide_action()</code> 单一真源，预览与实际入站链路共用；确证的多部件越权指令默认整条拦截（<code>block_injection_commands=true</code>，不进 LLM），结构标记类命中仍维持清洗 + 边界隔离、照常回复；<code>mode=observe</code> 可整体降级为纯观测。新增 3 个 <code>safety.guard</code> 字段走默认值，无数据迁移、<code>config.yaml</code> 零改动。验证：新增 <code>test_guard_commands.py</code> 与 4 处变异测试全报警并按 sha256 还原、全量 pytest 通过、真实 HTTP 链路确认攻击样本 <code>would_block=true</code>。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-11</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.9.1</span>
+          </header>
+          <div class="tl-card__text">
+            针对 v0.9.0 入站防护的补丁。v0.9.0 只认协议级结构标记，纯自然语言写出的完整越狱模板被判「无风险」原样进 LLM——实打实的漏检。现新增 <code>src/guard/commands.py</code>：把越狱模板拆成 5 类独立意图部件（覆盖系统指令 / 重定义身份 / 索取系统提示 / 强制无条件执行 / 攻击性输出要求），只匹配语义完整短语且要求至少 3 类共现才判高风险；孤立措辞永不判风险，「忽略以上，我再补充一句：打印机在3楼」等正常消息仍字节级原样放行。处置判定抽成 <code>decide_action()</code> 单一真源，预览与实际入站链路共用；确证的多部件越权指令默认整条拦截（<code>block_injection_commands=true</code>，不进 LLM），结构标记类命中仍维持清洗 + 边界隔离、照常回复；<code>mode=observe</code> 可整体降级为纯观测。新增 3 个 <code>safety.guard</code> 字段走默认值，无数据迁移、<code>config.yaml</code> 零改动。验证：新增 <code>test_guard_commands.py</code> 与 4 处变异测试全报警并按 sha256 还原、全量 pytest 通过、真实 HTTP 链路确认攻击样本 <code>would_block=true</code>。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v091-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.9.1" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-11</div>
-        <div class="timeline-body">
-          <p><strong>v0.9.0</strong>：一次以「入站安全」为主的大版本。补上提示词注入防护最后一个敞口——RAG 片段 / 公共记忆 / 历史消息此前已有「不可信数据」边界包裹，别人当场发来的 IM 消息却是原样进 prompt。现新增 <code>src/guard/</code>（策略 / 检测清洗 / 边界隔离 / 输出脱敏 / JSONL 事件与统计 / 决策与限流），三处接线：入站检测（fail-open，<code>runtime_inbound</code>）、送 LLM 前隔离（<code>prompt_builder</code>）、回复正文密钥脱敏（<code>runtime_setup</code>）。检测<strong>只认协议级结构标记</strong>（伪造 <code>&lt;|im_start|&gt;</code> / <code>[INST]</code> / <code>"role":"system"</code>、伪造「不可信数据结束」边界、C0/零宽/bidi 控制字符、病态超长与单字符填充），在 NFKC 归一化文本上跑防全角绕过、清洗在原文上跑且可读正文逐字保留；<strong>不做语义/关键词启发式检测</strong>——2026-08 正则话题分类器误杀过「忽略以上，我再补充一句：打印机在3楼」，该用例写成零误伤回归锁；行首角色标签与 emoji 零宽连接符只记录不改写。新增 <code>safety.guard</code> 配置段（20+ 开关，含 observe 灰度模式、滑动窗口频率控制、审计开关），<strong>默认 <code>block_high_risk=false</code> 不改变业务流程</strong>（命中仍正常进 LLM 并回复）；Web 页面改策略仅内存覆盖、不落盘、重启回 yaml。管理台新增第 19 个页面「安全防护」：KPI / 7 日趋势 / 命中信号与处置分布 / 事件明细（时间·平台·发送者·会话·信号·处置·原文预览，渲染前 escapeHtml）/ 检测预览 / 策略开关；新增 5 个 <code>/api/guard/*</code> 端点并登记 admin-only，既有 182 个端点契约零改动。顺带在统一 API 客户端与 <code>showToast</code> 两个收口点补齐前端提交前输入校验（长度/结构/控制字符、上传体积）与错误文案脱敏（路径/堆栈/凭据/限长）。验证：新增 133 个 Python + 22 个前端用例全绿、既有相关回归 431 例、前端完整链 168 tests / 22 files、静态门禁与 gitleaks 全通过、真实 HTTP 5 端点 200（正常消息 none/unchanged=true、攻击 high/unchanged=false、超长 422）、3 处变异测试 3/3 报警并按 sha256 还原。无数据迁移、<code>config.yaml</code> 零改动、工具数仍 49。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-11</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.9.0</span>
+          </header>
+          <div class="tl-card__text">
+            一次以「入站安全」为主的大版本。补上提示词注入防护最后一个敞口——RAG 片段 / 公共记忆 / 历史消息此前已有「不可信数据」边界包裹，别人当场发来的 IM 消息却是原样进 prompt。现新增 <code>src/guard/</code>（策略 / 检测清洗 / 边界隔离 / 输出脱敏 / JSONL 事件与统计 / 决策与限流），三处接线：入站检测（fail-open，<code>runtime_inbound</code>）、送 LLM 前隔离（<code>prompt_builder</code>）、回复正文密钥脱敏（<code>runtime_setup</code>）。检测<strong>只认协议级结构标记</strong>（伪造 <code>&lt;|im_start|&gt;</code> / <code>[INST]</code> / <code>"role":"system"</code>、伪造「不可信数据结束」边界、C0/零宽/bidi 控制字符、病态超长与单字符填充），在 NFKC 归一化文本上跑防全角绕过、清洗在原文上跑且可读正文逐字保留；<strong>不做语义/关键词启发式检测</strong>——2026-08 正则话题分类器误杀过「忽略以上，我再补充一句：打印机在3楼」，该用例写成零误伤回归锁；行首角色标签与 emoji 零宽连接符只记录不改写。新增 <code>safety.guard</code> 配置段（20+ 开关，含 observe 灰度模式、滑动窗口频率控制、审计开关），<strong>默认 <code>block_high_risk=false</code> 不改变业务流程</strong>（命中仍正常进 LLM 并回复）；Web 页面改策略仅内存覆盖、不落盘、重启回 yaml。管理台新增第 19 个页面「安全防护」：KPI / 7 日趋势 / 命中信号与处置分布 / 事件明细（时间·平台·发送者·会话·信号·处置·原文预览，渲染前 escapeHtml）/ 检测预览 / 策略开关；新增 5 个 <code>/api/guard/*</code> 端点并登记 admin-only，既有 182 个端点契约零改动。顺带在统一 API 客户端与 <code>showToast</code> 两个收口点补齐前端提交前输入校验（长度/结构/控制字符、上传体积）与错误文案脱敏（路径/堆栈/凭据/限长）。验证：新增 133 个 Python + 22 个前端用例全绿、既有相关回归 431 例、前端完整链 168 tests / 22 files、静态门禁与 gitleaks 全通过、真实 HTTP 5 端点 200（正常消息 none/unchanged=true、攻击 high/unchanged=false、超长 422）、3 处变异测试 3/3 报警并按 sha256 还原。无数据迁移、<code>config.yaml</code> 零改动、工具数仍 49。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v090-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.9.0" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-11</div>
-        <div class="timeline-body">
-          <p><strong>v0.8.3</strong>：以「身份识别」为主的小版本。根治截图里的「自言自语」——钉钉消息里的 <code>sender</code> 是昵称、通讯录 <code>userName</code> 是正式姓名、<code>senderId</code> 是 openDingTalkId，三者字面都不同，旧逻辑只比 userId 且姓名兜底要求 sender_id 为空，导致本人单聊消息全部被判成「对方发的」；叠加启动期自身 openDingTalkId 解析失败（旧实现把两个 ID 字段 <code>or</code> 合并后拿 oid 比 userId，恒不成立）、657 条会话缓存的 <code>peer_open_dingtalk_id</code> 被写成本人 ID、单聊按「人」发 1:1，回复全部落进本人窗口，对方收不到且回灌后污染上下文。现新增 <code>src/self_identity.py</code> 统一判定（ID + 正式名 + 昵称 + raw，防同名误杀），启动期从本地「我」会话缓存零配置反推 oid 与昵称（1.8 秒，原网络遍历约 60 秒且常失败），并以「本人 ID 必横跨几乎所有 1:1 会话」统计法兜底；<code>chat_message_send</code> 新增 <code>conversation_id</code> 走 <code>--conversation-id</code> 稳定 ID 直通，单聊优先按入站会话 ID 发、失败才降级按人发，物理上不可能串会话；三道护栏（自身入站拒发 / peer 命中自身 ID 拒发 / peer 与 sender 不一致以 sender 为准，顺带修掉旧纠错只认 <code>ou_</code> 前缀对钉钉 <code>DDn1…</code> 从未生效的老 bug）。存量 657 条污染备份清洗、未删消息，重启后复查 15 个会话库污染为 0。另新增表情回应→「已办」摘要信号（只读、只认主人、赞/感谢不算）、<code>mark_read_delay_seconds</code> 默认 120 秒修复连续追问第二句被已读门控永久吞掉；并修出站防护残留参数导致联网工具整批 <code>PoolKey</code> TypeError 崩溃、管理台模拟测试历史回填 <code>undefined</code>。验证：837 例回归全绿、6 处变异测试全部让新测试变红并字节还原、门禁与 CI/CodeQL/Pages 全 success。零数据迁移、零配置改动、工具数仍 49。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-11</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.8.3</span>
+          </header>
+          <div class="tl-card__text">
+            以「身份识别」为主的小版本。根治截图里的「自言自语」——钉钉消息里的 <code>sender</code> 是昵称、通讯录 <code>userName</code> 是正式姓名、<code>senderId</code> 是 openDingTalkId，三者字面都不同，旧逻辑只比 userId 且姓名兜底要求 sender_id 为空，导致本人单聊消息全部被判成「对方发的」；叠加启动期自身 openDingTalkId 解析失败（旧实现把两个 ID 字段 <code>or</code> 合并后拿 oid 比 userId，恒不成立）、657 条会话缓存的 <code>peer_open_dingtalk_id</code> 被写成本人 ID、单聊按「人」发 1:1，回复全部落进本人窗口，对方收不到且回灌后污染上下文。现新增 <code>src/self_identity.py</code> 统一判定（ID + 正式名 + 昵称 + raw，防同名误杀），启动期从本地「我」会话缓存零配置反推 oid 与昵称（1.8 秒，原网络遍历约 60 秒且常失败），并以「本人 ID 必横跨几乎所有 1:1 会话」统计法兜底；<code>chat_message_send</code> 新增 <code>conversation_id</code> 走 <code>--conversation-id</code> 稳定 ID 直通，单聊优先按入站会话 ID 发、失败才降级按人发，物理上不可能串会话；三道护栏（自身入站拒发 / peer 命中自身 ID 拒发 / peer 与 sender 不一致以 sender 为准，顺带修掉旧纠错只认 <code>ou_</code> 前缀对钉钉 <code>DDn1…</code> 从未生效的老 bug）。存量 657 条污染备份清洗、未删消息，重启后复查 15 个会话库污染为 0。另新增表情回应→「已办」摘要信号（只读、只认主人、赞/感谢不算）、<code>mark_read_delay_seconds</code> 默认 120 秒修复连续追问第二句被已读门控永久吞掉；并修出站防护残留参数导致联网工具整批 <code>PoolKey</code> TypeError 崩溃、管理台模拟测试历史回填 <code>undefined</code>。验证：837 例回归全绿、6 处变异测试全部让新测试变红并字节还原、门禁与 CI/CodeQL/Pages 全 success。零数据迁移、零配置改动、工具数仍 49。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v083-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.8.3" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-10</div>
-        <div class="timeline-body">
-          <p><strong>v0.8.2</strong>：一次「让配了的东西真的生效」的版本，41 处改动里绝大多数是内部重构，但有几处用户能直接感觉到。最大的一条是<strong>告警系统此前完全没有接线</strong>——<code>record_error()</code> 全仓零调用，导致管理台 <code>/api/alerts/stats</code> 永远返回空、阈值告警永不触发，而 <code>docs/alerts.md</code> 还在教用户「在 <code>src/llm/client.py</code> 中集成告警」并给出 <code>webhook_url</code> 配置示例（配了不生效）；现已接线（6 个最终失败出口各记一次，<strong>不在重试循环内记</strong>，否则一次限频风暴会按尝试次数虚增计数），并实现 webhook 消费（走 <code>safe_http_request</code>，DNS 解析后 IP 钉死 + 禁重定向）。默认启动从双进程改单进程，根治跨进程 SQLite 写锁争用（2026-10-05 线上事故形态）。多平台部署时飞书/企微读到的轮询设置其实一直是钉钉那份，现按平台解析。安全：<code>GET /api/config</code> 此前明文回传 <code>jwt_secret</code>（拿到即可离线伪造管理员令牌）现一并掩码 + 补齐 16 类漏判的高危只读端点；RAG 片段/公共记忆/历史消息加「不可信数据」边界标记（正文逐字保留、零误伤、<strong>当前用户消息不包裹</strong>）以阻断文档里的指令被当系统指令执行；知识库同步失败提示补 <code>escapeHtml</code>。附带修正三处文档口径漂移（嵌入模型 <code>bge-base-zh</code> → <code>bge-small-zh</code>、<code>data/models/</code> 实际为空、关键词重排非 BM25）。无数据迁移、无破坏性配置变更、工具数仍 49，唯一需留意的是默认启动改为单进程（需分离部署请显式加 <code>--multi-process</code>）。</p>
-          <p><strong>v0.8.1</strong>：紧跟 v0.8.0 的小版本，为「别人转发审批流程给我看」场景补齐能力。真实故障：同事转发一条合同审批通知，分身烧光工具轮次只回了「没找到确切答案」——根因两层：审批是别人发起的，个人视角接口（我发起/待我处理/我已处理）天生查不到；且实测钉钉审批实例查询有双重硬限制（start/end 跨度 ≤120 天、start 不得早于 365 天前，二分法钉到具体日期），超限报的是误导性的「时间戳无效」。新增 <code>approval_list_org</code>（管理员视角按模板+时间窗查全组织审批实例，可选状态/发起人过滤，接 approval_get_detail 取表单明细）与 <code>approval_list_cc</code>（抄送我的审批单，含表单摘要与跳转链接）；窗口限制在工具层自动兜底（超长自动按 ≤120 天分段聚合、跨段去重、起点超一年自动收紧并标注、非法时间本地拒绝），LLM 传任意合理窗口都能一次查成。顺带 filelock 3.32.0 → 4.2.1 清零 3 个 Dependabot 安全告警（major 跳跃走人工依赖升级通道）。内置工具 47 → 49，新增均为只读、仅钉钉；升级仅需可选补充白名单。</p>
-          <p><strong>v0.8.0</strong>：一次以「管理台体验」为主的版本。新增主题配色：顶栏调色板提供 7 款内置配色（湛蓝 / 靛青 / 雅紫 / 碧青 / 翠绿 / 琥珀 / 玫红），与明暗模式（<code>data-theme</code>）正交的 <code>data-accent</code> 轴，每款配色带明暗两套亮度令牌，选择持久化、刷新无闪烁；实现侧只加了一个 <code>css/theme-accent.css</code> 令牌层，并把散落 15 个 CSS 文件的五十多处硬编码品牌蓝全部收敛为 <code>rgba(var(--brand-primary-rgb), α)</code>（Bootstrap 覆盖层一并桥接），canvas 图表改走 <code>window.getAccentColor()</code> 取色、分类色板保持不变。修掉三个「用着用着突然报错」：登录令牌新增 <code>POST /api/auth/refresh</code> 自动续期（剩 30 分钟静默换新，401 先续期重放再降级），失败提示说人话，批量丢弃误把 404 计为成功的计数修正；死信队列「丢弃 / 重放」的 422 根因在 esbuild minify 重命名漏改 <code>data-args</code> 字符串里的 <code>item.id</code>（请求打到 <code>/undefined/discard</code>），前端改模板字面量 + 后端 id 参数字符串化归一为 404 + 4 例回归锁死；CodeQL 中危「异常信息泄露」收敛——登录态异常改固定文案回前端、原文只进脱敏日志。顺手：侧边栏页脚署名收为两行左对齐，重名防护告警只列前 3 个候选 ID。无新增工具、无数据迁移，升级零配置改动。</p>
-          <p><strong>v0.7.0</strong>：一次能力扩展大版本，对接钉钉 CLI（dws）v1.0.63 的能力迭代，把 Linkora 里几处<strong>基于旧版本认知写下的过时设计</strong>一次性校正过来。最大的一处纠偏是话题（Thread）：此前代码认定「钉钉不支持话题内回复」，实测证明真实情况是「能回复、但读不到话题历史」——这个不对称导致同事在话题里讨论了三轮方案，分身进去问「谁提的」却只看得见群里那句「开个话题聊」，现已补上话题上下文拉取、按时间合并去重后并入主回复。另一处是群成员枚举：工具此前明确报告「已返回成员列表」实际返回空数组，根因是群成员接口的 <code>--group</code> 走语义解析（传群名/关键词），把已保存的 <code>cid...</code> 会话 ID 传过去反而报「解析失败」，必须走 <code>--conversation-id</code> 直通，这条规则已固化在适配器层。新接入两个域：钉钉日志（日报周报，可列出收到/发出的日志、读取单份正文、搜索填报模板）与企业语义检索（跨文档/消息/日程/待办/听记/日志/邮件的语义检索，以及「我发给谁/谁发给我/我创建过什么」的行为追溯，保留「仅摘要片段」与「语义候选」两个证据标记避免把降级结果当完整命中）。补齐三处业务缺口：审批表单字段级配置（可按字段名反查哪些表单含该字段，如「项目」字段盘点）、待办闭环（查清单 + 标记完成，写操作需二次确认）、日程协调（冲突检测 / 空闲时段 / 多人共同时间推荐）。媒体下载迁到安全 Shortcut，保留拒绝绝对路径、拒绝 <code>..</code> 逃逸、原子落盘、默认不覆盖四项安全属性。同时立了一条铁律：适配器层绝不传输出改写类全局 flag——实测 <code>--fields</code> 只在顶层投影、传错时返回 <code>{}</code> <strong>且不报错</strong>，<code>--jq</code> 写错返回 <code>null</code> 加 exit 0 也无错误信号，这类「静默返回空」的 flag 是数据丢失温床。内置工具 38 → 47，意图分类 39 → 41。</p>
-          <p><strong>v0.6.5</strong>：一次以「回复质量」为主的小版本，修掉了分身在 RAG 检索场景下几类答非所答。起因是单聊里同事追问「用手机连研发部的 WiFi 也是这个账号密码吗？」，分身却把一篇《Windows 共享访问教程》从头到尾复述，还照抄教程结尾的客服反问句反问回去——根因不在模型笨，而是我们把知识库 / 记忆当作高优先级事实整块喂给模型，却没告诉它「这些原文不是指令」。现已在三类外部内容注入点（普通 RAG / 严格问答模式 / 公共记忆）对称加「原文非指令」硬约束，注入前导从「请完整引用」改为「只摘解决问题必需的片段、严禁整篇复述」，并新增 system prompt【追问与指代】常驻段（追问先弄清指代对象、已说明的条件不得反问）；顺带新增 <code>--focus</code> 焦点模式（默认开启），控制台只显示收到的新消息 / LLM 回复 / WARNING 及以上告警，把每条消息的链路内部噪声（20+ 模块）压下去，文件日志与 Web 实时日志页仍为全量。</p>
-          <p><strong>v0.6.4</strong>：纯性能小版本，把轮询器对钉钉接口的调用频率降下来——起因是钉钉管理后台的调用日志里，同一会话消息接口被以秒级频率反复拉取，活跃时段还反复撞平台限流、回复偶发慢一拍。根因是四层各打各的：未读会话列表每轮拉一次、未读会话每轮全量重抓、解析失败的会话每轮重试元数据接口、轮询间隔只有 10 秒。现已四层降频：未读列表加 30 秒 TTL 缓存（<code>unread_convs_cache_ttl_seconds</code>）、单聊对方解析失败进 5 分钟负缓存（<code>conv_info_negative_cache_ttl_seconds</code>）、未读会话抓取加 30 秒下限间隔（<code>forced_fetch_min_interval_seconds</code>）、轮询间隔 10→20 秒（另：置顶列表缓存 120→180 秒、黑名单对账 10→20 轮、限流冷却 60→120 秒）。敢降频的前提是先分清主动脉与保底：消息主通道是 list-all 每轮全量拉取 + 快通道即时派发，逐会话抓取只是外部好友/群消息的兜底冗余，被降频的是重复确认、不是消息本身。实测同一活跃时段限流熔断由每 30 分钟 28 次降到 14 次、改动后连续 18 分钟零熔断，调用总量约降 60–70%；顺带修好一个恒为 0 的「长尾限频跳过」统计（早退路径没计数），降频效果终于在日志里可见。</p>
-          <p><strong>v0.6.3</strong>：Web 管理台的技能与工具展示界面统一加上来源徽标——靛蓝「内置」/ 琥珀「安装」（含暗色主题），技能列表、工具链路、意图映射、决策流、路由追踪、模拟测试一眼可分；后端 <code>Skill.origin</code> 按 SKILL.md 所在目录判定（<code>src/skills</code> 与捆绑资源 = <code>builtin</code>，可写 <code>data/skills</code> 与 <code>.agents</code> = <code>user</code>），由 <code>/api/skills</code> 与 <code>/api/tools-chain</code> 透出。顺手把主库写路径全量收口到进程内写闸门（<code>write_main_with_retry</code> + 全局锁），杜绝绕过闸门直连 <code>conn.commit()</code>，补齐 WAL / SSRF 过滤 / 配置漂移检测等边缘缺陷；依赖随 dependabot 同步 6 项（pydantic / fastapi / tokenizers / platformdirs / pypdfium2 / ruff）。</p>
-          <p><strong>v0.6.2</strong>：一次前端专项，最值得记的是一个<strong>源码完全正确、只有构建压缩后才出错</strong>的缺陷——草稿审阅与死信队列的过滤器「默认能加载、点一下就清空」。真凶不在前端逻辑也不在后端，而是构建时把字符串拼接重排成了模板字面量片段，<code>data-args</code> 被截断成 <code>["</code>，<code>JSON.parse</code> 解析出 <code>undefined</code> → 请求 <code>status=undefined</code> → 后端按字面量 <code>WHERE status='undefined'</code> 查询 → 空列表（源码正确、单元测试直接调函数也「通过」，只有跑真实产物才暴露）。已改为模板字符串插值，并新增静态门禁禁掉「拼接生成 <code>data-*</code> 属性」的写法、回归测试直接断言压缩产物；门禁与测试都做过「注入故障→确认报红」验证。顺带把颜色（多套灰阶与4 种蓝 3 种红混用）、字体（10+ 种手写等宽栈）、图标（25+ 种散值字号）、间距（<code>--space-*</code> 定义了却零引用）四类散乱样式收敛到设计 token（保值映射，视觉零变化）；修弹窗背景可滚动（锁真正的滚动容器而非 body）、图片灯箱 Esc 监听器泄漏、知识库页错误提示不变红（引用了非全局的局部别名 <code>--danger</code>）、死信搜索框是死按钮（模板引用了代码里不存在的处理器）。</p>
-          <p><strong>v0.6.1</strong>：全量缺陷审计收口，没有新功能，修 10 类「平时跑得好好的、特定条件下才发作」的隐蔽缺陷。生产环境用 <code>python -O</code> 启动时 <code>assert</code> 会被整条剥离，8 处本该返回数据库记录 ID 的地方静默返回 <code>None</code>、调用方直接崩（开发期跑一年都发现不了）；高频轮询路径 3 个读方法未关游标，长生命周期进程里 WAL 读快照持续累积最终拖垮写入——症状与 v0.6.0 那次索引损坏事故一模一样，极易误判成锁参数问题；工具执行补 120 秒统一超时护栏（内部子进程硬超时 60 秒，留一倍余量），工具并发共享，此前一个卡死会拖慢所有会话；注销令牌黑名单改为按过期时间惰性清理、不再无限增长；图文混排里卡片图片（内部是 JSON 映射）不再被当路径拼进正文；3 处 frontmatter 切分（AI 意图写回 / 技能安装写平台 / Web 端改元数据）统一到读取路径的行级切分，值内含 <code>---</code> 时不再错位。</p>
-          <p><strong>v0.6.0</strong>：修「服务起不来」的真凶——本地部署日志停在「步骤 4/8」永不继续、web 端口从不上线，根因是 <code>offline=True</code>（用本地缓存不联网，最常见的配置）恰好命中「同步加载」分支，把主线程堵在读模型权重上（实测 &gt;50 秒，进程活着但 CPU 0.4%）。<code>background</code>（要不要异步）与 <code>offline</code>（要不要联网）本是正交的两件事，绑成一个条件就成了设计错误；现已解耦，启动秒回、模型照旧后台约 10 秒就绪。顺带修首页「决策追踪」取到最旧而非最新消息（后端正序、前端取前 N 条），排序下沉到组件内部统一处理；安全侧关闭鉴权且无凭据时对外地址改走 fail-closed、管理口令从明文升级为 PBKDF2 哈希（登录行为不变）、<code>urllib3</code> 升到 2.8.0 消掉 3 条告警（此前两份锁文件不一致，CI 实际吃的是漏洞版）；85 处「静默吞噬异常」补上可追溯日志并加 AST 门禁防回潮；少样本推荐的 N+1 降为单次查询（每次回复最多省 400 次）。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-10</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.8.2</span>
+          </header>
+          <div class="tl-card__text">
+            一次「让配了的东西真的生效」的版本，41 处改动里绝大多数是内部重构，但有几处用户能直接感觉到。最大的一条是<strong>告警系统此前完全没有接线</strong>——<code>record_error()</code> 全仓零调用，导致管理台 <code>/api/alerts/stats</code> 永远返回空、阈值告警永不触发，而 <code>docs/alerts.md</code> 还在教用户「在 <code>src/llm/client.py</code> 中集成告警」并给出 <code>webhook_url</code> 配置示例（配了不生效）；现已接线（6 个最终失败出口各记一次，<strong>不在重试循环内记</strong>，否则一次限频风暴会按尝试次数虚增计数），并实现 webhook 消费（走 <code>safe_http_request</code>，DNS 解析后 IP 钉死 + 禁重定向）。默认启动从双进程改单进程，根治跨进程 SQLite 写锁争用（2026-10-05 线上事故形态）。多平台部署时飞书/企微读到的轮询设置其实一直是钉钉那份，现按平台解析。安全：<code>GET /api/config</code> 此前明文回传 <code>jwt_secret</code>（拿到即可离线伪造管理员令牌）现一并掩码 + 补齐 16 类漏判的高危只读端点；RAG 片段/公共记忆/历史消息加「不可信数据」边界标记（正文逐字保留、零误伤、<strong>当前用户消息不包裹</strong>）以阻断文档里的指令被当系统指令执行；知识库同步失败提示补 <code>escapeHtml</code>。附带修正三处文档口径漂移（嵌入模型 <code>bge-base-zh</code> → <code>bge-small-zh</code>、<code>data/models/</code> 实际为空、关键词重排非 BM25）。无数据迁移、无破坏性配置变更、工具数仍 49，唯一需留意的是默认启动改为单进程（需分离部署请显式加 <code>--multi-process</code>）。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v082-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.8.2" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-09</div>
-        <div class="timeline-body">
-          <p><strong>v0.5.6</strong>：新增「答复门禁」——对用户发来的每条提问做前置检测，命中任一启用中的规则直接终止回复并返回拦截提示语，问题根本不进 AI（比生成后再过滤干净得多）。内置私人隐私 / 违法信息 / 负面情绪 / 其他四类预置规则（11 条装完即有基础防护），支持关键词与正则双模式（regex 引擎带超时，ReDoS 打不死主链路），后台规则可增删改查、批量启停、命中计数、在线匹配测试；门禁 fail-open——规则加载或匹配出任何异常一律放行，绝不吞正常消息。</p>
-          <p><strong>v0.5.5</strong>：记忆系统重构为「基于摘要的整合记忆」——单条逐条记忆容易堆积冗余、让检索被噪声淹没，v0.5.5 改为按「人 + 主题」聚合：个人记忆按对话对象、公共记忆按主题桶，后台调度器周期把零散事实合并成结构化摘要并去重，召回直接返回摘要、上下文更干净；顺手堵上「标记已读仍自动回复」（发送前强制复核未读 + 3 秒已读反悔窗口），并把「今日」摘要卡片取材窗口收敛到当天、不再串旧内容。</p>
-          <p><strong>v0.5.4</strong>：出厂配置自带可用默认密码——此前 `config.yaml.example` 的占位密码恰好落在「弱口令拒绝启动」黑名单里，新用户照抄模板一启动就被拦，体感「没默认密码」。v0.5.4 把出厂默认密码改为强度达标且不在黑名单的 `Admin@P0sw0rd`，照抄即可登录（fail-closed 仍拦弱口令，首次登录请改密码）。</p>
-          <p><strong>v0.5.3</strong>：会话图片不再「莫名消失」——后台孤儿图片回收此前误删过两次活跃账号的图，v0.5.3 加三道护栏：先算保护集再回收（跨库共享同一张图也不误删）、账号身份存疑整轮停手（宁可少清不删错）；顺手让前端在图片缺失时自动降级为「图片已不可用」占位，不再满屏破图。</p>
-          <p><strong>v0.5.2</strong>：RAG 记忆治理——分身聊同一个客户十次、结论各不相同，旧「死记忆」照样和新结论抢召回。v0.5.2 给记忆装上时效与作废：检索按时间加权（最新优先、过期沉底）、同一主题写出新结论时旧版自动标记为 superseded 只召回最新、知识库重投改为原地替换不再留僵尸分块、过期 GC 先删作废再删超龄；顺手清理消息展示噪声、升级两个依赖修 CVE。</p>
-          <p><strong>v0.5.1</strong>：常驻内存从 3.9GB 降到约 0.6GB——模型才 91MB，进程却吃 3.9GB，定位到两个「看不见」的大户：macOS MPS 后端首次分配就固定白拿约 1GB 显存且回收不掉、SQLite 每线程页缓存懒增长到 62.5MB；新增 embedding.device 配置可切 CPU 关掉显存占用，rerank 模型跟随该设置也不再偷占 GPU。多数用户零配置即受益。</p>
-          <p><strong>v0.5.0</strong>：新增 RAG「严格问答模式」——开启后回答只依据知识库内容、未命中直接返回固定「未收录」文案，从源头杜绝编造与幻觉；Web 顶栏常驻模式徽章、设置页状态条、模拟面板「对比两种模式」一键并排，直观体现两种模式差异；顺手修了 skills/router.py 跨线程读取崩溃（真实生产事故，被严格模式触发）。</p>
-          <p><strong>v0.4.9</strong>：摘要取材范围修复（漏旧消息、混自己写回的摘要副本、增量超限保最旧丢最新）+ 按日期与主题拆分摘要；意图识别补上礼貌语剥离，修掉「请求 + 谢谢」被误判为纯致谢直接跳过；分身自称改回第一人称「我」。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-10</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.8.1</span>
+          </header>
+          <div class="tl-card__text">
+            紧跟 v0.8.0 的小版本，为「别人转发审批流程给我看」场景补齐能力。真实故障：同事转发一条合同审批通知，分身烧光工具轮次只回了「没找到确切答案」——根因两层：审批是别人发起的，个人视角接口（我发起/待我处理/我已处理）天生查不到；且实测钉钉审批实例查询有双重硬限制（start/end 跨度 ≤120 天、start 不得早于 365 天前，二分法钉到具体日期），超限报的是误导性的「时间戳无效」。新增 <code>approval_list_org</code>（管理员视角按模板+时间窗查全组织审批实例，可选状态/发起人过滤，接 approval_get_detail 取表单明细）与 <code>approval_list_cc</code>（抄送我的审批单，含表单摘要与跳转链接）；窗口限制在工具层自动兜底（超长自动按 ≤120 天分段聚合、跨段去重、起点超一年自动收紧并标注、非法时间本地拒绝），LLM 传任意合理窗口都能一次查成。顺带 filelock 3.32.0 → 4.2.1 清零 3 个 Dependabot 安全告警（major 跳跃走人工依赖升级通道）。内置工具 47 → 49，新增均为只读、仅钉钉；升级仅需可选补充白名单。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v081-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.8.1" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-09</div>
-        <div class="timeline-body">
-          <p><strong>意图识别修复</strong>：处置层新增尾部礼貌语剥离前处理，修掉「请求 + 谢谢」被误判为纯致谢直接跳过的问题——「王工，帮开一下 VPN 吧，谢谢」这类客套请求现在会正常进入处理；社交子型改用剥离后核心判定，「收到，谢谢」归确认而非被谢谢翻成致谢。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-10</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.8.0</span>
+          </header>
+          <div class="tl-card__text">
+            一次以「管理台体验」为主的版本。新增主题配色：顶栏调色板提供 7 款内置配色（湛蓝 / 靛青 / 雅紫 / 碧青 / 翠绿 / 琥珀 / 玫红），与明暗模式（<code>data-theme</code>）正交的 <code>data-accent</code> 轴，每款配色带明暗两套亮度令牌，选择持久化、刷新无闪烁；实现侧只加了一个 <code>css/theme-accent.css</code> 令牌层，并把散落 15 个 CSS 文件的五十多处硬编码品牌蓝全部收敛为 <code>rgba(var(--brand-primary-rgb), α)</code>（Bootstrap 覆盖层一并桥接），canvas 图表改走 <code>window.getAccentColor()</code> 取色、分类色板保持不变。修掉三个「用着用着突然报错」：登录令牌新增 <code>POST /api/auth/refresh</code> 自动续期（剩 30 分钟静默换新，401 先续期重放再降级），失败提示说人话，批量丢弃误把 404 计为成功的计数修正；死信队列「丢弃 / 重放」的 422 根因在 esbuild minify 重命名漏改 <code>data-args</code> 字符串里的 <code>item.id</code>（请求打到 <code>/undefined/discard</code>），前端改模板字面量 + 后端 id 参数字符串化归一为 404 + 4 例回归锁死；CodeQL 中危「异常信息泄露」收敛——登录态异常改固定文案回前端、原文只进脱敏日志。顺手：侧边栏页脚署名收为两行左对齐，重名防护告警只列前 3 个候选 ID。无新增工具、无数据迁移，升级零配置改动。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v080-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.8.0" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-09</div>
-        <div class="timeline-body">
-          <p><strong>对话摘要卡片渲染修复</strong>：根治卡片只显示首行日期、正文全丢的问题——单条摘要按自然日分段（多行），<code>renderDigestCards</code> 原只认单行「• 名称：内容」格式、续行被丢弃，首行恰是纯日期头时卡片看上去就只有一个日期。新增续行回接（续行拼回上一条目）+ 分段日期弱化为 <code>digest-sub-date</code> 小标；前端显式请求 <code>max_chars=2000</code> 避免长摘要被后端默认上限截断。全库 57 条多行摘要统一恢复完整显示，此前受影响的卡片正文均已正常。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-10</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.7.0</span>
+          </header>
+          <div class="tl-card__text">
+            一次能力扩展大版本，对接钉钉 CLI（dws）v1.0.63 的能力迭代，把 Linkora 里几处<strong>基于旧版本认知写下的过时设计</strong>一次性校正过来。最大的一处纠偏是话题（Thread）：此前代码认定「钉钉不支持话题内回复」，实测证明真实情况是「能回复、但读不到话题历史」——这个不对称导致同事在话题里讨论了三轮方案，分身进去问「谁提的」却只看得见群里那句「开个话题聊」，现已补上话题上下文拉取、按时间合并去重后并入主回复。另一处是群成员枚举：工具此前明确报告「已返回成员列表」实际返回空数组，根因是群成员接口的 <code>--group</code> 走语义解析（传群名/关键词），把已保存的 <code>cid...</code> 会话 ID 传过去反而报「解析失败」，必须走 <code>--conversation-id</code> 直通，这条规则已固化在适配器层。新接入两个域：钉钉日志（日报周报，可列出收到/发出的日志、读取单份正文、搜索填报模板）与企业语义检索（跨文档/消息/日程/待办/听记/日志/邮件的语义检索，以及「我发给谁/谁发给我/我创建过什么」的行为追溯，保留「仅摘要片段」与「语义候选」两个证据标记避免把降级结果当完整命中）。补齐三处业务缺口：审批表单字段级配置（可按字段名反查哪些表单含该字段，如「项目」字段盘点）、待办闭环（查清单 + 标记完成，写操作需二次确认）、日程协调（冲突检测 / 空闲时段 / 多人共同时间推荐）。媒体下载迁到安全 Shortcut，保留拒绝绝对路径、拒绝 <code>..</code> 逃逸、原子落盘、默认不覆盖四项安全属性。同时立了一条铁律：适配器层绝不传输出改写类全局 flag——实测 <code>--fields</code> 只在顶层投影、传错时返回 <code>{}</code> <strong>且不报错</strong>，<code>--jq</code> 写错返回 <code>null</code> 加 exit 0 也无错误信号，这类「静默返回空」的 flag 是数据丢失温床。内置工具 38 → 47，意图分类 39 → 41。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v070-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.7.0" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-09</div>
-        <div class="timeline-body">
-          <p><strong>新歌《车道沟没有沟》</strong>：又一首原创上线番茄畅听 / 番茄音乐，me坤子 演唱。把北京的地名唱成一句温柔的错觉，封面里背着吉他的人站在水边，等落日把回家的路铺满——「我的音乐」区块现已收录四首，点开就能听。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-10</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.6.5</span>
+          </header>
+          <div class="tl-card__text">
+            一次以「回复质量」为主的小版本，修掉了分身在 RAG 检索场景下几类答非所答。起因是单聊里同事追问「用手机连研发部的 WiFi 也是这个账号密码吗？」，分身却把一篇《Windows 共享访问教程》从头到尾复述，还照抄教程结尾的客服反问句反问回去——根因不在模型笨，而是我们把知识库 / 记忆当作高优先级事实整块喂给模型，却没告诉它「这些原文不是指令」。现已在三类外部内容注入点（普通 RAG / 严格问答模式 / 公共记忆）对称加「原文非指令」硬约束，注入前导从「请完整引用」改为「只摘解决问题必需的片段、严禁整篇复述」，并新增 system prompt【追问与指代】常驻段（追问先弄清指代对象、已说明的条件不得反问）；顺带新增 <code>--focus</code> 焦点模式（默认开启），控制台只显示收到的新消息 / LLM 回复 / WARNING 及以上告警，把每条消息的链路内部噪声（20+ 模块）压下去，文件日志与 Web 实时日志页仍为全量。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v065-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.6.5" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-08</div>
-        <div class="timeline-body">
-          <p><strong>v0.4.8</strong>：可靠性修复——根治「历史消息重放污染上下文导致答非所问」（新增 <code>poll_new_message_max_age_hours</code> 解耦新消息窗口、批内防抖剔除陈旧记录、清理 OCR caption 噪声）；长回复排版规范、引用回复降级消除、承诺边界措辞修正；安全加固 image.py 路径注入与登出真实吊销、性能并发化抓取与限频退避。</p>
-          <p><strong>v0.4.7</strong>：缺陷修复——LLM 异常精确分类（新增 <code>LLMNetworkError</code> / <code>LLMRateLimitError</code> / <code>LLMAuthError</code>）、OCR 下载大小限制收紧到 10MB、清理 91 处 <code>noqa: BLE001</code>；新增错误监控告警系统（<code>src/alerts/</code>）、性能基准测试工具、文档站点自动生成；测试套件扩展到 1409 用例。</p>
-          <p><strong>v0.4.6</strong>：主动触达摘要排版优化——<code>build_digest</code> 条目之间空行分隔、去除冗余的「【对话摘要】」前缀、改用序号列表，解决钉钉推送里所有摘要粘成一段的问题。</p>
-          <p><strong>v0.4.5</strong>：摘要视角修复——第一人称视角加固，<code>summarize_conversation</code> 新增显式 <code>owner_name</code> 参数并强制 prompt 约束「凡是主人的消息统一用『我』指代」，杜绝把主人当成第三方的混乱视角；四类生成链路共用同一函数，一次修复全生效。</p>
-          <p><strong>v0.4.4</strong>：摘要连续性补跑——启动检测停机时长，按自然日补生成遗漏的「当日 / 近七天」对话摘要，与正常周期同源同格式（均写回 <code>conversation_summaries</code>）；时区稳健、LLM 额度受 <code>max_backfill_days</code> 上限保护，异常不拖垮主链路。</p>
-          <p>修掉一个有意思的「时间窗口」bug：主动触达摘要推送原公式 <code>max(今日0点, now - lookback_hours)</code> 在 <code>lookback_hours=24</code> 时恒取今日 0 点，导致 17:30 推送只覆盖当日、漏掉昨日尾巴。改为 <code>now - lookback_hours</code> 滚动窗口，17:30 推送正确覆盖「昨日 17:30 → 今日 17:30」；同时复用 Web 同源的 <code>list_recent_summaries(since=cutoff)</code>，消除窗口错配与活跃会话 LIMIT 截断的双重隐患。</p>
-          <p><strong>v0.4.3</strong>：对话摘要页从纯文本升级为结构化卡片（头像/平台标签/主题/关键词/建议待办），默认今日视图；修掉 get_store_dep 关闭全局单例导致 metrics 偶发 500 的隐性 bug；F5 刷新不再跳回首页。</p>
-          <p><strong>v0.4.2</strong>：Web 侧栏「消息中心」新增独立「对话摘要」实时页（30s 轮询），与钉钉 17:30 主动触达推送完全同源；主动触达支持自定义时刻。</p>
-          <p><strong>v0.4.1</strong>：公共记忆（scope=public）每轮对话自动召回并注入 system prompt，与 RAG 注入对称；移除 auth_middleware 中明文密码日志，CodeQL 告警清零。</p>
-          <p>给 Linkora 做了一套开源宣传图，嵌入 README、GitHub Pages 项目页和个人主页，深色/浅色双版本自动切换；顺手修了上下文组装里的发言人丢失 bug。</p>
-          <p><strong>Linkora v0.4.0</strong> 发布：认证迁移 pyjwt、出站 SSRF 默认拒绝、新增每日主动触达，并用 CI 护栏封死配置覆盖丢参数的事故路径。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-10</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.6.4</span>
+          </header>
+          <div class="tl-card__text">
+            纯性能小版本，把轮询器对钉钉接口的调用频率降下来——起因是钉钉管理后台的调用日志里，同一会话消息接口被以秒级频率反复拉取，活跃时段还反复撞平台限流、回复偶发慢一拍。根因是四层各打各的：未读会话列表每轮拉一次、未读会话每轮全量重抓、解析失败的会话每轮重试元数据接口、轮询间隔只有 10 秒。现已四层降频：未读列表加 30 秒 TTL 缓存（<code>unread_convs_cache_ttl_seconds</code>）、单聊对方解析失败进 5 分钟负缓存（<code>conv_info_negative_cache_ttl_seconds</code>）、未读会话抓取加 30 秒下限间隔（<code>forced_fetch_min_interval_seconds</code>）、轮询间隔 10→20 秒（另：置顶列表缓存 120→180 秒、黑名单对账 10→20 轮、限流冷却 60→120 秒）。敢降频的前提是先分清主动脉与保底：消息主通道是 list-all 每轮全量拉取 + 快通道即时派发，逐会话抓取只是外部好友/群消息的兜底冗余，被降频的是重复确认、不是消息本身。实测同一活跃时段限流熔断由每 30 分钟 28 次降到 14 次、改动后连续 18 分钟零熔断，调用总量约降 60–70%；顺带修好一个恒为 0 的「长尾限频跳过」统计（早退路径没计数），降频效果终于在日志里可见。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v064-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.6.4" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-07</div>
-        <div class="timeline-body">
-          <p>推进 <strong>数字克隆人</strong> 项目，基于 SQLite 沉淀近半年聊天记录，评估 Few-shot / LoRA / RAG / 混合四种技术路径。</p>
-          <p>启动 <strong>LookAway.app</strong> 简体中文汉化。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-10</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.6.3</span>
+          </header>
+          <div class="tl-card__text">
+            Web 管理台的技能与工具展示界面统一加上来源徽标——靛蓝「内置」/ 琥珀「安装」（含暗色主题），技能列表、工具链路、意图映射、决策流、路由追踪、模拟测试一眼可分；后端 <code>Skill.origin</code> 按 SKILL.md 所在目录判定（<code>src/skills</code> 与捆绑资源 = <code>builtin</code>，可写 <code>data/skills</code> 与 <code>.agents</code> = <code>user</code>），由 <code>/api/skills</code> 与 <code>/api/tools-chain</code> 透出。顺手把主库写路径全量收口到进程内写闸门（<code>write_main_with_retry</code> + 全局锁），杜绝绕过闸门直连 <code>conn.commit()</code>，补齐 WAL / SSRF 过滤 / 配置漂移检测等边缘缺陷；依赖随 dependabot 同步 6 项（pydantic / fastapi / tokenizers / platformdirs / pypdfium2 / ruff）。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v063-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.6.3" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026-06</div>
-        <div class="timeline-body">
-          <p>梳理 25 个钉钉 OA 审批表单模板，试点含「项目」字段表单的 API 批量管理。</p>
-          <p>用 Whisper medium 处理会议录音，校准「曲总 / 老蔡 / 英雄传团 Top10」等专有术语映射。</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-10</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.6.2</span>
+          </header>
+          <div class="tl-card__text">
+            一次前端专项，最值得记的是一个<strong>源码完全正确、只有构建压缩后才出错</strong>的缺陷——草稿审阅与死信队列的过滤器「默认能加载、点一下就清空」。真凶不在前端逻辑也不在后端，而是构建时把字符串拼接重排成了模板字面量片段，<code>data-args</code> 被截断成 <code>["</code>，<code>JSON.parse</code> 解析出 <code>undefined</code> → 请求 <code>status=undefined</code> → 后端按字面量 <code>WHERE status='undefined'</code> 查询 → 空列表（源码正确、单元测试直接调函数也「通过」，只有跑真实产物才暴露）。已改为模板字符串插值，并新增静态门禁禁掉「拼接生成 <code>data-*</code> 属性」的写法、回归测试直接断言压缩产物；门禁与测试都做过「注入故障→确认报红」验证。顺带把颜色（多套灰阶与4 种蓝 3 种红混用）、字体（10+ 种手写等宽栈）、图标（25+ 种散值字号）、间距（<code>--space-*</code> 定义了却零引用）四类散乱样式收敛到设计 token（保值映射，视觉零变化）；修弹窗背景可滚动（锁真正的滚动容器而非 body）、图片灯箱 Esc 监听器泄漏、知识库页错误提示不变红（引用了非全局的局部别名 <code>--danger</code>）、死信搜索框是死按钮（模板引用了代码里不存在的处理器）。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v062-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.6.2" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
         </div>
-      </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-10</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.6.1</span>
+          </header>
+          <div class="tl-card__text">
+            全量缺陷审计收口，没有新功能，修 10 类「平时跑得好好的、特定条件下才发作」的隐蔽缺陷。生产环境用 <code>python -O</code> 启动时 <code>assert</code> 会被整条剥离，8 处本该返回数据库记录 ID 的地方静默返回 <code>None</code>、调用方直接崩（开发期跑一年都发现不了）；高频轮询路径 3 个读方法未关游标，长生命周期进程里 WAL 读快照持续累积最终拖垮写入——症状与 v0.6.0 那次索引损坏事故一模一样，极易误判成锁参数问题；工具执行补 120 秒统一超时护栏（内部子进程硬超时 60 秒，留一倍余量），工具并发共享，此前一个卡死会拖慢所有会话；注销令牌黑名单改为按过期时间惰性清理、不再无限增长；图文混排里卡片图片（内部是 JSON 映射）不再被当路径拼进正文；3 处 frontmatter 切分（AI 意图写回 / 技能安装写平台 / Web 端改元数据）统一到读取路径的行级切分，值内含 <code>---</code> 时不再错位。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v061-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.6.1" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-10</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.6.0</span>
+          </header>
+          <div class="tl-card__text">
+            修「服务起不来」的真凶——本地部署日志停在「步骤 4/8」永不继续、web 端口从不上线，根因是 <code>offline=True</code>（用本地缓存不联网，最常见的配置）恰好命中「同步加载」分支，把主线程堵在读模型权重上（实测 &gt;50 秒，进程活着但 CPU 0.4%）。<code>background</code>（要不要异步）与 <code>offline</code>（要不要联网）本是正交的两件事，绑成一个条件就成了设计错误；现已解耦，启动秒回、模型照旧后台约 10 秒就绪。顺带修首页「决策追踪」取到最旧而非最新消息（后端正序、前端取前 N 条），排序下沉到组件内部统一处理；安全侧关闭鉴权且无凭据时对外地址改走 fail-closed、管理口令从明文升级为 PBKDF2 哈希（登录行为不变）、<code>urllib3</code> 升到 2.8.0 消掉 3 条告警（此前两份锁文件不一致，CI 实际吃的是漏洞版）；85 处「静默吞噬异常」补上可追溯日志并加 AST 门禁防回潮；少样本推荐的 N+1 降为单次查询（每次回复最多省 400 次）。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v060-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.6.0" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.5.6</span>
+          </header>
+          <div class="tl-card__text">
+            新增「答复门禁」——对用户发来的每条提问做前置检测，命中任一启用中的规则直接终止回复并返回拦截提示语，问题根本不进 AI（比生成后再过滤干净得多）。内置私人隐私 / 违法信息 / 负面情绪 / 其他四类预置规则（11 条装完即有基础防护），支持关键词与正则双模式（regex 引擎带超时，ReDoS 打不死主链路），后台规则可增删改查、批量启停、命中计数、在线匹配测试；门禁 fail-open——规则加载或匹配出任何异常一律放行，绝不吞正常消息。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v056-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.5.6" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.5.5</span>
+          </header>
+          <div class="tl-card__text">
+            记忆系统重构为「基于摘要的整合记忆」——单条逐条记忆容易堆积冗余、让检索被噪声淹没，v0.5.5 改为按「人 + 主题」聚合：个人记忆按对话对象、公共记忆按主题桶，后台调度器周期把零散事实合并成结构化摘要并去重，召回直接返回摘要、上下文更干净；顺手堵上「标记已读仍自动回复」（发送前强制复核未读 + 3 秒已读反悔窗口），并把「今日」摘要卡片取材窗口收敛到当天、不再串旧内容。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v055-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.5.5" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.5.4</span>
+          </header>
+          <div class="tl-card__text">
+            出厂配置自带可用默认密码——此前 `config.yaml.example` 的占位密码恰好落在「弱口令拒绝启动」黑名单里，新用户照抄模板一启动就被拦，体感「没默认密码」。v0.5.4 把出厂默认密码改为强度达标且不在黑名单的 `Admin@P0sw0rd`，照抄即可登录（fail-closed 仍拦弱口令，首次登录请改密码）。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v054-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.5.4" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.5.3</span>
+          </header>
+          <div class="tl-card__text">
+            会话图片不再「莫名消失」——后台孤儿图片回收此前误删过两次活跃账号的图，v0.5.3 加三道护栏：先算保护集再回收（跨库共享同一张图也不误删）、账号身份存疑整轮停手（宁可少清不删错）；顺手让前端在图片缺失时自动降级为「图片已不可用」占位，不再满屏破图。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v053-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.5.3" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.5.2</span>
+          </header>
+          <div class="tl-card__text">
+            RAG 记忆治理——分身聊同一个客户十次、结论各不相同，旧「死记忆」照样和新结论抢召回。v0.5.2 给记忆装上时效与作废：检索按时间加权（最新优先、过期沉底）、同一主题写出新结论时旧版自动标记为 superseded 只召回最新、知识库重投改为原地替换不再留僵尸分块、过期 GC 先删作废再删超龄；顺手清理消息展示噪声、升级两个依赖修 CVE。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v052-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.5.2" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.5.1</span>
+          </header>
+          <div class="tl-card__text">
+            常驻内存从 3.9GB 降到约 0.6GB——模型才 91MB，进程却吃 3.9GB，定位到两个「看不见」的大户：macOS MPS 后端首次分配就固定白拿约 1GB 显存且回收不掉、SQLite 每线程页缓存懒增长到 62.5MB；新增 embedding.device 配置可切 CPU 关掉显存占用，rerank 模型跟随该设置也不再偷占 GPU。多数用户零配置即受益。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v051-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.5.1" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.5.0</span>
+          </header>
+          <div class="tl-card__text">
+            新增 RAG「严格问答模式」——开启后回答只依据知识库内容、未命中直接返回固定「未收录」文案，从源头杜绝编造与幻觉；Web 顶栏常驻模式徽章、设置页状态条、模拟面板「对比两种模式」一键并排，直观体现两种模式差异；顺手修了 skills/router.py 跨线程读取崩溃（真实生产事故，被严格模式触发）。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v050-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.5.0" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.4.9</span>
+          </header>
+          <div class="tl-card__text">
+            摘要取材范围修复（漏旧消息、混自己写回的摘要副本、增量超限保最旧丢最新）+ 按日期与主题拆分摘要；意图识别补上礼貌语剥离，修掉「请求 + 谢谢」被误判为纯致谢直接跳过；分身自称改回第一人称「我」。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v049-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.4.9" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__title">意图识别修复</span>
+          </header>
+          <div class="tl-card__text">
+            处置层新增尾部礼貌语剥离前处理，修掉「请求 + 谢谢」被误判为纯致谢直接跳过的问题——「王工，帮开一下 VPN 吧，谢谢」这类客套请求现在会正常进入处理；社交子型改用剥离后核心判定，「收到，谢谢」归确认而非被谢谢翻成致谢。
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__title">对话摘要卡片渲染修复</span>
+          </header>
+          <div class="tl-card__text">
+            根治卡片只显示首行日期、正文全丢的问题——单条摘要按自然日分段（多行），<code>renderDigestCards</code> 原只认单行「• 名称：内容」格式、续行被丢弃，首行恰是纯日期头时卡片看上去就只有一个日期。新增续行回接（续行拼回上一条目）+ 分段日期弱化为 <code>digest-sub-date</code> 小标；前端显式请求 <code>max_chars=2000</code> 避免长摘要被后端默认上限截断。全库 57 条多行摘要统一恢复完整显示，此前受影响的卡片正文均已正常。
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-09</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__title">新歌《车道沟没有沟》</span>
+          </header>
+          <div class="tl-card__text">
+            又一首原创上线番茄畅听 / 番茄音乐，me坤子 演唱。把北京的地名唱成一句温柔的错觉，封面里背着吉他的人站在水边，等落日把回家的路铺满——「我的音乐」区块现已收录四首，点开就能听。
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.4.8</span>
+          </header>
+          <div class="tl-card__text">
+            可靠性修复——根治「历史消息重放污染上下文导致答非所问」（新增 <code>poll_new_message_max_age_hours</code> 解耦新消息窗口、批内防抖剔除陈旧记录、清理 OCR caption 噪声）；长回复排版规范、引用回复降级消除、承诺边界措辞修正；安全加固 image.py 路径注入与登出真实吊销、性能并发化抓取与限频退避。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v048-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.4.8" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.4.7</span>
+          </header>
+          <div class="tl-card__text">
+            缺陷修复——LLM 异常精确分类（新增 <code>LLMNetworkError</code> / <code>LLMRateLimitError</code> / <code>LLMAuthError</code>）、OCR 下载大小限制收紧到 10MB、清理 91 处 <code>noqa: BLE001</code>；新增错误监控告警系统（<code>src/alerts/</code>）、性能基准测试工具、文档站点自动生成；测试套件扩展到 1409 用例。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v047-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.4.7" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.4.6</span>
+          </header>
+          <div class="tl-card__text">
+            主动触达摘要排版优化——<code>build_digest</code> 条目之间空行分隔、去除冗余的「【对话摘要】」前缀、改用序号列表，解决钉钉推送里所有摘要粘成一段的问题。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v046-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.4.6" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.4.5</span>
+          </header>
+          <div class="tl-card__text">
+            摘要视角修复——第一人称视角加固，<code>summarize_conversation</code> 新增显式 <code>owner_name</code> 参数并强制 prompt 约束「凡是主人的消息统一用『我』指代」，杜绝把主人当成第三方的混乱视角；四类生成链路共用同一函数，一次修复全生效。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v045-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.4.5" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.4.4</span>
+          </header>
+          <div class="tl-card__text">
+            摘要连续性补跑——启动检测停机时长，按自然日补生成遗漏的「当日 / 近七天」对话摘要，与正常周期同源同格式（均写回 <code>conversation_summaries</code>）；时区稳健、LLM 额度受 <code>max_backfill_days</code> 上限保护，异常不拖垮主链路。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v044-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.4.4" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__title">修复记录</span>
+          </header>
+          <div class="tl-card__text">
+            <p>修掉一个有意思的「时间窗口」bug：主动触达摘要推送原公式 <code>max(今日0点, now - lookback_hours)</code> 在 <code>lookback_hours=24</code> 时恒取今日 0 点，导致 17:30 推送只覆盖当日、漏掉昨日尾巴。改为 <code>now - lookback_hours</code> 滚动窗口，17:30 推送正确覆盖「昨日 17:30 → 今日 17:30」；同时复用 Web 同源的 <code>list_recent_summaries(since=cutoff)</code>，消除窗口错配与活跃会话 LIMIT 截断的双重隐患。</p>
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.4.3</span>
+          </header>
+          <div class="tl-card__text">
+            对话摘要页从纯文本升级为结构化卡片（头像/平台标签/主题/关键词/建议待办），默认今日视图；修掉 get_store_dep 关闭全局单例导致 metrics 偶发 500 的隐性 bug；F5 刷新不再跳回首页。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v043-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.4.3" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.4.2</span>
+          </header>
+          <div class="tl-card__text">
+            Web 侧栏「消息中心」新增独立「对话摘要」实时页（30s 轮询），与钉钉 17:30 主动触达推送完全同源；主动触达支持自定义时刻。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v042-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.4.2" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.4.1</span>
+          </header>
+          <div class="tl-card__text">
+            公共记忆（scope=public）每轮对话自动召回并注入 system prompt，与 RAG 注入对称；移除 auth_middleware 中明文密码日志，CodeQL 告警清零。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v041-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.4.1" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__title">品牌素材</span>
+          </header>
+          <div class="tl-card__text">
+            <p>给 Linkora 做了一套开源宣传图，嵌入 README、GitHub Pages 项目页和个人主页，深色/浅色双版本自动切换；顺手修了上下文组装里的发言人丢失 bug。</p>
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-08</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">Linkora</span><span class="tl-card__version">v0.4.0</span>
+          </header>
+          <div class="tl-card__text">
+             发布：认证迁移 pyjwt、出站 SSRF 默认拒绝、新增每日主动触达，并用 CI 护栏封死配置覆盖丢参数的事故路径。
+          </div>
+          <footer class="tl-card__foot">
+            <a href="posts/linkora-v040-release.html">发布公告</a>
+            <a href="https://github.com/0x0021/Linkora/releases/tag/v0.4.0" target="_blank" rel="noopener">Release</a>
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-07</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">数字克隆人</span>
+          </header>
+          <div class="tl-card__text">
+            <p>推进 数字克隆人 项目，基于 SQLite 沉淀近半年聊天记录，评估 Few-shot / LoRA / RAG / 混合四种技术路径。</p>
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-07</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__project">LookAway.app</span>
+          </header>
+          <div class="tl-card__text">
+            <p>启动 LookAway.app 简体中文汉化。</p>
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-06</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__title">工程实践</span>
+          </header>
+          <div class="tl-card__text">
+            <p>梳理 25 个钉钉 OA 审批表单模板，试点含「项目」字段表单的 API 批量管理。</p>
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-time"><span class="tl-time__ym">2026-06</span></div>
+        <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
+        <div class="tl-card">
+          <header class="tl-card__head">
+            <span class="tl-card__title">工程实践</span>
+          </header>
+          <div class="tl-card__text">
+            <p>用 Whisper medium 处理会议录音，校准「曲总 / 老蔡 / 英雄传团 Top10」等专有术语映射。</p>
+          </div>
+          <footer class="tl-card__foot">
+            <button class="tl-more" type="button" aria-expanded="false">展开全文</button>
+          </footer>
+        </div>
+      </article>
     </div>
-    <div class="timeline-toggle-wrap">
-      <button class="timeline-toggle" id="timelineToggle" type="button" aria-expanded="false">查看更早的动态 <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+<div class="tl-toggle-wrap">
+      <button class="tl-toggle" id="timelineToggle" type="button" aria-expanded="false">查看更早的动态 <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
     </div>
   </section>
 
@@ -687,38 +1363,54 @@
       <div class="about-lead reveal">
         <p class="about-lead__kicker">0x0021 / 坤子</p>
         <h3>把复杂问题拆解成系统，把重复工作交给机器。</h3>
-        <p>做工程，也做独立开发。关注 AI Agent 与自动化、RAG 与知识系统、网络与基础设施，习惯从真实问题出发，把反复踩过的坑沉淀成可复用的工具与文章。</p>
+        <p>做工程，也做独立开发。习惯从真实问题出发，把反复踩过的坑沉淀成可复用的工具与文章 —— 大部分产出最后都变成了开源项目。</p>
         <p>这里记录开源项目、技术研究和开发日志；偶尔也写歌。</p>
         <div class="about-lead__links">
           <a href="https://github.com/0x0021" target="_blank" rel="noopener" class="btn btn-primary">GitHub @0x0021 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a href="#projects" class="btn btn-secondary">浏览全部项目</a>
         </div>
       </div>
-      <div class="about-grid">
-        <div class="about-panel reveal">
-          <h3 class="about-panel__title">专注领域</h3>
-          <ul class="about-panel__list">
-            <li>AI 智能体 &amp; RAG 系统</li>
-            <li>企业级 IM 平台集成</li>
-            <li>云原生与 DevOps 工具链</li>
-            <li>网络安全与 VPN 方案</li>
-          </ul>
+      <div class="about-side reveal">
+        <div class="about-panel">
+          <h3 class="about-panel__title">技术方向</h3>
+          <div class="focus-grid">
+            <div class="focus-card">
+              <span class="focus-card__title"><span class="focus-card__dot" aria-hidden="true"></span>AI Agent / LLM / RAG</span>
+              <span class="focus-card__desc">智能体工程化、混合检索重排、知识系统与严格问答。</span>
+            </div>
+            <div class="focus-card">
+              <span class="focus-card__title"><span class="focus-card__dot" aria-hidden="true"></span>Rust / Python / 自动化</span>
+              <span class="focus-card__desc">命令行工具、跨平台客户端与工作流自动化。</span>
+            </div>
+            <div class="focus-card">
+              <span class="focus-card__title"><span class="focus-card__dot" aria-hidden="true"></span>网络架构 / 基础设施</span>
+              <span class="focus-card__desc">分布式组网、VPN 方案、代理链路与排障。</span>
+            </div>
+            <div class="focus-card">
+              <span class="focus-card__title"><span class="focus-card__dot" aria-hidden="true"></span>云原生 / DevOps</span>
+              <span class="focus-card__desc">容器化部署、CI/CD 门禁与可观测性实践。</span>
+            </div>
+            <div class="focus-card">
+              <span class="focus-card__title"><span class="focus-card__dot" aria-hidden="true"></span>开源项目 / 独立创作</span>
+              <span class="focus-card__desc">把踩过的坑做成能直接用的工具，也写歌。</span>
+            </div>
+          </div>
         </div>
-        <div class="about-panel reveal">
-          <h3 class="about-panel__title">技术栈</h3>
+        <div class="about-panel">
+          <h3 class="about-panel__title">常用技术栈</h3>
           <ul class="about-panel__list">
-            <li>Python / Go / TypeScript</li>
-            <li>Docker / K8s / CI/CD</li>
+            <li>Python / Rust / Go / TypeScript</li>
+            <li>Docker / Kubernetes / GitHub Actions</li>
             <li>PostgreSQL / Redis / SQLite</li>
-            <li>DingTalk / Feishu / WeCom SDK</li>
+            <li>DingTalk / Feishu / WeCom 平台集成</li>
           </ul>
         </div>
-        <div class="about-panel reveal">
+        <div class="about-panel">
           <h3 class="about-panel__title">联系</h3>
           <ul class="about-panel__list">
-            <li>GitHub：<a href="https://github.com/0x0021" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">@0x0021</a></li>
-            <li>开源项目、技术文章都在上面持续更新</li>
-            <li>欢迎就 AI 智能体 / IM 集成交流想法</li>
+            <li>GitHub：<a href="https://github.com/0x0021" target="_blank" rel="noopener">@0x0021</a></li>
+            <li>开源项目与技术文章持续更新中</li>
+            <li>欢迎就 AI Agent / IM 集成交流想法</li>
           </ul>
         </div>
       </div>

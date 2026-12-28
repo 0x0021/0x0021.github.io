@@ -125,7 +125,9 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   update();
 })();
 
-// ── 文章搜索 + 分类筛选 + Featured Article + 分页 ──
+// ── 文章搜索 + 分类筛选 + 分页 ──
+// 状态与渲染分离：filtered 是唯一真源，空状态与列表显隐由同一处派生，
+// 保证「有结果时不会出现空状态、无结果时不会出现列表」。
 (function () {
   const grid = document.getElementById('postsGrid');
   if (!grid) return;
@@ -176,8 +178,9 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   function cardData(c) {
     const t = c.querySelector('.post-card__title')?.textContent || '';
     const e = c.querySelector('.post-card__excerpt')?.textContent || '';
+    const m = c.querySelector('.post-card__meta')?.textContent || '';
     const tags = Array.from(c.querySelectorAll('.post-card__tags .tag')).map(x => x.textContent.trim());
-    return { hay: norm(t + ' ' + e + ' ' + tags.join(' ')), tags: tags.map(norm) };
+    return { hay: norm(t + ' ' + e + ' ' + m + ' ' + tags.join(' ')), tags: tags.map(norm) };
   }
   const cache = new Map(cards.map(c => [c, cardData(c)]));
 
@@ -235,13 +238,20 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     if (currentPage > totalPages) currentPage = totalPages;
     const start = (currentPage - 1) * PAGE_SIZE;
     const end = start + PAGE_SIZE;
-    cards.forEach(c => { c.style.display = 'none'; c.classList.remove('post-card--featured'); });
+
+    // 显隐由 filtered 统一派生：有结果才显示网格，有结果为零才显示空状态
+    cards.forEach(c => {
+      c.hidden = true;
+      c.classList.remove('post-card--featured');
+    });
     const visible = filtered.slice(start, end);
     visible.forEach((c, i) => {
-      c.style.display = '';
+      c.hidden = false;
       if (i === 0) c.classList.add('post-card--featured');
     });
-    if (count) count.textContent = `共 ${total} 篇`;
+
+    grid.hidden = total === 0;
+    if (count) count.textContent = total === 0 ? '无匹配结果' : `共 ${total} 篇`;
     if (empty) empty.hidden = total !== 0;
     renderPager(totalPages);
   }
@@ -265,47 +275,90 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   apply();
 })();
 
-// ── 近期动态：长条目折叠 + 更早动态展开 ──
+// ── 开发动态：摘要默认收起，点击展开全文 + 更早动态折叠 ──
 (function () {
   const tl = document.querySelector('.timeline');
   if (!tl) return;
   const btn = document.getElementById('timelineToggle');
-  const items = Array.from(tl.querySelectorAll('.timeline-item'));
-  const VISIBLE = 5;
+  const items = Array.from(tl.querySelectorAll('.tl-item'));
+  const VISIBLE = 6;
 
-  items.forEach(item => {
-    const body = item.querySelector('.timeline-body');
-    if (!body) return;
-    // 内容超过约 4 行时默认收起，完整原文保留在 DOM 中
-    if (body.scrollHeight > 150) {
-      body.classList.add('is-clamped');
-      const expand = document.createElement('button');
-      expand.type = 'button';
-      expand.className = 'timeline-expand';
-      expand.textContent = '展开全文';
-      expand.setAttribute('aria-expanded', 'false');
-      expand.addEventListener('click', () => {
-        const open = !body.classList.contains('is-expanded');
-        body.classList.toggle('is-expanded', open);
-        expand.textContent = open ? '收起' : '展开全文';
-        expand.setAttribute('aria-expanded', String(open));
-      });
-      item.appendChild(expand);
+  // 逐条判定是否需要「展开全文」。
+  // 折叠态（display:none）条目无法测量高度，必须等其真正可见时再测量。
+  function markExpandable(item) {
+    const body = item.querySelector('.tl-card__text');
+    const more = item.querySelector('.tl-more');
+    if (!body || !more) return;
+    if (item.dataset.expandChecked === '1') return;
+    if (!body.offsetHeight) return;          // 仍不可见，稍后重试
+    item.dataset.expandChecked = '1';
+
+    body.classList.add('is-clamped');
+    const clamped = body.clientHeight;
+    body.classList.remove('is-clamped');
+    const full = body.scrollHeight;
+    body.classList.add('is-clamped');
+
+    if (full - clamped < 4) {
+      // 内容本来就不长，无需展开按钮
+      body.classList.remove('is-clamped');
+      more.remove();
+      return;
     }
-  });
+
+    more.hidden = false;
+    more.addEventListener('click', () => {
+      const isExpanded = body.classList.contains('is-expanded');
+      if (isExpanded) {
+        body.classList.remove('is-expanded');
+        body.classList.add('is-clamped');
+        more.textContent = '展开全文';
+        more.setAttribute('aria-expanded', 'false');
+      } else {
+        body.classList.add('is-expanded');
+        body.classList.remove('is-clamped');
+        more.textContent = '收起';
+        more.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
+  function measureAll() {
+    items.forEach(it => {
+      if (it.classList.contains('tl-item--collapsed')) return;
+      markExpandable(it);
+    });
+  }
+
+  // 首屏可见条目：DOM 就绪后立即测量
+  measureAll();
+  window.addEventListener('load', measureAll);
+
+  // 滚动进入视口的条目再补测一次
+  const measureObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        markExpandable(e.target);
+        measureObserver.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '150px 0px' });
+  items.forEach(item => measureObserver.observe(item));
 
   if (items.length <= VISIBLE) { if (btn) btn.hidden = true; return; }
   let expanded = false;
   function setExpanded(on) {
     expanded = on;
     items.forEach((it, i) => {
-      if (i >= VISIBLE) it.classList.toggle('timeline-item--collapsed', !on);
+      if (i >= VISIBLE) it.classList.toggle('tl-item--collapsed', !on);
     });
     if (btn) {
       btn.innerHTML = (on ? '收起较早的动态' : '查看更早的动态')
         + ' <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>';
       btn.setAttribute('aria-expanded', String(on));
     }
+    // 展开后新露出的条目需要重新测量
+    if (on) measureAll();
   }
   setExpanded(false);
   if (btn) btn.addEventListener('click', () => setExpanded(!expanded));

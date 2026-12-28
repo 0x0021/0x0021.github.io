@@ -17,8 +17,10 @@
   'use strict';
   var TK = 'kp-theme', AK = 'af-accent';
   var MODES = ['auto', 'light', 'dark'];
-  var ACCENTS = ['blue', 'indigo', 'purple', 'cyan', 'green', 'amber'];
-  var NAMES = {blue: '湛蓝', indigo: '靛青', purple: '雅紫', cyan: '碧青', green: '翠绿', amber: '琥珀'};
+  var ACCENTS = ['green', 'blue', 'indigo', 'purple', 'cyan', 'amber'];
+  var DEFAULT_ACCENT = 'green';
+  var NAMES = {green: '翠绿', blue: '湛蓝', indigo: '靛青', purple: '雅紫', cyan: '碧青', amber: '琥珀'};
+  var COLORS = {green: '#34d399', blue: '#4c9aff', indigo: '#7c86ff', purple: '#b47cff', cyan: '#38c8d8', amber: '#f5a524'};
   function read(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function resolve(m) {
@@ -35,8 +37,8 @@
     else root.removeAttribute('data-theme');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', actual === 'light' ? '#f7f8fa' : '#12151b');
-    var acc = read(AK, 'blue');
-    if (ACCENTS.indexOf(acc) < 0) acc = 'blue';
+    var acc = read(AK, DEFAULT_ACCENT);
+    if (ACCENTS.indexOf(acc) < 0) acc = DEFAULT_ACCENT;
     root.setAttribute('data-accent', acc);
     syncUI(mode, acc);
   }
@@ -46,11 +48,35 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.className = 'ap-mode' + (on ? ' on' : '');
     });
-    document.querySelectorAll('.ap-swatch').forEach(function (b) {
+    var trig = document.getElementById('apTrigger');
+    if (trig) {
+      var dot = trig.querySelector('.ap-dot'), name = trig.querySelector('.ap-name');
+      if (dot) dot.style.background = COLORS[acc] || COLORS[DEFAULT_ACCENT];
+      if (name) name.textContent = NAMES[acc] || NAMES[DEFAULT_ACCENT];
+    }
+    document.querySelectorAll('.ap-option').forEach(function (b) {
       var on = b.dataset.accent === acc;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.title = '配色：' + NAMES[b.dataset.accent] + (on ? '（当前）' : '');
+      b.classList.toggle('on', on);
     });
+  }
+  function bindUI() {
+    var dd = document.getElementById('apDropdown'), trig = document.getElementById('apTrigger');
+    function close() {
+      if (dd) dd.classList.remove('open');
+      if (trig) trig.setAttribute('aria-expanded', 'false');
+    }
+    if (trig && dd) trig.onclick = function (e) {
+      e.stopPropagation();
+      var on = dd.classList.toggle('open');
+      trig.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    document.querySelectorAll('.ap-option').forEach(function (b) {
+      b.onclick = function () { write(AK, b.dataset.accent); apply(); close(); };
+    });
+    document.addEventListener('click', function (e) { if (dd && !dd.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    syncUI(read(TK, 'auto'), read(AK, DEFAULT_ACCENT));
   }
   window.setThemeMode = function (m) { write(TK, m); apply(); };
   window.setAccent = function (a) { write(AK, a); apply(); };
@@ -69,7 +95,8 @@
   if (q.get('accent') && ACCENTS.indexOf(q.get('accent')) >= 0) write(AK, q.get('accent'));
   if (q.get('theme') && MODES.indexOf(q.get('theme')) >= 0) write(TK, q.get('theme'));
   apply();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { syncUI(read(TK, 'auto'), read(AK, 'blue')); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindUI);
+  else bindUI();
 })();
 </script>
 <style>
@@ -90,9 +117,9 @@
   --ink: #eef1f6;
   --ink-2: #aeb7c6;
   --ink-3: #7d8899;
-  --accent: #4c9aff;
-  --accent-soft: rgba(76, 154, 255, .12);
-  --accent-border: rgba(76, 154, 255, .35);
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, .13);
+  --accent-border: rgba(52, 211, 153, .36);
   --ok: #4ade80;
   --ok-soft: rgba(74, 222, 128, .10);
   --warn: #fbbf24;
@@ -115,9 +142,9 @@
   --ink: #18202c;
   --ink-2: #4b5768;
   --ink-3: #727e90;
-  --accent: #0b63d6;
-  --accent-soft: rgba(11, 99, 214, .08);
-  --accent-border: rgba(11, 99, 214, .28);
+  --accent: #047857;
+  --accent-soft: rgba(4, 120, 87, .08);
+  --accent-border: rgba(4, 120, 87, .28);
   --ok: #15803d;
   --ok-soft: rgba(21, 128, 61, .08);
   --warn: #a16207;
@@ -127,6 +154,8 @@
 }
 
 /* 配色轴：与明暗模式正交，每款含明暗两套令牌 */
+:root[data-accent="blue"] { --accent: #4c9aff; --accent-soft: rgba(76,154,255,.13); --accent-border: rgba(76,154,255,.36); }
+[data-theme="light"][data-accent="blue"] { --accent: #0b63d6; --accent-soft: rgba(11,99,214,.08); --accent-border: rgba(11,99,214,.28); }
 :root[data-accent="indigo"] { --accent: #7c86ff; --accent-soft: rgba(124,134,255,.13); --accent-border: rgba(124,134,255,.36); }
 [data-theme="light"][data-accent="indigo"] { --accent: #4338ca; --accent-soft: rgba(67,56,202,.08); --accent-border: rgba(67,56,202,.28); }
 :root[data-accent="purple"] { --accent: #b47cff; --accent-soft: rgba(180,124,255,.13); --accent-border: rgba(180,124,255,.36); }
@@ -179,19 +208,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .nav-links .nav-cta:hover { color: #fff; background: var(--accent); opacity: .9; }
 .appearance { display: flex; align-items: center; gap: 6px; margin-left: 6px; }
-.ap-swatch {
-  width: 14px; height: 14px; border-radius: 50%; padding: 0;
-  border: 2px solid transparent; background: var(--sw);
-  box-shadow: 0 0 0 1px var(--border-strong);
+.ap-dropdown { position: relative; }
+.ap-trigger {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px;
+  border-radius: 7px; border: 1px solid var(--border); background: var(--surface);
+  font-size: 12px; color: var(--ink-2); white-space: nowrap;
 }
-.ap-swatch[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
-[data-theme="light"] .ap-swatch[data-accent="blue"] { --sw: #0b63d6; }
-[data-theme="light"] .ap-swatch[data-accent="indigo"] { --sw: #4338ca; }
-[data-theme="light"] .ap-swatch[data-accent="purple"] { --sw: #7e22ce; }
-[data-theme="light"] .ap-swatch[data-accent="cyan"] { --sw: #0e7490; }
-[data-theme="light"] .ap-swatch[data-accent="green"] { --sw: #047857; }
-[data-theme="light"] .ap-swatch[data-accent="amber"] { --sw: #b45309; }
-.ap-sep { width: 1px; height: 16px; background: var(--border); margin: 0 4px; }
+.ap-trigger:hover { border-color: var(--border-strong); color: var(--ink); }
+.ap-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--accent); }
+.ap-caret { font-size: 10px; color: var(--ink-3); line-height: 1; }
+.ap-menu {
+  display: none; position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
+  width: 148px; padding: 6px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .28);
+}
+.ap-dropdown.open .ap-menu { display: block; }
+.ap-menu-label { padding: 4px 8px 6px; font-size: 11px; color: var(--ink-3); }
+.ap-option {
+  display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 8px;
+  border: 0; border-radius: 6px; background: transparent; text-align: left;
+  font-size: 12.5px; color: var(--ink-2);
+}
+.ap-option:hover { background: var(--surface-2); color: var(--ink); }
+.ap-option.on { background: var(--accent-soft); color: var(--ink); }
+.ap-option .ap-dot { width: 12px; height: 12px; box-shadow: 0 0 0 1px var(--border-strong); }
+.ap-option .ap-check { margin-left: auto; color: var(--accent); font-size: 12px; opacity: 0; }
+.ap-option.on .ap-check { opacity: 1; }
+.ap-sep { width: 1px; height: 16px; background: var(--border); margin: 0 2px; }
 .ap-mode {
   min-width: 26px; height: 26px; padding: 0 5px; border-radius: 6px;
   font-size: 13px; line-height: 1; color: var(--ink-3);
@@ -340,22 +384,75 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .arch-legend .k-ext { background: var(--warn); }
 .arch-legend .k-data { background: var(--ok); }
 
-/* ---------- Screenshots ---------- */
-.shots { display: flex; flex-direction: column; gap: 22px; max-width: 940px; margin-inline: auto; }
-.shot { display: block; }
-.shot-frame {
-  border-radius: 9px; overflow: hidden; background: var(--surface);
-  border: 1px solid var(--border-strong);
+/* ---------- Console Carousel ---------- */
+.shots { max-width: 940px; margin-inline: auto; }
+.shot-stage {
+  position: relative; border-radius: 10px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border-strong);
 }
 .shot-bar {
-  display: flex; align-items: center; gap: 9px; padding: 9px 14px;
-  border-bottom: 1px solid var(--border); background: var(--surface-2);
+  display: flex; align-items: center; justify-content: space-between; gap: 9px;
+  padding: 9px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2);
   font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
 }
+.shot-bar > span:first-child { display: inline-flex; align-items: center; gap: 9px; }
 .shot-dots { display: flex; gap: 5px; }
 .shot-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
-.shot-frame img { display: block; width: 100%; height: auto; }
-.shot-cap { margin-top: 8px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+.shot-slides { position: relative; }
+.shot-slide { display: none; }
+.shot-slide.on { display: block; }
+.shot-slide img { display: block; width: 100%; height: auto; }
+.shot-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink); font-size: 17px; line-height: 1;
+  display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
+.shot-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.shot-arrow.prev { left: 12px; }
+.shot-arrow.next { right: 12px; }
+.shot-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin-top: 12px;
+}
+.shot-cap { font-size: 13px; color: var(--ink-2); }
+.shot-count { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+.shot-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.shot-tab {
+  padding: 5px 11px; border-radius: 6px; font-size: 12px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--ink-2);
+}
+.shot-tab:hover { border-color: var(--border-strong); color: var(--ink); }
+.shot-tab.on { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
+/* IM 通知消息的 HTML 展示（非截图，按钉钉 markdown 子集渲染） */
+.im-board { padding: 22px 28px 26px; background: var(--surface-2); }
+.im-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+  font-size: 12.5px; color: var(--ink-2);
+}
+.im-head strong { color: var(--ink); font-size: 13.5px; }
+.im-chat { display: flex; flex-direction: column; gap: 14px; }
+.im-msg { display: flex; gap: 10px; align-items: flex-start; }
+.im-avatar {
+  width: 30px; height: 30px; flex: none; border-radius: 7px;
+  display: grid; place-items: center; background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+}
+.im-bubble {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+  padding: 11px 15px; max-width: 620px;
+}
+.im-title { font-weight: 650; font-size: 13px; margin-bottom: 6px; }
+.im-list { list-style: none; font-size: 12.5px; color: var(--ink-2); line-height: 1.95; }
+.im-list li::before { content: "- "; color: var(--ink-3); }
+.im-code {
+  font-family: var(--mono); font-size: 12px; padding: 1px 5px;
+  border-radius: 4px; background: var(--code-bg); color: var(--ink);
+}
+.im-time { font-size: 11px; color: var(--ink-3); margin-top: 6px; font-family: var(--mono); }
+.im-note { margin-top: 14px; font-size: 12px; color: var(--ink-3); }
 
 /* ---------- Steps / Code ---------- */
 .step { padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; }
@@ -420,7 +517,7 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--border); }
   .nav-links > a:not(.nav-cta) { display: none; }
   .nav-links .nav-cta { margin-left: 0; padding: 6px 9px; }
   .appearance { gap: 4px; margin-left: 0; }
-  .ap-swatch { width: 12px; height: 12px; }
+  .ap-trigger { height: 26px; padding: 0 7px; font-size: 11.5px; }
   .ap-sep { margin: 0 2px; }
   .ap-mode { min-width: 22px; padding: 0 3px; font-size: 12px; }
   .grid-4, .grid-3, .grid-2, .flow-grid { grid-template-columns: 1fr; }
@@ -428,6 +525,15 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--border); }
   .section { padding: 46px 0; }
   .arch { padding: 12px; }
   .eyebrow, .hero-meta { font-size: 10.5px; }
+  .shot-arrow { width: 28px; height: 28px; font-size: 15px; }
+  .shot-arrow.prev { left: 6px; }
+  .shot-arrow.next { right: 6px; }
+  .shot-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .im-board { padding: 16px 14px 18px; }
+  .im-bubble { padding: 10px 12px; }
+  .im-avatar { width: 26px; height: 26px; font-size: 11px; }
+  .shot-tabs { gap: 5px; }
+  .shot-tab { padding: 4px 8px; font-size: 11.5px; }
 }
 </style>
 </head>
@@ -451,12 +557,20 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--border); }
       <a href="#deploy">部署与接入</a>
       <a class="nav-cta" href="https://github.com/0x0021/accountflow-kit" target="_blank" rel="noopener">GitHub ↗</a>
       <div class="appearance" role="group" aria-label="外观设置">
-        <button class="ap-swatch" type="button" data-accent="blue" style="--sw:#4c9aff" onclick="setAccent('blue')" aria-label="配色：湛蓝" title="配色：湛蓝"></button>
-        <button class="ap-swatch" type="button" data-accent="indigo" style="--sw:#7c86ff" onclick="setAccent('indigo')" aria-label="配色：靛青" title="配色：靛青"></button>
-        <button class="ap-swatch" type="button" data-accent="purple" style="--sw:#b47cff" onclick="setAccent('purple')" aria-label="配色：雅紫" title="配色：雅紫"></button>
-        <button class="ap-swatch" type="button" data-accent="cyan" style="--sw:#38c8d8" onclick="setAccent('cyan')" aria-label="配色：碧青" title="配色：碧青"></button>
-        <button class="ap-swatch" type="button" data-accent="green" style="--sw:#34d399" onclick="setAccent('green')" aria-label="配色：翠绿" title="配色：翠绿"></button>
-        <button class="ap-swatch" type="button" data-accent="amber" style="--sw:#f5a524" onclick="setAccent('amber')" aria-label="配色：琥珀" title="配色：琥珀"></button>
+        <div class="ap-dropdown" id="apDropdown">
+          <button class="ap-trigger" id="apTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="选择配色">
+            <span class="ap-dot"></span><span class="ap-name">翠绿</span><span class="ap-caret">▾</span>
+          </button>
+          <div class="ap-menu" role="menu" aria-label="主题配色">
+            <div class="ap-menu-label">主题配色</div>
+            <button class="ap-option" type="button" role="menuitem" data-accent="green"><span class="ap-dot" style="background:#34d399"></span>翠绿<span class="ap-check">✓</span></button>
+            <button class="ap-option" type="button" role="menuitem" data-accent="blue"><span class="ap-dot" style="background:#4c9aff"></span>湛蓝<span class="ap-check">✓</span></button>
+            <button class="ap-option" type="button" role="menuitem" data-accent="indigo"><span class="ap-dot" style="background:#7c86ff"></span>靛青<span class="ap-check">✓</span></button>
+            <button class="ap-option" type="button" role="menuitem" data-accent="purple"><span class="ap-dot" style="background:#b47cff"></span>雅紫<span class="ap-check">✓</span></button>
+            <button class="ap-option" type="button" role="menuitem" data-accent="cyan"><span class="ap-dot" style="background:#38c8d8"></span>碧青<span class="ap-check">✓</span></button>
+            <button class="ap-option" type="button" role="menuitem" data-accent="amber"><span class="ap-dot" style="background:#f5a524"></span>琥珀<span class="ap-check">✓</span></button>
+          </div>
+        </div>
         <span class="ap-sep" aria-hidden="true"></span>
         <button class="ap-mode" type="button" data-mode="auto" onclick="setThemeMode('auto')" aria-label="自动主题" title="跟随系统">◐</button>
         <button class="ap-mode" type="button" data-mode="light" onclick="setThemeMode('light')" aria-label="日间模式" title="日间模式">☀</button>
@@ -649,6 +763,16 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--border); }
               <path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/>
             </marker>
           </defs>
+          <style>
+            .arch-engine-glow { fill: none; stroke: var(--accent); stroke-width: 1.4; animation: afArchGlow 3.6s ease-in-out infinite; }
+            .arch-dot { fill: var(--accent); }
+            .arch-beacon { fill: var(--accent); animation: afArchBeacon 2.4s ease-in-out infinite; }
+            @keyframes afArchGlow { 0%, 100% { opacity: .12; } 50% { opacity: .62; } }
+            @keyframes afArchBeacon { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+            @media (prefers-reduced-motion: reduce) {
+              .arch-engine-glow, .arch-dot, .arch-beacon { animation: none; opacity: 0; }
+            }
+          </style>
           <!-- 左列：企业 OA -->
           <rect x="10" y="52" width="240" height="256" rx="9" fill="var(--surface-2)" stroke="var(--warn)" stroke-width="1.4"/>
           <text x="28" y="78" fill="var(--ink)" font-size="14" font-weight="650">企业 OA / 审批系统</text>
@@ -665,6 +789,8 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--border); }
 
           <!-- 中列：执行引擎 + 状态账本 -->
           <rect x="322" y="52" width="260" height="132" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+          <rect class="arch-engine-glow" x="322" y="52" width="260" height="132" rx="9" aria-hidden="true"/>
+          <circle class="arch-beacon" cx="564" cy="72" r="3.5" aria-hidden="true"/>
           <text x="342" y="80" fill="var(--ink)" font-size="14" font-weight="650">执行引擎 Engine</text>
           <text x="342" y="100" fill="var(--accent)" font-size="11" font-family="var(--mono)">框架自带 · core/engine.py</text>
           <text x="342" y="124" fill="var(--ink-2)" font-size="11.5">状态过滤 → 路由匹配 → 插件执行</text>
@@ -709,6 +835,13 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--border); }
           <path d="M874 180 H890" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#arr)"/>
           <path d="M452 184 V196" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#arr)"/>
           <path d="M452 308 V322" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#arr)"/>
+          <!-- 动态元素：沿执行链路依次流动的数据信号，保持原有静态结构不变 -->
+          <circle class="arch-dot" r="3" aria-hidden="true"><animateMotion path="M250 140 H314" dur="3.6s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.88;1" dur="3.6s" begin="0s" repeatCount="indefinite"/></circle>
+          <circle class="arch-dot" r="3" aria-hidden="true"><animateMotion path="M582 118 H646" dur="3.6s" begin=".55s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.88;1" dur="3.6s" begin=".55s" repeatCount="indefinite"/></circle>
+          <circle class="arch-dot" r="3" aria-hidden="true"><animateMotion path="M874 180 H890" dur="3.6s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.88;1" dur="3.6s" begin="1s" repeatCount="indefinite"/></circle>
+          <circle class="arch-dot" r="3" aria-hidden="true"><animateMotion path="M314 190 H250" dur="3.6s" begin="1.35s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.88;1" dur="3.6s" begin="1.35s" repeatCount="indefinite"/></circle>
+          <circle class="arch-dot" r="2.6" aria-hidden="true"><animateMotion path="M452 184 V196" dur="3.6s" begin="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.6s" begin="1.7s" repeatCount="indefinite"/></circle>
+          <circle class="arch-dot" r="2.6" aria-hidden="true"><animateMotion path="M452 308 V322" dur="3.6s" begin="2.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.6s" begin="2.1s" repeatCount="indefinite"/></circle>
         </svg>
         <div class="arch-legend">
           <span><i class="k-core"></i>框架自带：执行引擎、状态账本、Web 控制台</span>
@@ -725,30 +858,93 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--border); }
       <div class="sec-head">
         <div class="sec-kicker">05 / Console &amp; Audit</div>
         <h2>控制台与操作留痕</h2>
-        <p>以下界面来自实际运行环境的脱敏示例，展示工单状态统计、按工单聚合的执行明细与增量运行日志。</p>
+        <p>以下界面来自实际运行环境的脱敏示例，展示工单状态统计、账号分析、延迟队列、按工单聚合的执行明细、增量运行日志，以及推送到 IM 的通知消息。</p>
       </div>
-      <div class="shots">
-        <a href="assets/overview.png" class="shot" target="_blank" rel="noopener">
-          <div class="shot-frame">
-            <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>运行概览 · 工单状态与处理统计</span></div>
-            <img src="assets/overview.png" alt="AccountFlow 运行概览界面" loading="lazy" />
+      <div class="shots" id="shotCarousel">
+        <div class="shot-stage">
+          <div class="shot-bar">
+            <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="shotTitle">运行概览 · 工单状态与处理统计</span>
+            <a id="shotOpen" href="assets/overview.png" target="_blank" rel="noopener" style="color:var(--ink-3)">原图 ↗</a>
           </div>
-          <div class="shot-cap">全局工单闭环状态与各业务系统的处理统计</div>
-        </a>
-        <a href="assets/events.png" class="shot" target="_blank" rel="noopener">
-          <div class="shot-frame">
-            <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>操作明细 · 按工单聚合</span></div>
-            <img src="assets/events.png" alt="AccountFlow 操作明细界面" loading="lazy" />
+          <div class="shot-slides">
+            <div class="shot-slide on" data-title="运行概览 · 工单状态与处理统计" data-cap="全局工单闭环状态与各业务系统的处理统计" data-src="assets/overview.png">
+              <img src="assets/overview.png" alt="AccountFlow 运行概览界面" loading="lazy" />
+            </div>
+            <div class="shot-slide" data-title="账号分析 · 创建与停用趋势" data-cap="按时间统计账号创建、停用与转人工情况，辅助观察执行分布" data-src="assets/accounts.png">
+              <img src="assets/accounts.png" alt="AccountFlow 账号分析界面" loading="lazy" />
+            </div>
+            <div class="shot-slide" data-title="延迟队列 · 等待入组织与等待生效日期" data-cap="前置条件未满足的任务挂起等待，由插件在条件满足后自动推进" data-src="assets/queue.png">
+              <img src="assets/queue.png" alt="AccountFlow 延迟队列界面" loading="lazy" />
+            </div>
+            <div class="shot-slide" data-title="操作明细 · 按工单聚合" data-cap="单张工单在各业务系统的执行路径、跳过原因与最终结果" data-src="assets/events.png">
+              <img src="assets/events.png" alt="AccountFlow 操作明细界面" loading="lazy" />
+            </div>
+            <div class="shot-slide" data-title="实时日志 · 增量读取与过滤" data-cap="按级别与关键字检索运行日志，辅助排查接口与执行异常" data-src="assets/logs.png">
+              <img src="assets/logs.png" alt="AccountFlow 实时日志界面" loading="lazy" />
+            </div>
+            <div class="shot-slide" data-title="IM 通知 · 推送消息 HTML 展示" data-cap="推送到钉钉或其它 IM 的通知正文，按模板生成并在 Web 端以 HTML 渲染，便于核对内容与排查" data-src="">
+              <div class="im-board">
+                <div class="im-head"><strong>钉钉单聊 · 通知消息示例</strong><span class="mono">Notifier → IM · 脱敏数据</span></div>
+                <div class="im-chat">
+                  <div class="im-msg">
+                    <span class="im-avatar" aria-hidden="true">AF</span>
+                    <div class="im-bubble">
+                      <div class="im-title"><strong>【LDAP 账号开通】✅ 成功</strong></div>
+                      <ul class="im-list">
+                        <li>员工：演示用户 A</li>
+                        <li>LDAP 账号：<span class="im-code">demo.user1</span></li>
+                        <li>结果：LDAP 账号已创建</li>
+                        <li>初始密码：<span class="im-code">Demo1234</span></li>
+                        <li>时间：2026-12-28 09:12:11</li>
+                      </ul>
+                      <div class="im-time">管理员接收 · 审批：已同意 ✅</div>
+                    </div>
+                  </div>
+                  <div class="im-msg">
+                    <span class="im-avatar" aria-hidden="true">AF</span>
+                    <div class="im-bubble">
+                      <div class="im-title"><strong>【域账号开通】✅</strong></div>
+                      <p style="font-size:12.5px;color:var(--ink-2)">演示用户 A 你好，你的域账号已开通，可用于内部网络及系统登录认证。</p>
+                      <ul class="im-list">
+                        <li>账号：<span class="im-code">demo.user1</span></li>
+                        <li>初始密码：<span class="im-code">Demo1234</span></li>
+                      </ul>
+                      <div class="im-time">员工本人接收 · 不含内部部门细节</div>
+                    </div>
+                  </div>
+                  <div class="im-msg">
+                    <span class="im-avatar" aria-hidden="true">AF</span>
+                    <div class="im-bubble">
+                      <div class="im-title">❌ 离职账号停用失败 · 请人工介入</div>
+                      <ul class="im-list">
+                        <li>员工：演示用户 B</li>
+                        <li>失败环节：LDAP / CRM 停用</li>
+                        <li>原因：按姓名查询存在重名歧义，未执行停用</li>
+                      </ul>
+                      <div class="im-time">异常转人工 · 审批保留待办，不自动同意</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="im-note">通知正文遵循钉钉 markdown 子集；账号、密码等动态值用反引号包裹避免解析歧义，模板可在运行期设置中调整。</div>
+              </div>
+            </div>
+            <button class="shot-arrow prev" type="button" id="shotPrev" aria-label="上一张">‹</button>
+            <button class="shot-arrow next" type="button" id="shotNext" aria-label="下一张">›</button>
           </div>
-          <div class="shot-cap">单张工单在各业务系统的执行路径、跳过原因与最终结果</div>
-        </a>
-        <a href="assets/logs.png" class="shot" target="_blank" rel="noopener">
-          <div class="shot-frame">
-            <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>实时日志 · 增量读取与过滤</span></div>
-            <img src="assets/logs.png" alt="AccountFlow 实时日志界面" loading="lazy" />
-          </div>
-          <div class="shot-cap">按级别与关键字检索运行日志，辅助排查接口与执行异常</div>
-        </a>
+        </div>
+        <div class="shot-foot">
+          <div class="shot-cap" id="shotCap">全局工单闭环状态与各业务系统的处理统计</div>
+          <div class="shot-count" id="shotCount">01 / 06</div>
+        </div>
+        <div class="shot-tabs" id="shotTabs" role="tablist" aria-label="控制台视图切换">
+          <button class="shot-tab on" type="button" data-i="0">01 运行概览</button>
+          <button class="shot-tab" type="button" data-i="1">02 账号分析</button>
+          <button class="shot-tab" type="button" data-i="2">03 延迟队列</button>
+          <button class="shot-tab" type="button" data-i="3">04 操作明细</button>
+          <button class="shot-tab" type="button" data-i="4">05 实时日志</button>
+          <button class="shot-tab" type="button" data-i="5">06 IM 通知消息</button>
+        </div>
       </div>
     </div>
   </section>
@@ -865,6 +1061,59 @@ docker compose up -d --build
       }
     });
   });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('shotCarousel');
+  if (!root) return;
+  var slides = Array.prototype.slice.call(root.querySelectorAll('.shot-slide'));
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.shot-tab'));
+  var elTitle = document.getElementById('shotTitle');
+  var elCap = document.getElementById('shotCap');
+  var elCount = document.getElementById('shotCount');
+  var elOpen = document.getElementById('shotOpen');
+  var cur = 0, timer = null, x0 = null;
+
+  function show(n) {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === cur); });
+    tabs.forEach(function (t, k) {
+      t.classList.toggle('on', k === cur);
+      t.setAttribute('aria-selected', k === cur ? 'true' : 'false');
+    });
+    var s = slides[cur];
+    elTitle.textContent = s.dataset.title || '';
+    elCap.textContent = s.dataset.cap || '';
+    elCount.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    if (s.dataset.src) { elOpen.style.display = ''; elOpen.href = s.dataset.src; }
+    else elOpen.style.display = 'none';
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() { stop(); timer = setInterval(function () { show(cur + 1); }, 6500); }
+  function jump(n) { show(n); start(); }
+
+  document.getElementById('shotPrev').onclick = function () { jump(cur - 1); };
+  document.getElementById('shotNext').onclick = function () { jump(cur + 1); };
+  tabs.forEach(function (t, k) { t.onclick = function () { jump(k); }; });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') jump(cur - 1);
+    else if (e.key === 'ArrowRight') jump(cur + 1);
+  });
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, {passive: true});
+  root.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 45) jump(cur + (dx < 0 ? 1 : -1));
+    else start();
+    x0 = null;
+  }, {passive: true});
+
+  show(0);
+  start();
 })();
 </script>
 </body>

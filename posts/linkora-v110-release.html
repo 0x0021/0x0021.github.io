@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Linkora v1.1.0：开源协议换成 MITNC-1.1 · 0x0021</title>
+<meta name="description" content="灵桥 Linkora v1.1.0：开源协议由 GPL-3.0-or-later 变更为 MITNC-1.1，保留文本与数据挖掘权，历史版本不受影响。" />
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<div class="post-progress" aria-hidden="true"></div>
+
+<nav>
+  <a href="../index.html" class="nav-brand">0x0021</a>
+  <div class="nav-links">
+    <a href="../index.html#blog">文章</a>
+    <a href="../index.html#timeline">动态</a>
+    <a href="../index.html#projects">项目</a>
+    <a href="https://github.com/0x0021" target="_blank" rel="noopener">GitHub</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">◑</button>
+  </div>
+</nav>
+
+<main class="post has-toc">
+    <aside class="toc" aria-label="目录"></aside>
+  <a class="post-back" href="../index.html">← 返回博客</a>
+  <header class="post-header">
+    <div class="post-meta">2026-12-28 · 发布记录</div>
+    <h1>Linkora v1.1.0：开源协议换成 MITNC-1.1</h1>
+    <div class="post-tags">
+      <span class="tag">AI Agent</span>
+      <span class="tag green">v1.1.0</span>
+      <span class="tag">开源协议</span>
+    </div>
+  </header>
+
+  <article class="post-content">
+    <p>这个小版本只改一件事：把开源协议从 GPL-3.0-or-later 换成 MITNC-1.1（MIT + No Capture）。代码和功能都没动。</p>
+
+    <h2>为什么要换</h2>
+    <p>GPL 管的是「分发给别人的代码要继续开源」，管不到拿代码去训练模型。MITNC 在 MIT 式授权之上补了一块文本与数据挖掘权保留，针对的是那种既用公开作品训练通用模型、又对公众做不对称研究限制或 VIP 门控的机构。这类机构在协议下拿不到授权，停止相关行为并连续 30 天公开可验证地补救后自动恢复。</p>
+
+    <h2>对使用者意味着什么</h2>
+    <p>先说清楚容易误会的地方：NC 是 No Capture，不是 NonCommercial。使用、修改、分发、商用和再许可都自由，也不再要求衍生作品同协议开源。分发时照旧保留版权声明、许可证全文和 SPDX 标识就行；第三方组件仍按各自原来的许可走，不低于原来的合规要求。</p>
+    <p>已经发布的 v1.0.x 及更早版本仍按 GPL-3.0-or-later 分发，不受这次变更影响。</p>
+
+    <h2>升级注意</h2>
+    <p>无代码或配置变更，拉代码重启即可。主协议标识变为 <code>LicenseRef-MITNC-1.1</code>，做 SBOM 或许可证扫描的工具需要把这个自定义标识加进白名单。</p>
+
+    <h2>延伸阅读</h2>
+    <ul>
+      <li><a href="https://github.com/the-shop/mitnc/blob/v1.1/LICENSE" target="_blank" rel="noopener">MITNC-1.1 协议原文</a></li>
+      <li><a href="https://github.com/0x0021/Linkora/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">完整变更日志（CHANGELOG）</a></li>
+      <li><a href="https://github.com/0x0021/Linkora/releases/tag/v1.1.0" target="_blank" rel="noopener">GitHub Release v1.1.0</a></li>
+      <li><a href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">项目源码</a></li>
+    </ul>
+  </article>
+  <footer class="post-footer">
+    <a class="post-back" href="../index.html">← 返回博客</a>
+  </footer>
+</main>
+<script src="../assets/main.js"></script>
+</body>
+</html>

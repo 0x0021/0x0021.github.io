@@ -714,7 +714,6 @@ main {
 .project-card--featured .project-body { padding: var(--s8); gap: 12px; }
 .project-card--featured .project-name { font-size: 21px; }
 .project-card--featured .project-desc { font-size: 14px; }
-.project-card--compact .project-body { padding: var(--s6) var(--s6) var(--s5); }
 
 /* ── 文章筛选 ───────────────────────────────────────────────────── */
 .post-filter {

@@ -1,15 +1,13 @@
 // ── Theme ──
-// 主题由 <head> 同步加载的 assets/theme.js 统一驱动（自动 / 亮色 / 暗色三态），
-// 全局 toggleTheme() 也定义在那个脚本里，本文件不再重复实现。
+// 三态主题由 <head> 同步加载的 assets/theme.js 驱动，全局 toggleTheme() 定义在那里。
 
 // ── Scroll reveal ──
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // ── 文章阅读进度条（仅文章详情页）──
-// 正文滚动进度用 transform:scaleX 驱动，避免每帧触发布局。
 (function () {
   const bar = document.querySelector('.post-progress');
   const article = document.querySelector('.post-content');
@@ -59,9 +57,77 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 })();
 
-// ── 文章搜索 + 标签筛选 + 分页 ──
+// ── 移动端折叠菜单 ──
 (function () {
-  const grid = document.querySelector('.posts-grid');
+  const btn = document.getElementById('navToggle');
+  const drawer = document.getElementById('navDrawer');
+  if (!btn || !drawer) return;
+
+  function setOpen(open) {
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    btn.innerHTML = open
+      ? '<svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>'
+      : '<svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>';
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!drawer.classList.contains('is-open'));
+  });
+  drawer.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 820 && drawer.classList.contains('is-open')) setOpen(false);
+  });
+})();
+
+// ── 导航当前区块高亮（scroll spy）──
+(function () {
+  const links = Array.from(document.querySelectorAll('[data-nav]'));
+  const drawerLinks = Array.from(document.querySelectorAll('[data-drawer-nav]'));
+  if (!links.length) return;
+  const sections = links
+    .map(l => document.getElementById(l.dataset.nav))
+    .filter(Boolean);
+
+  function setActive(id) {
+    links.forEach(l => l.classList.toggle('is-active', l.dataset.nav === id));
+    drawerLinks.forEach(l => l.classList.toggle('is-active', l.dataset.drawerNav === id));
+  }
+
+  let ticking = false;
+  function update() {
+    const y = window.scrollY + window.innerHeight * 0.3;
+    let current = sections[0]?.id || 'top';
+    for (const s of sections) {
+      if (s.offsetTop <= y) current = s.id;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = sections[sections.length - 1]?.id || current;
+    }
+    setActive(current);
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+// ── 文章搜索 + 分类筛选 + Featured Article + 分页 ──
+(function () {
+  const grid = document.getElementById('postsGrid');
   if (!grid) return;
   const search = document.getElementById('postSearch');
   const chipsWrap = document.getElementById('postChips');
@@ -70,61 +136,64 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   const pager = document.getElementById('postPager');
   const cards = Array.from(grid.querySelectorAll('.post-card'));
   const PAGE_SIZE = 12;
+  const MAX_CHIPS = 12;
   let activeTag = 'all';
   let currentPage = 1;
+  let showAllChips = false;
   let filtered = cards.slice();
   const norm = s => (s || '').toLowerCase().trim();
 
-  // 从卡片标签动态生成筛选 chips（排除版本号标签）
-  const tagSet = new Set();
+  // 从卡片标签动态生成分类 chips（排除版本号标签），按出现频次排序
+  const freq = new Map();
   cards.forEach(c => {
     c.querySelectorAll('.post-card__tags .tag').forEach(t => {
       const txt = t.textContent.trim();
-      if (txt && !/^v?\d+\.\d+/.test(txt)) tagSet.add(txt);
+      if (txt && !/^v?\d+\.\d+/.test(txt)) freq.set(txt, (freq.get(txt) || 0) + 1);
     });
   });
-  const priority = ['AI Agent', '安全', 'Python', 'macOS', '架构', 'IM', '本地化', '质量', '可靠性', '体验', '前端'];
-  const ordered = [...tagSet].sort((a, b) => {
-    const ia = priority.indexOf(a), ib = priority.indexOf(b);
-    if (ia === -1 && ib === -1) return a.localeCompare(b, 'zh');
-    if (ia === -1) return 1;
-    if (ib === -1) return -1;
-    return ia - ib;
-  });
-  if (chipsWrap) {
-    const all = document.createElement('button');
-    all.className = 'chip chip--active';
-    all.dataset.tag = 'all';
-    all.textContent = '全部';
-    chipsWrap.appendChild(all);
-    ordered.forEach(t => {
+  const ordered = [...freq.keys()].sort((a, b) => freq.get(b) - freq.get(a) || a.localeCompare(b, 'zh'));
+
+  function renderChips() {
+    if (!chipsWrap) return;
+    chipsWrap.innerHTML = '';
+    const mk = (tag, label, active) => {
       const b = document.createElement('button');
-      b.className = 'chip';
-      b.dataset.tag = t;
-      b.textContent = t;
-      chipsWrap.appendChild(b);
-    });
+      b.type = 'button';
+      b.className = 'chip' + (active ? ' chip--active' : '');
+      b.dataset.tag = tag;
+      b.textContent = label;
+      return b;
+    };
+    chipsWrap.appendChild(mk('all', '全部', activeTag === 'all'));
+    const shown = showAllChips ? ordered : ordered.slice(0, MAX_CHIPS);
+    shown.forEach(t => chipsWrap.appendChild(mk(t, t, activeTag === t)));
+    if (!showAllChips && ordered.length > MAX_CHIPS) {
+      const more = mk('__more__', `更多 +${ordered.length - MAX_CHIPS}`, false);
+      chipsWrap.appendChild(more);
+    }
   }
 
   function cardData(c) {
     const t = c.querySelector('.post-card__title')?.textContent || '';
     const e = c.querySelector('.post-card__excerpt')?.textContent || '';
-    const tags = Array.from(c.querySelectorAll('.post-card__tags .tag')).map(x => x.textContent).join(' ');
-    return { hay: norm(t + ' ' + e), tags: norm(tags) };
+    const tags = Array.from(c.querySelectorAll('.post-card__tags .tag')).map(x => x.textContent.trim());
+    return { hay: norm(t + ' ' + e + ' ' + tags.join(' ')), tags: tags.map(norm) };
   }
+  const cache = new Map(cards.map(c => [c, cardData(c)]));
 
   function computeFiltered() {
     const q = norm(search ? search.value : '');
     filtered = cards.filter(c => {
-      const { hay, tags } = cardData(c);
-      const matchQ = !q || hay.includes(q);
-      const matchTag = activeTag === 'all' || tags.includes(norm(activeTag));
+      const d = cache.get(c);
+      const matchQ = !q || d.hay.includes(q);
+      const matchTag = activeTag === 'all' || d.tags.includes(norm(activeTag));
       return matchQ && matchTag;
     });
   }
 
   function mkBtn(label, opts = {}) {
     const b = document.createElement('button');
+    b.type = 'button';
     b.className = 'post-page-btn'
       + (opts.active ? ' post-page-btn--active' : '')
       + (opts.disabled ? ' post-page-btn--disabled' : '');
@@ -166,8 +235,12 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     if (currentPage > totalPages) currentPage = totalPages;
     const start = (currentPage - 1) * PAGE_SIZE;
     const end = start + PAGE_SIZE;
-    cards.forEach(c => { c.style.display = 'none'; });
-    filtered.forEach((c, i) => { c.style.display = (i >= start && i < end) ? '' : 'none'; });
+    cards.forEach(c => { c.style.display = 'none'; c.classList.remove('post-card--featured'); });
+    const visible = filtered.slice(start, end);
+    visible.forEach((c, i) => {
+      c.style.display = '';
+      if (i === 0) c.classList.add('post-card--featured');
+    });
     if (count) count.textContent = `共 ${total} 篇`;
     if (empty) empty.hidden = total !== 0;
     renderPager(totalPages);
@@ -183,21 +256,44 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   if (chipsWrap) chipsWrap.addEventListener('click', (e) => {
     const btn = e.target.closest('.chip');
     if (!btn) return;
-    chipsWrap.querySelectorAll('.chip').forEach(c => c.classList.remove('chip--active'));
-    btn.classList.add('chip--active');
+    if (btn.dataset.tag === '__more__') { showAllChips = true; renderChips(); return; }
     activeTag = btn.dataset.tag;
+    renderChips();
     apply();
   });
+  renderChips();
   apply();
 })();
 
-// ── 近期动态：折叠较早条目，默认只显示最近若干条 ──
+// ── 近期动态：长条目折叠 + 更早动态展开 ──
 (function () {
   const tl = document.querySelector('.timeline');
   if (!tl) return;
   const btn = document.getElementById('timelineToggle');
   const items = Array.from(tl.querySelectorAll('.timeline-item'));
   const VISIBLE = 5;
+
+  items.forEach(item => {
+    const body = item.querySelector('.timeline-body');
+    if (!body) return;
+    // 内容超过约 4 行时默认收起，完整原文保留在 DOM 中
+    if (body.scrollHeight > 150) {
+      body.classList.add('is-clamped');
+      const expand = document.createElement('button');
+      expand.type = 'button';
+      expand.className = 'timeline-expand';
+      expand.textContent = '展开全文';
+      expand.setAttribute('aria-expanded', 'false');
+      expand.addEventListener('click', () => {
+        const open = !body.classList.contains('is-expanded');
+        body.classList.toggle('is-expanded', open);
+        expand.textContent = open ? '收起' : '展开全文';
+        expand.setAttribute('aria-expanded', String(open));
+      });
+      item.appendChild(expand);
+    }
+  });
+
   if (items.length <= VISIBLE) { if (btn) btn.hidden = true; return; }
   let expanded = false;
   function setExpanded(on) {
@@ -206,7 +302,8 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       if (i >= VISIBLE) it.classList.toggle('timeline-item--collapsed', !on);
     });
     if (btn) {
-      btn.textContent = on ? '收起较早的动态' : '查看更早的动态';
+      btn.innerHTML = (on ? '收起较早的动态' : '查看更早的动态')
+        + ' <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>';
       btn.setAttribute('aria-expanded', String(on));
     }
   }
@@ -214,69 +311,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   if (btn) btn.addEventListener('click', () => setExpanded(!expanded));
 })();
 
-// ── 移动端底部导航：回顶按钮（保留兼容，实际触发由更多面板处理）──
-(function () {
-  const b = document.getElementById('mobileTop');
-  if (b) b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-})();
-
-// ── 移动端"更多"面板（底部弹层）──
-(function () {
-  const btn = document.getElementById('mobileMore');
-  const sheet = document.getElementById('moreSheet');
-  if (!btn || !sheet) return;
-
-  const CLOSE_MS = 220;
-
-  function open() {
-    sheet.classList.remove('hide');
-    sheet.classList.add('show');
-    btn.setAttribute('aria-expanded', 'true');
-  }
-  function close() {
-    if (!sheet.classList.contains('show')) return;
-    sheet.classList.add('hide');
-    btn.setAttribute('aria-expanded', 'false');
-    setTimeout(() => {
-      sheet.classList.remove('show');
-      sheet.classList.remove('hide');
-    }, CLOSE_MS);
-  }
-  function toggle() {
-    sheet.classList.contains('show') ? close() : open();
-  }
-
-  btn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
-
-  // 点击 backdrop 关闭
-  sheet.addEventListener('click', (e) => {
-    if (e.target.closest('[data-close-sheet]')) close();
-  });
-
-  // 顶部链接：新标签打开外面；站内锚点直接跳转并关闭；回顶 / 切主题执行动作
-  sheet.querySelectorAll('.more-sheet__item').forEach(el => {
-    const isAnchor = (el.getAttribute('href') || '').startsWith('#');
-    const action = el.dataset.sheetAction;
-    if (!action && !isAnchor) return; // GitHub 外链：保留新窗口，由浏览器自己处理
-    el.addEventListener('click', () => {
-      close();
-      if (isAnchor) return; // 交给浏览器处理锚点滚动
-      if (action === 'top') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (action === 'theme') {
-        if (typeof toggleTheme === 'function') toggleTheme();
-      }
-    });
-  });
-
-  // ESC 关闭
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && sheet.classList.contains('show')) close();
-  });
-  // 主题项文案由 theme.js 的 syncUI 统一维护（三态），此处不再重复。
-})();
-
-// ── 文章侧边浮动目录（自动从 h2 生成，类 Markdown [TOC]，高亮当前章节）──
+// ── 文章侧边浮动目录（自动从 h2 生成，高亮当前章节）──
 (function () {
   const article = document.querySelector('.post-content');
   const box = document.querySelector('.toc');
@@ -297,13 +332,11 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     list.appendChild(li);
     return a;
   });
-  // 滑动 accent 指示条
   const ind = document.createElement('div');
   ind.className = 'toc-ind';
   list.appendChild(ind);
   box.appendChild(list);
 
-  // 目录顶部与正文第一段顶端对齐：用 transform 平移（不占布局，避免撑大 grid 行高）
   const inner = document.createElement('div');
   inner.className = 'toc-inner';
   while (box.firstChild) inner.appendChild(box.firstChild);
@@ -326,13 +359,11 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     }
   });
   setActive(heads[0].id);
-  // 字体加载完成后指示条位置可能漂移，再校准一次
   requestAnimationFrame(() => {
     const cur = links.find(l => l.classList.contains('active'));
     if (cur) { ind.style.top = cur.offsetTop + 'px'; ind.style.height = cur.offsetHeight + 'px'; }
   });
 
-  // 点击平滑滚动到对应章节
   links.forEach(a => a.addEventListener('click', (e) => {
     e.preventDefault();
     const t = document.getElementById(a.dataset.target);
@@ -345,4 +376,3 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   }, { rootMargin: '-80px 0px -65% 0px', threshold: 0 });
   heads.forEach(h => obs.observe(h));
 })();
-

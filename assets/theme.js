@@ -1,5 +1,5 @@
 /* ==========================================================================
-   三态主题：自动（默认，跟随系统） → 亮色 → 暗色 → 自动
+   主题：默认深色，点击循环切换 暗色 → 自动（跟随系统） → 亮色 → 暗色
    在 <head> 同步执行：首屏渲染前落定 data-theme，避免主题闪烁。
    CSS 契约不变——浅色读 [data-theme="light"]，深色为默认值。
    ========================================================================== */
@@ -12,16 +12,16 @@
   var NEXT = { auto: '亮色', light: '暗色', dark: '自动' };
   var NAME = { auto: '自动', light: '亮色', dark: '暗色' };
   var ICON = { auto: '◐', light: '☀', dark: '☾' };
-  // 首页与文章页的亮/暗底色不同，浏览器 chrome 配色按各自 --bg 走
+  // 全站统一设计令牌，浏览器 chrome 配色跟随 --bg
   var COLOR = isHome
-    ? { light: '#f2f5f1', dark: '#080c0b' }
-    : { light: '#eceef2', dark: '#15171c' };
+    ? { light: '#f8f9fb', dark: '#0b0e14' }
+    : { light: '#f8f9fb', dark: '#0b0e14' };
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
   function read() {
     try {
       var v = localStorage.getItem(KEY);
-      return ORDER.indexOf(v) !== -1 ? v : 'auto';
+      return ORDER.indexOf(v) !== -1 ? v : 'dark';
     } catch (e) { return 'auto'; }
   }
 

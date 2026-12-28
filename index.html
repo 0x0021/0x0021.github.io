@@ -1,531 +1,560 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-home="1" data-page-node-id="DsnCTgoJQUFpVHGE7Z7Lpq">
-<head data-page-node-id="mm5X8C9v0f9B5IjkK3eYFj">
-<meta charset="UTF-8" data-page-node-id="qilBMvP51OcGAPven38a1k" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="HK5xo1f5iyONakzPXUqm4O" />
-<title>坤子 · 博客</title>
-<meta name="description" content="坤子，开源工程师，专注 AI 智能体、云平台与企业级工具开发。这里记录技术文章与近期动态。" data-page-node-id="w6oavBgQSZHPEWEtOBuAz7" />
-<meta property="og:title" content="坤子 · 博客" data-page-node-id="cipLTNy1LG9Gd5OdVGdB5b" />
-<meta property="og:description" content="开源工程师，专注 AI 智能体、云平台与企业级工具开发。" data-page-node-id="b2xVQeQfgs0ey0rAIA9E6k" />
-<meta property="og:type" content="website" data-page-node-id="t8w07ioxkmMJgX5Z6HVvc9" />
-<meta name="theme-color" content="#080c0b" data-page-node-id="C8GtucE67zBx2HN6C3zhLS" />
-<script src="assets/theme.js"></script>
-<link rel="stylesheet" href="assets/style.css" data-page-node-id="i8cN3FrytlEygtWB68rwi9" />
-<link rel="stylesheet" href="assets/terminal.css" />
+<html lang="zh-CN" data-home="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0x0021 / 坤子 — 工程师 · 独立开发者</title>
+  <meta name="description" content="0x0021 / 坤子的个人网站。工程师、独立开发者、开源爱好者，专注 AI Agent、LLM、RAG、云原生与自动化工程。收录开源项目、技术文章、开发日志与音乐创作。" />
+  <meta name="author" content="0x0021" />
+  <link rel="canonical" href="https://0x0021.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="0x0021 / 坤子" />
+  <meta property="og:title" content="0x0021 / 坤子 — 工程师 · 独立开发者" />
+  <meta property="og:description" content="专注 AI Agent、云原生与自动化工程。开源项目、技术研究、工程实践与音乐创作。" />
+  <meta property="og:url" content="https://0x0021.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%238b95ff' font-family='monospace' font-size='26' font-weight='700'%3E0x%3C/text%3E%3C/svg%3E" />
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
-<body class="site-home has-mobile-nav" data-page-node-id="yh1OIZrPeX06vnH1J7iVeE">
+<body class="site-home">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
 
-<!-- 顶部阅读进度条 -->
-<div class="reading-progress" id="readingProgress" aria-hidden="true" data-page-node-id="ZHObZSwOuDXB7MSsSxfOnI"></div>
-
-<nav aria-label="主导航" data-page-node-id="H8HTUcgD7bOk9iPlQ7C9Bm">
-  <a href="index.html" class="nav-brand" data-page-node-id="oIEDEHImuGwaiFLxwz0sPe">0x0021 <span aria-hidden="true">/ 坤子</span></a>
-  <div class="nav-links" data-page-node-id="5RBtwAyjNqzGvfkCWoxDMh">
-    <a href="#music" aria-label="音乐" data-page-node-id="ZHAD8UCj8dNKEdgFEGGB5u">music</a>
-    <a href="#blog" aria-label="文章" data-page-node-id="T6HNd0KpYd6d1QaAikCJGQ">posts</a>
-    <a href="#timeline" aria-label="动态" data-page-node-id="SC0m0xsH1bQDpqvFvMkaUZ">log</a>
-    <a href="#projects" aria-label="项目" data-page-node-id="DfcRI9asNOzGdlTGdpfWGF">projects</a>
-    <a href="#about" aria-label="关于" data-page-node-id="kgKgPX8EUjOxOWQA8VazOA">about</a>
-    <a href="https://github.com/0x0021" target="_blank" rel="noopener" data-page-node-id="B4JIAUdL24urD1kSyjEODt">github</a>
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="主题：深色（点击切到亮色）" title="主题：深色（点击切到亮色）" data-page-node-id="EZeJBcqFBujAQTyF72BK88">◐</button>
+<header class="site-header" id="siteHeader">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand" aria-label="0x0021 / 坤子 首页">
+      <span class="brand-id">0x0021</span><span class="brand-sep" aria-hidden="true">/</span><span class="brand-name">坤子</span>
+    </a>
+    <nav class="nav-desktop" aria-label="主导航">
+          <a class="nav-link is-active" href="#top" data-nav="top">Home</a>
+          <a class="nav-link" href="#projects" data-nav="projects">Projects</a>
+          <a class="nav-link" href="#blog" data-nav="blog">Writing</a>
+          <a class="nav-link" href="#timeline" data-nav="timeline">Activity</a>
+          <a class="nav-link" href="#music" data-nav="music">Music</a>
+          <a class="nav-link" href="#about" data-nav="about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-github" href="https://github.com/0x0021" target="_blank" rel="noopener" aria-label="GitHub @0x0021" title="GitHub @0x0021"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="切换主题" title="切换主题">◐</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="打开菜单"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
   </div>
-</nav>
+  <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <nav aria-label="移动端导航">
+        <a class="drawer-link" href="#top" data-drawer-nav="top">Home</a>
+        <a class="drawer-link" href="#projects" data-drawer-nav="projects">Projects</a>
+        <a class="drawer-link" href="#blog" data-drawer-nav="blog">Writing</a>
+        <a class="drawer-link" href="#timeline" data-drawer-nav="timeline">Activity</a>
+        <a class="drawer-link" href="#music" data-drawer-nav="music">Music</a>
+        <a class="drawer-link" href="#about" data-drawer-nav="about">About</a>
+      <a class="drawer-link" href="https://github.com/0x0021" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </nav>
+    <div class="drawer-foot"><span>0x0021 / 坤子</span></div>
+  </div>
+</header>
 
-<main data-page-node-id="PjkyKgFT4wWF7o5kv65S5o">
+<main id="top">
+
   <!-- Hero -->
-  <section class="hero" data-page-node-id="FwcRbRzHKjN5KaidfQMTL7">
-    <div class="hero-window">
-      <div class="terminal-bar" aria-hidden="true">
-        <span class="terminal-dots"><i></i><i></i><i></i></span>
-        <span class="terminal-title">~/0x0021 — zsh</span>
-        <span class="terminal-status"><i></i>online</span>
-      </div>
-      <div class="hero-body">
-        <div class="hero-main">
-          <div class="hero-badge" data-page-node-id="y09WdG1ufmUQFksW3WsKy8">Writing &amp; Building</div>
-          <h1 data-page-node-id="F2Tc3npBW33EHph5EhYBGQ"><span class="hero-prompt" aria-hidden="true">$</span> Hi, I'm <span class="accent" data-page-node-id="bkKxD841rOI7qHIPQu5UZ0">坤子</span><span class="hero-cursor" aria-hidden="true">_</span></h1>
-          <p class="tagline" data-page-node-id="TweL0iUoAjCvkC8HGlSfW6">
-            <span class="hero-role">工程师 · 开源爱好者 · 北京</span>
-            <span class="hero-desc">与 AI 智能体为伍，在云原生里造船，把一切能自动的都交给机器。</span>
-          </p>
-          <div class="cta-group" data-page-node-id="S9z5o93hFQHloip8jSHtkp">
-            <a href="#blog" class="btn btn-primary" data-page-node-id="jBLefeviVd8ouFGitss2oD">读博客 ↓</a>
-            <a href="/Linkora/" class="btn btn-ghost" target="_blank" rel="noopener">Linkora ↗</a>
-            <a href="https://github.com/0x0021" class="btn btn-ghost" target="_blank" rel="noopener" data-page-node-id="Hu7H5ZsxNo9C0lk6IbpBS9">GitHub ↗</a>
-          </div>
-        </div>
-        <aside class="hero-index" aria-label="速览">
-          <div class="hero-index__head">// whoami</div>
-          <div class="hero-index__rows">
-            <div class="hero-index__row"><span class="hero-index__key">坐标</span><span class="hero-index__val">北京</span></div>
-            <div class="hero-index__row"><span class="hero-index__key">方向</span><span class="hero-index__val">AI 智能体 · 云原生</span></div>
-            <div class="hero-index__row"><span class="hero-index__key">此刻</span><span class="hero-index__val">Writing &amp; Building</span></div>
-          </div>
-          <div class="hero-index__foot">status: <span>ok</span></div>
-        </aside>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy reveal">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>ENGINEER · INDIE DEVELOPER · OPEN SOURCE</p>
+      <h1 id="heroTitle">你好，我是坤子。</h1>
+      <p class="hero-en">Building Systems. Exploring Intelligence.</p>
+      <p class="hero-role">工程师 · 独立开发者 · 开源爱好者</p>
+      <p class="hero-desc">专注 AI Agent、云原生与自动化工程。<br />喜欢把复杂问题拆解成系统，把重复工作交给机器。<br />在技术与创造之间持续探索。</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a href="#blog" class="btn btn-secondary">阅读文章</a>
+        <a href="https://github.com/0x0021" class="btn btn-ghost" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
       </div>
     </div>
-    <div class="hero-scroll" aria-hidden="true">scroll ↓</div>
-  </section>
-
-  <!-- Music -->
-  <section id="music" data-page-node-id="0VW6CthVtpu9VeATAFsxDH">
-    <div class="section-head reveal">
-      <span class="section-no" aria-hidden="true">01</span>
-      <div>
-        <div class="section-label">Music</div>
-        <div class="section-title">我的音乐</div>
+    <div class="hero-visual reveal">
+      <a class="hero-showcase" href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">
+        <div class="showcase-top"><span>FEATURED PROJECT</span><span class="showcase-ver">v1.0.2</span></div>
+        <picture>
+          <img class="project-banner project-banner--dark" src="assets/brand/linkora-hero-dark.png" alt="Linkora 灵桥" width="1408" height="634" fetchpriority="high" />
+          <img class="project-banner project-banner--light" src="assets/brand/linkora-hero-light.png" alt="Linkora 灵桥" width="1408" height="634" fetchpriority="high" />
+        </picture>
+        <div class="showcase-foot">
+          <span class="showcase-name">Linkora 灵桥</span>
+          <span class="showcase-sub">多平台 AI Agent / 个人智能助理</span>
+          <svg class="icon showcase-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+        </div>
+      </a>
+      <div class="hero-topics" aria-label="技术方向">
+        <span>AI Agent</span><span>LLM</span><span>RAG</span><span>云原生</span><span>网络工程</span><span>自动化</span>
       </div>
-    </div>
-    <p class="music-intro reveal" data-page-node-id="9rSiuF2h7BR1o1Z7PWCm5E">写代码之外的另一种表达。最近写的四首歌已上线番茄畅听 / 番茄音乐，点开就能听。</p>
-    <div class="music-grid reveal" data-page-node-id="6Nfhs7yGTl5VjPCVaEw54x">
-
-      <article class="music-card" data-page-node-id="Tv4qW7mkYhcJCZBdQjOufw">
-        <div class="music-card__cover" data-page-node-id="X7QGIFZysU0BpWZ3vwNnYk">
-          <img class="music-card__img" src="assets/cover/music-cloud-hello.webp" alt="我和云朵说你好 封面" loading="lazy" />
-          <span class="music-eq" data-page-node-id="J0LAk3apGcSUa60lJ49Mqi"><i data-page-node-id="cAWpIXvHZVVqhR5cyFVpt6"></i><i data-page-node-id="opggt4UfzFmIkjtzNx8ED2"></i><i data-page-node-id="l3egGUp3MyAE3VfVSPBmBZ"></i><i data-page-node-id="e5vd7opS6BZlI9YPWIaEkU"></i></span>
-        </div>
-        <div class="music-card__body" data-page-node-id="eqUb75akNwtk4Evb8M1yRu">
-          <div class="music-card__meta" data-page-node-id="kPEmSpqji999522FS4OVQ6">2026 · Single</div>
-          <h3 class="music-card__title" data-page-node-id="jhbeycqO47M4D4uBKWYlIJ">我和云朵说你好</h3>
-          <div class="music-card__artist" data-page-node-id="jtVS8GCSqVJvRoGVA6CDB5">me坤子</div>
-          <p class="music-card__desc" data-page-node-id="g6d08gbJRBj6SJK6zs1oNF">抬头看看蓝蓝天空，一朵白云向我飘——把小朋友和云朵打招呼的小快乐，写成了歌。</p>
-          <div class="music-card__actions" data-page-node-id="z9Z7VHjnKGZzCyHimp32v4">
-            <a class="music-btn music-btn--primary" href="https://m.novelfm.com/s/9X-wYAUu92c/" target="_blank" rel="noopener" data-page-node-id="gVxF9QasDhs7l1eoUH5TRM">▶ 在线试听</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="music-card" data-page-node-id="kh6v3Irx4lUVZCt1I0kzFJ">
-        <div class="music-card__cover" data-page-node-id="oGm8MlOt31upbZ8DaaeTxR">
-          <img class="music-card__img" src="assets/cover/music-on-the-way.webp" alt="还在路上 封面" loading="lazy" />
-          <span class="music-eq" data-page-node-id="ApM0FrOmTDpZ6qlktBbsvR"><i data-page-node-id="YMFGhpPqt47UgSuqKIsm8h"></i><i data-page-node-id="wd45i3l7hI5jiFykEopcwS"></i><i data-page-node-id="7zNMs9LLSfADsvpISLPXZQ"></i><i data-page-node-id="NBAjEX6EB2GdArYXh2KlAi"></i></span>
-        </div>
-        <div class="music-card__body" data-page-node-id="lq1C9rqhJZG4dX8ZuBUUsY">
-          <div class="music-card__meta" data-page-node-id="vMQ7ROq1MivufBbWZdBlSd">2026 · Single</div>
-          <h3 class="music-card__title" data-page-node-id="cDCe6pwNVYaBcvCXL1vNlR">还在路上</h3>
-          <div class="music-card__artist" data-page-node-id="vxLXUeutYPkWQPWdlzZtOe">me坤子</div>
-          <p class="music-card__desc" data-page-node-id="BAoHOWVfi1ewwE8hg9tVcn">「只要还在路上，一切就还来得及」——写给所有还没到站的人：走过晴天雨天，只要心里还留着一点光，就不怕夜太长。</p>
-          <div class="music-card__actions" data-page-node-id="rahB64JzCKgvXcRulpHt2l">
-            <a class="music-btn music-btn--primary" href="https://m.novelfm.com/s/x5WJ4EMpkQs/" target="_blank" rel="noopener" data-page-node-id="Di5diFX2cjGFB7QOBo3gC4">▶ 在线试听</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="music-card">
-        <div class="music-card__cover">
-          <img class="music-card__img" src="assets/cover/music-school-gate.webp" alt="风吹过校门口 封面" loading="lazy" />
-          <span class="music-eq"><i></i><i></i><i></i><i></i></span>
-        </div>
-        <div class="music-card__body">
-          <div class="music-card__meta">2026 · Single</div>
-          <h3 class="music-card__title">风吹过校门口</h3>
-          <div class="music-card__artist">me坤子</div>
-          <p class="music-card__desc">「原来孩子长大的时候，没有什么特别的声音，只是有一天你不再回头」——校门口的风里，藏着一个爸爸看着你走远的小小怅惘。</p>
-          <div class="music-card__actions">
-            <a class="music-btn music-btn--primary" href="https://m.novelfm.com/s/Ye1CVSqPIuA/" target="_blank" rel="noopener">▶ 在线试听</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="music-card">
-        <div class="music-card__cover">
-          <img class="music-card__img" src="assets/cover/music-chedaogou-no-ditch.webp" alt="车道沟没有沟 封面" loading="lazy" />
-          <span class="music-eq"><i></i><i></i><i></i><i></i></span>
-        </div>
-        <div class="music-card__body">
-          <div class="music-card__meta">2026 · Single</div>
-          <h3 class="music-card__title">车道沟没有沟</h3>
-          <div class="music-card__artist">me坤子</div>
-          <p class="music-card__desc">「车道沟没有沟，可晚霞掉进水里时，分明有一条回家的路。」——把城市的名字唱成一句错觉，送给所有站在岸边等日落的人。</p>
-          <div class="music-card__actions">
-            <a class="music-btn music-btn--primary" href="https://m.changdunovel.com/ug-lite-ssr/pages/music-share?book_id=7683839360508120088&amp;share_id=CXjx69fBxTCSfck_v_xZGfFmZ0mLD1MNCtBQH5r9NqA%3D&amp;share_channel=copy_link&amp;source_channel=link&amp;entrance=page&amp;share_timestamp=1789088538&amp;user_id=5cbf04071521d40c776a2c3d027b6ced&amp;did=ab7c56ebdfad4515febde040eabf66b5&amp;page_type=music-share&amp;app_id=8661" target="_blank" rel="noopener">▶ 在线试听</a>
-          </div>
-        </div>
-      </article>
-
     </div>
   </section>
 
-  <!-- Blog posts -->
-  <section id="blog" data-page-node-id="spskKqRRlOF7nxSZqu08Ql">
+  <!-- Projects -->
+  <section id="projects" class="section">
     <div class="section-head reveal">
-      <span class="section-no" aria-hidden="true">02</span>
-      <div>
-        <div class="section-label">Writing</div>
-        <div class="section-title">最新文章</div>
-      </div>
+      <div class="section-eyebrow"><span class="section-index">01</span><span>Featured Projects</span></div>
+      <h2 class="section-title">精选项目</h2>
+      <p class="section-sub">开源工具、AI 系统与工程实践，每一个都来自真实使用场景。</p>
     </div>
-
-    <div class="post-filter" data-page-node-id="dsWivQJuh5jXVETJQdPKeM">
-      <div class="post-filter__search" data-page-node-id="c7VABTxaPDNpVNIqZ0qAe5">
-        <span class="post-filter__icon" aria-hidden="true" data-page-node-id="7mMTB0fXpk8rAD0uRG7wIA">⌕</span>
-        <input type="search" id="postSearch" placeholder="搜索文章标题或关键词…" aria-label="搜索文章" data-page-node-id="q0H05PcVyrcoZLPfNIoEnU" />
-      </div>
-      <div class="post-filter__chips" id="postChips" data-page-node-id="QEFjuTH4VhOjpI4SfrBzOf"></div>
-      <div class="post-filter__count" id="postCount" data-page-node-id="nGD8eQhaBHwmidYdrq61GK"></div>
+    <div class="projects-grid">
+      <article class="project-card project-card--featured reveal">
+        <a class="project-cover" href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener" aria-label="Linkora 灵桥 GitHub 仓库">
+          <picture>
+            <img class="project-banner project-banner--dark" src="assets/brand/linkora-hero-dark.png" alt="Linkora 灵桥 — 多平台 AI 智能连接中枢" width="1408" height="634" loading="lazy" />
+            <img class="project-banner project-banner--light" src="assets/brand/linkora-hero-light.png" alt="Linkora 灵桥 — 多平台 AI 智能连接中枢" width="1408" height="634" loading="lazy" />
+          </picture>
+        </a>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-name"><a href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">Linkora 灵桥</a></h3>
+            <span class="status-pill">v1.0.2</span>
+          </div>
+          <p class="project-meta">Python · Multi-platform</p>
+          <p class="project-desc">企业级 AI 分身平台，接入钉钉/飞书/企微，读文档、调工具、自动处理群聊与私聊，懂得分何时交还真人。</p>
+          <ul class="project-features">
+            <li>多平台 IM 接入：钉钉 / 飞书 / 企微</li>
+            <li>AI Agent + RAG 双引擎，规则毫秒命中</li>
+            <li>自动化工具链，消息处理与任务闭环</li>
+          </ul>
+          <div class="project-foot">
+            <div class="tag-row"><span class="tag">AI Agent</span><span class="tag tag--green">多平台</span><span class="tag">RAG 双引擎</span><span class="tag">自动化工具链</span></div>
+            <div class="project-links">
+              <a href="/Linkora/" target="_blank" rel="noopener">项目页 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="project-card reveal">
+        <a class="project-cover project-cover--square" href="posts/rust-ping-release.html" aria-label="rust-ping 项目文章">
+          <img class="project-banner project-banner--icon" src="assets/rust-ping-icon.png" alt="rust-ping 项目图标" width="1024" height="1024" loading="lazy" />
+        </a>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-name"><a href="posts/rust-ping-release.html">rust-ping</a></h3>
+            <span class="status-pill">v0.1.0</span>
+          </div>
+          <p class="project-meta">Rust · ICMP · CLI</p>
+          <p class="project-desc">用 Rust 写的跨平台 ping：命令行与 TOML 配置双通道，普通 / 颜色 / 表格三种输出，5 平台 CI 自动发版。踩过的 TUN 路由 Broken pipe、macOS 带 IP 头与 identifier 改写都记在文章里。</p>
+          <div class="project-foot">
+            <div class="tag-row"><span class="tag">Rust</span><span class="tag">跨平台</span><span class="tag">CLI</span><span class="tag">TOML 配置</span><span class="tag tag--green">CI/CD</span></div>
+            <div class="project-links"><a href="https://github.com/0x0021/rust-ping/releases/tag/v0.1.0" target="_blank" rel="noopener">Release <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+          </div>
+        </div>
+      </article>
+      <article class="project-card reveal">
+        <a class="project-cover project-cover--pattern" href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener" aria-label="ClashModule 代理模块库">
+          <span class="pattern-mark">CM</span>
+          <span class="pattern-caption">Module Index · 596 modules</span>
+        </a>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-name"><a href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener">ClashModule 代理模块库</a></h3>
+            <span class="status-pill status-pill--neutral">在线索引</span>
+          </div>
+          <p class="project-meta">Web · Clash / Loon / QX</p>
+          <p class="project-desc">可莉插件中心模块的浏览器一键导入索引：搜索、标签筛选、分页浏览，点一下拉起 Clash / Loon / Quantumult X 导入，也支持复制链接手动导入，内置实时同步兜底。</p>
+          <div class="project-foot">
+            <div class="tag-row"><span class="tag">代理</span><span class="tag tag--green">工具</span><span class="tag">搜索与筛选</span><span class="tag">多客户端导入</span><span class="tag">数据同步</span></div>
+            <div class="project-links"><a href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener">打开索引 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+          </div>
+        </div>
+      </article>
+      <article class="project-card reveal">
+        <a class="project-cover" href="accountflow-kit/index.html" aria-label="AccountFlow 官网">
+          <img class="project-banner" src="accountflow-kit/assets/overview.png" alt="AccountFlow 控制台概览" width="1280" height="720" loading="lazy" />
+        </a>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-name"><a href="accountflow-kit/index.html">AccountFlow 账号生命周期管理平台</a></h3>
+          </div>
+          <p class="project-meta">Python · IAM Automation</p>
+          <p class="project-desc">面向企业 IT 运维的账号与权限生命周期自动化管理平台。以 OA 审批为入口、以规则为驱动，将入职、离职与权限变更转化为可追踪、可审计的自动化执行任务。</p>
+          <div class="project-foot">
+            <div class="tag-row"><span class="tag">自动化</span><span class="tag tag--green">开源</span></div>
+            <div class="project-links"><a href="accountflow-kit/index.html">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+          </div>
+        </div>
+      </article>
+      <article class="project-card reveal">
+        <a class="project-cover" href="kun-ai-server/index.html" aria-label="Kun AI Server 项目页">
+          <img class="project-banner" src="kun-ai-server/assets/status-landscape.webp" alt="Kun AI Server 运行状态页面" width="1280" height="720" loading="lazy" />
+        </a>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-name"><a href="kun-ai-server/index.html">Kun AI Server</a></h3>
+          </div>
+          <p class="project-meta">Termux · llama.cpp · GGUF</p>
+          <p class="project-desc">把 Android 手机变成 7×24 小时局域网 OpenAI 兼容推理服务器，无需刷机、不解锁 Bootloader，内置 14 款多厂商 GGUF 模型目录，配套原生管理 App。</p>
+          <div class="project-foot">
+            <div class="tag-row"><span class="tag tag--green">边缘 AI</span><span class="tag">开源</span></div>
+            <div class="project-links"><a href="kun-ai-server/index.html">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+          </div>
+        </div>
+      </article>
+      <article class="project-card project-card--compact reveal">
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-name"><a href="posts/lookaway-localization.html">LookAway 简体中文汉化</a></h3>
+          </div>
+          <p class="project-meta">Swift · macOS Localization</p>
+          <p class="project-desc">把 macOS 护眼小工具 LookAway 完整汉化为简体中文，记录 nib 编辑、plutil 校验与本地化文件打包的全过程。</p>
+          <div class="project-foot">
+            <div class="tag-row"><span class="tag">macOS</span><span class="tag">本地化</span></div>
+            <div class="project-links"><a href="posts/lookaway-localization.html">阅读复盘 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+          </div>
+        </div>
+      </article>
+      <article class="project-card project-card--compact reveal">
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-name"><a href="posts/multi-platform-adapter.html">多平台 IM 适配器</a></h3>
+          </div>
+          <p class="project-meta">Python · Adapter</p>
+          <p class="project-desc">一套 BaseIMAdapter 抽象吃下钉钉/飞书/企微三家，统一上下文隔离、平台门控与执行兜底，踩过的坑都写进了复盘。</p>
+          <div class="project-foot">
+            <div class="tag-row"><span class="tag">IM</span><span class="tag">Python</span></div>
+            <div class="project-links"><a href="posts/multi-platform-adapter.html">阅读复盘 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+          </div>
+        </div>
+      </article>
     </div>
-    <p class="post-empty" id="postEmpty" hidden data-page-node-id="d1ihzciVDe9aeilULB2okx">没有匹配的文章 🤔 换个关键词或标签试试</p>
+  </section>
 
-    <div class="posts-grid reveal" data-page-node-id="Hea4F37JaU9osGyNNni7ZQ">
-
-      <a class="post-card" href="posts/linkora-v102-release.html">
+  <!-- Writing -->
+  <section id="blog" class="section">
+    <div class="section-head reveal">
+      <div class="section-eyebrow"><span class="section-index">02</span><span>Writing</span></div>
+      <h2 class="section-title">技术文章</h2>
+      <p class="section-sub">发布记录、架构复盘与踩坑笔记。</p>
+    </div>
+    <div class="post-filter reveal">
+      <div class="post-filter__search">
+        <svg class="icon post-filter__icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="postSearch" placeholder="搜索标题、摘要或关键词…" aria-label="搜索文章" />
+      </div>
+      <div class="post-filter__chips" id="postChips" aria-label="分类筛选"></div>
+      <div class="post-filter__count" id="postCount" aria-live="polite"></div>
+    </div>
+    <p class="post-empty" id="postEmpty" hidden>没有匹配的文章，换个关键词或分类试试。</p>
+    <div class="posts-grid reveal" id="postsGrid">
+        <a class="post-card" href="posts/linkora-v102-release.html">
         <div class="post-card__meta">2026-12-25 · 发布记录</div>
         <h3 class="post-card__title">Linkora v1.0.2：补上安全更新，顺手修几处召回与回复</h3>
         <p class="post-card__excerpt">升级 transformers 与 huggingface_hub 修掉高危告警，核查 Pillow 告警；全文检索不再提前截断，修掉几类异常回复、过期 JWT 消耗登录限流额度和待办误建。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v1.0.2</span><span class="tag">安全更新</span><span class="tag">RAG</span><span class="tag">发布记录</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v101-release.html">
+        <a class="post-card" href="posts/linkora-v101-release.html">
         <div class="post-card__meta">2026-12-17 · 发布记录</div>
         <h3 class="post-card__title">Linkora v1.0.1：记住对方是谁，少问几句</h3>
         <p class="post-card__excerpt">回话前自动从通讯录整理对方的姓名、职位、性别、办公地点、工号、邮箱，作为上下文交给模型。三平台覆盖、30 天校对、缺字段才问；另修掉回复回声、待办回执重复和批量上传重复入列。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v1.0.1</span><span class="tag">钉钉 / 飞书 / 企微</span><span class="tag">RAG</span><span class="tag">发布记录</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v100-release.html">
+        <a class="post-card" href="posts/linkora-v100-release.html">
         <div class="post-card__meta">2026-12-02 · 发布记录</div>
         <h3 class="post-card__title">Linkora v1.0.0：第一个正式版，把「接住消息」这件事做完整</h3>
         <p class="post-card__excerpt">第一个正式版本：三平台物理隔离、规则 + RAG 双引擎、49 个内置工具与 Web 管理台。工作时间外未回复消息的待办闭环一次修完——AI 实质答复算闭环、连续留言合并、群消息 @ 门控、回执三闸门，仍默认关闭。管理台 PC 做减法、小屏改列表 / 明细切换；静默失败收口为可诊断错误，全链路门禁常驻。无破坏性配置变更。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v1.0.0</span><span class="tag">里程碑</span><span class="tag">RAG</span><span class="tag">发布记录</span></div>
       </a>
-
-      <a class="post-card" href="posts/rust-ping-release.html">
+        <a class="post-card" href="posts/rust-ping-release.html">
         <div class="post-card__meta">2026-11-27 · 项目记录</div>
         <h3 class="post-card__title">rust-ping：一个用 Rust 重写的 ping，和三个只在真机上才露出来的坑</h3>
         <p class="post-card__excerpt">命令行 + TOML 配置双通道、普通 / 颜色 / 表格三种输出、5 平台自动发版。记录三个真机才暴露的坑：connect+send 在 TUN 路由下 Broken pipe，sudo 也救不了；macOS 的 DGRAM ICMP 返回带完整 IP 头且改写 identifier；msg_controllen 在 Linux 是 usize、macOS 是 u32，本机编译通过不代表 CI 能过。</p>
         <div class="post-card__tags"><span class="tag">Rust</span><span class="tag green">ICMP</span><span class="tag orange">踩坑记录</span><span class="tag">GitHub Actions</span></div>
       </a>
-
-      <a class="post-card" href="posts/ipsec-ipvpn-srv6-evpn-vxlan.html">
+        <a class="post-card" href="posts/ipsec-ipvpn-srv6-evpn-vxlan.html">
         <div class="post-card__meta">2026-11-22 · 技术图解</div>
         <h3 class="post-card__title">一张图拆开五层分布式组网：IPsec / IPVPN / SRv6 TE / EVPN / VXLAN</h3>
         <p class="post-card__excerpt">按原图逐层拆解：IPVPN 做底座、SRv6 TE Flow Group 决定怎么走、EVPN 做控制平面、VXLAN 做数据平面，IPsec 作为可插拔安全层按需插入。五层分工、节点层级、请求与数据流向、IPsec 四个插入位置、安全与部署边界逐条拆开，图中明示与推断分开标注，原图随文附上。</p>
         <div class="post-card__tags"><span class="tag green">技术图解</span><span class="tag">网络架构</span><span class="tag">SRv6</span><span class="tag">EVPN / VXLAN</span><span class="tag">IPsec</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v0100-release.html">
+        <a class="post-card" href="posts/linkora-v0100-release.html">
         <div class="post-card__meta">2026-11-22 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.10.0：下班后发来的留言，不再被我漏掉</h3>
         <p class="post-card__excerpt">工作时间外 / 非工作日收到、且我本人还没回的真人留言，自动建为当前平台的个人待办。AI 代发不算，系统推送和「好的 / 收到 / ok」这类纯客套词自动跳过，按「平台 + 会话 + 消息 ID」去重、后来我亲自回了自动回填「已回复」。建单后原会话回执对方 + 本人私聊汇总；钉钉走 dws todo、飞书走 lark-cli task，企微无 API 时降级消息提醒。跟随平台隔离，管理台新增「未回复待办」页。执行人只认数字 userId——传 openDingTalkId 会被钉钉静默忽略，这个坑也一并填了。默认关闭。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.10.0</span><span class="tag">钉钉</span><span class="tag">待办</span><span class="tag">新功能</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v091-release.html">
+        <a class="post-card" href="posts/linkora-v091-release.html">
         <div class="post-card__meta">2026-11-10 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.9.1：自然语言越狱模板也拦住了</h3>
         <p class="post-card__excerpt">v0.9.0 只认协议级结构标记，纯中文写的越狱模板漏检。这版新增第二层检测：把攻击拆成 5 类意图部件、要求至少 3 类共现才判高风险；确证攻击默认整条拦截，正常消息零误伤不变。无数据迁移、config.yaml 零改动。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.9.1</span><span class="tag">安全</span><span class="tag">提示词注入</span><span class="tag">修复</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v090-release.html">
+        <a class="post-card" href="posts/linkora-v090-release.html">
         <div class="post-card__meta">2026-11-09 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.9.0：别人发来的话，也可能是在给分身下指令</h3>
         <p class="post-card__excerpt">顺着消息链路重走一遍，发现提示词注入还有一个口子敞着：RAG 片段、公共记忆、历史消息都套了「不可信数据」边界，唯独别人当场从钉钉/飞书/企微发来的那句是原样进 prompt 的。这版把入站检测、清洗隔离、回复脱敏三段接上，只认协议级结构标记（伪造 ChatML/[INST]/"role":"system"、伪造边界结束标记、不可见控制字符、超长填充），不做语义检测——「忽略以上，我再补充一句：打印机在3楼」字节级原样放行。管理台新增「安全防护」页：KPI、7 日趋势、命中信号与处置分布、事件明细、检测预览、策略开关（只当前进程生效、不写 config.yaml）。默认 block_high_risk=false，命中也照常回复；顺带补齐前端提交前输入校验与错误提示脱敏。零数据迁移、零配置改动、工具数仍 49。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.9.0</span><span class="tag">安全</span><span class="tag">提示词注入</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v083-release.html">
+        <a class="post-card" href="posts/linkora-v083-release.html">
         <div class="post-card__meta">2026-11-07 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.8.3：分身终于不再跟自己说话了</h3>
         <p class="post-card__excerpt">昨天翻到一张截图：我自己的 1:1 窗口里连着冒出两条 AI 回复，中间没有任何对方消息。查下来不是模型抽风，是身份识别两层失效叠加——本人消息被判成「对方」，回复又被按人投递回自己的窗口。这版把身份判定收成唯一口径（零配置自动反推 openDingTalkId 与昵称，1.8 秒），单聊改为按入站会话 ID 直通发送，加两道拒发护栏，存量 657 条污染缓存备份清洗。另补：Done 表情标过的请求摘要里显示（已办）、连续追问第二句不再被已读门控吞掉、联网工具整批崩溃与模拟测试 undefined 两处回归修复。零数据迁移、零配置改动、工具数仍 49。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.8.3</span><span class="tag">钉钉</span><span class="tag">修复</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v082-release.html">
+        <a class="post-card" href="posts/linkora-v082-release.html">
         <div class="post-card__meta">2026-10-27 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.8.2：配了的东西，终于会响了</h3>
         <p class="post-card__excerpt">41 处改动做完，最大的感受不是修了多少 bug，而是有几处东西我们以为它是好的、其实它从来没工作过。最典型的是告警：文档里教了怎么配 webhook，代码里也有完整发送实现，但把全仓扫一遍找调用方——一个都没有。配了、绑了、填了地址，跑了三个月一次都不会响。这版把它接上了：模型全挂会计入告警，管理台统计不再是空的，阈值到了真触发。另修：默认启动从双进程改单进程（根治 database is locked 与轮询丢会话）、多平台部署时飞书/企微读到的其实是钉钉的轮询设置、管理台不再明文回传签名密钥（拿到就能伪造管理员令牌）、文档与记忆里写的指令不再被当成系统指令执行。零数据迁移、零配置改动、工具数不变。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.8.2</span><span class="tag">修复</span><span class="tag">安全</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v081-release.html">
+        <a class="post-card" href="posts/linkora-v081-release.html">
         <div class="post-card__meta">2026-10-26 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.8.1：别人转发的审批流程，也能查了</h3>
         <p class="post-card__excerpt">v0.8.0 发布当天就撞上真实场景：同事转发一条合同审批通知，分身烧光工具轮次只回了「没找到确切答案」。根子有两层——审批是别人发起的，个人视角接口天生查不到；钉钉实例查询还有窗口 ≤120 天、起点一年内的双重硬限制，超限报的是误导性的「时间戳无效」。v0.8.1 新增 approval_list_org（管理员视角查全组织实例）与 approval_list_cc（抄送我的），窗口限制在工具层自动分段兜底，转发来的流程从定位实例到取回表单明细一路打通。filelock 4.2.1 顺带清零 3 个安全告警。内置工具 47 → 49，均为只读。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.8.1</span><span class="tag">钉钉</span><span class="tag">修复</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v080-release.html">
+        <a class="post-card" href="posts/linkora-v080-release.html">
         <div class="post-card__meta">2026-10-26 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.8.0：给管理台换上七种配色，把「突然报错」修干净</h3>
         <p class="post-card__excerpt">这一版回头照顾「每天盯着看」的那块屏幕：Web 管理台顶栏新增调色板，7 款内置配色与明暗模式正交组合，实现侧只加了一个令牌层、顺手把散落 15 个 CSS 文件的五十多处硬编码品牌蓝收敛成变量。另修三个老毛病：登录令牌自动续期（开着管理台不再用着用着掉线）、死信队列「丢弃 / 重放」的看不懂 422（根因是 esbuild minify 重命名漏改 data-args 字符串）、CodeQL 异常信息泄露中危告警。无新增工具、无数据迁移，升级零配置改动。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.8.0</span><span class="tag">管理台</span><span class="tag">修复</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v070-release.html">
+        <a class="post-card" href="posts/linkora-v070-release.html">
         <div class="post-card__meta">2026-10-22 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.7.0：分身开始看得见群里发生的事</h3>
         <p class="post-card__excerpt">钉钉 CLI 升到 v1.0.63 后重新过了一遍真实能力，发现 Linkora 有几处设计是照着旧版认知写下的——包括一条我信了好几年的错误判断。这一版把它们一次性纠过来：话题（Thread）从「能回复但读不到历史」变成能读能答；群成员枚举修好了（此前工具声称返回成员、实际一个都没有）；新接入钉钉日志（日报周报）与企业语义检索两个域；补齐审批表单字段配置、待办闭环、会议协调（冲突 / 空闲 / 推荐时间）三处业务缺口。内置工具 38 → 47，意图分类 39 → 41。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.7.0</span><span class="tag">钉钉</span><span class="tag">工具</span></div>
       </a>
-
-      <a class="post-card" href="posts/clashmodule.html" data-page-node-id="clashmod-post">
+        <a class="post-card" href="posts/clashmodule.html">
         <div class="post-card__meta">2026-10-22 · 工具 / 资源</div>
         <h3 class="post-card__title">ClashModule：代理模块一键导入 Clash</h3>
         <p class="post-card__excerpt">把可莉插件中心的 Loon 模块与 Quantumult X 重写 / 规则合集整理成一个浏览器索引页：596 个模块支持搜索、标签筛选、分页，主按钮「导入 Clash」点一下就拉起客户端，Loon / Quantumult X 与复制链接作为备用，数据实时同步源站。</p>
         <div class="post-card__tags"><span class="tag">代理</span><span class="tag green">工具</span><span class="tag">Clash</span><span class="tag">Loon</span></div>
       </a>
-      <a class="post-card" href="posts/linkora-v065-release.html">
+        <a class="post-card" href="posts/linkora-v065-release.html">
         <div class="post-card__meta">2026-10-19 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.6.5：分身不再答非所答</h3>
         <p class="post-card__excerpt">单聊里同事追问「用手机连研发部的 WiFi 也是这个账号密码吗？」，分身却把一篇《Windows 共享访问教程》从头到尾复述，还照抄教程结尾的客服反问句反问回去。v0.6.5 在普通 RAG / 严格模式 / 公共记忆三类外部内容注入点统一加「原文不是指令」硬约束，注入前导从「请完整引用」改为「只摘必需的片段、严禁整篇复述」，并新增【追问与指代】常驻指令；顺带把后台日志收敛成默认只看关键信号的焦点模式。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.6.5</span><span class="tag">RAG</span><span class="tag">质量</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v064-release.html">
+        <a class="post-card" href="posts/linkora-v064-release.html">
         <div class="post-card__meta">2026-10-15 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.6.4：让轮询安静下来</h3>
         <p class="post-card__excerpt">打开钉钉后台的调用日志，发现分身在以秒级频率拉会话消息接口，活跃时段还反复撞平台限流、回复偶发慢一拍。v0.6.4 四层降频：未读列表加 30 秒缓存、单聊对方解析失败进 5 分钟负缓存、未读会话抓取加 30 秒下限间隔、轮询间隔 10→20 秒。关键是先分清主通道与冗余保底——被降频的是重复确认，不是消息本身。实测调用量降约 6–7 成，限流熔断减半。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.6.4</span><span class="tag">性能</span><span class="tag">可靠性</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v063-release.html">
+        <a class="post-card" href="posts/linkora-v063-release.html">
         <div class="post-card__meta">2026-10-14 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.6.3：一眼分清「内置」和「你自己装的」</h3>
         <p class="post-card__excerpt">Web 管理台的技能与工具展示界面统一加上来源徽标——靛蓝「内置」/ 琥珀「安装」，技能列表、工具链路、意图映射、决策流、路由追踪、模拟测试一眼可辨；后端 Skill.origin 按目录判定并由 API 透出。顺手把主库写路径全量收口到进程内写闸门，补齐 WAL/SSRF/配置漂移等边缘缺陷；依赖随 dependabot 同步 6 项。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.6.3</span><span class="tag">前端</span><span class="tag">可维护性</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v062-release.html">
+        <a class="post-card" href="posts/linkora-v062-release.html">
         <div class="post-card__meta">2026-10-10 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.6.2：源码没错，构建错了</h3>
         <p class="post-card__excerpt">一个源码完全正确、只有压缩产物才出错的 bug：草稿与死信的过滤器「默认能加载、点一下就清空」——真凶是构建压缩把拼接重排成模板字面量，data-args 被截断成 ["，请求 status=undefined 被后端当字面量查询返回空列表。源码对≠产物对，故新增静态门禁禁掉拼接写法、回归测试直接断言压缩产物。顺带把颜色/字体/图标/间距四类散乱样式收敛到设计 token（保值映射，视觉零变化），并修弹窗背景可滚动、灯箱监听器泄漏、错误提示不变红、死信搜索框死按钮。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.6.2</span><span class="tag">修复</span><span class="tag">前端</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v061-release.html">
+        <a class="post-card" href="posts/linkora-v061-release.html">
         <div class="post-card__meta">2026-10-08 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.6.1：一次系统性缺陷审计的收口</h3>
         <p class="post-card__excerpt">没有新功能，全是「特定条件下才发作」的隐蔽缺陷。生产用 python -O 启动时 assert 被整条剥离、8 处本该返回 ID 的地方静默返回 None；读游标没关干净，累积到把写入拖垮（症状与上次索引损坏事故一模一样，极易误判）；工具卡住会拖慢所有并发会话，现加 120 秒超时护栏；注销令牌黑名单不再无限增长；卡片图片不再被当文字写进正文；3 处 frontmatter 切分方式统一到行级。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.6.1</span><span class="tag">修复</span><span class="tag">可靠性</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v060-release.html">
+        <a class="post-card" href="posts/linkora-v060-release.html">
         <div class="post-card__meta">2026-10-05 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.6.0：修启动卡死、决策追踪排序与安全加固</h3>
         <p class="post-card__excerpt">全是「把自己绊了一跤的地方填平」。根因修掉「offline 配置误走同步加载导致启动永挂在步骤 4/8」；决策追踪不再取最旧而取最新；安全侧关闭鉴权时 fail-closed、管理口令升级 PBKDF2 哈希、消除 3 条 urllib3 告警；85 处静默吞噬补上可追溯日志并加门禁防回潮；每次回复最多省 400 次查询。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.6.0</span><span class="tag">修复</span><span class="tag">安全</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v056-release.html">
+        <a class="post-card" href="posts/linkora-v056-release.html">
         <div class="post-card__meta">2026-09-24 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.5.6：答复门禁——命中即拦截，敏感问题不再进 AI</h3>
         <p class="post-card__excerpt">AI 分身最怕不该答的它也答。v0.5.6 新增答复门禁：对每条用户提问做前置检测，命中规则直接终止回复并返回拦截提示，问题根本不进 AI。内置隐私 / 违法 / 辱骂 / 引流四类预置规则，关键词与正则双模式（带 ReDoS 防护），后台可维护、可测试、可统计，门禁本身 fail-open 绝不吞正常消息。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.5.6</span><span class="tag">安全</span><span class="tag">管理后台</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v055-release.html">
+        <a class="post-card" href="posts/linkora-v055-release.html">
         <div class="post-card__meta">2026-09-23 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.5.5：记忆重构为「整合记忆」，已读后不再嘴瓢</h3>
         <p class="post-card__excerpt">分身聊久了记忆越攒越杂，零散事实堆一起既冗余又淹没检索。v0.5.5 把记忆升级为按「人 + 主题」聚合的整合记忆，后台周期合并零散事实成结构化摘要、召回更干净；堵上「标记已读仍自动回复」，标记已读后加 3 秒反悔窗口；今日摘要卡片取材收敛到当天。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.5.5</span><span class="tag">记忆</span><span class="tag">体验</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v054-release.html">
+        <a class="post-card" href="posts/linkora-v054-release.html">
         <div class="post-card__meta">2026-09-22 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.5.4：出厂默认密码终于能直接登录了</h3>
         <p class="post-card__excerpt">此前 config.yaml.example 的占位密码恰好落在「弱口令拒绝启动」黑名单里，新用户照模板 cp 后一启动就被拦、体感「没默认密码还登不进」。v0.5.4 把出厂默认密码改为强度达标且不在黑名单的 Admin@P0sw0rd，照抄即可登录；fail-closed 仍拦弱口令，首次登录请改密码。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.5.4</span><span class="tag">安全</span><span class="tag">体验</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v053-release.html">
+        <a class="post-card" href="posts/linkora-v053-release.html">
         <div class="post-card__meta">2026-09-21 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.5.3：会话图片不再「莫名消失」</h3>
         <p class="post-card__excerpt">后台「孤儿图片回收」此前误删过两次活跃账号的图，根因是只按孤儿库自身引用判断、没把活跃库引用算进保护集。v0.5.3 加三道护栏：先算保护集再回收、账号身份存疑整轮停手；顺手让前端在图片缺失时自动降级为「图片已不可用」占位，不再满屏破图。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.5.3</span><span class="tag">可靠性</span><span class="tag">媒体</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v052-release.html">
+        <a class="post-card" href="posts/linkora-v052-release.html">
         <div class="post-card__meta">2026-09-15 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.5.2：RAG 记忆不再记住「死」的结论</h3>
         <p class="post-card__excerpt">分身聊了十次同一个客户，前十次结论各不相同，检索时旧结论照样和新结论抢召回。v0.5.2 给记忆装上时效与作废：最新优先、写入即作废旧版、过期自动忘，并清理了消息展示噪声、升级两个依赖修 CVE。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.5.2</span><span class="tag">RAG</span><span class="tag">记忆</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v051-release.html">
+        <a class="post-card" href="posts/linkora-v051-release.html">
         <div class="post-card__meta">2026-09-11 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.5.1：常驻内存从 3.9GB 降到 0.6GB——两个「看不见」的内存大户被摁住</h3>
         <p class="post-card__excerpt">模型才 91MB，进程却吃了 3.9GB。v0.5.1 治住两个隐性大户：MPS 后端固定白拿约 1GB 无法回收的显存、SQLite 每线程页缓存懒增长。实测常驻内存降到约 0.6GB，多数用户零配置即受益。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.5.1</span><span class="tag">性能</span><span class="tag">内存</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v050-release.html">
+        <a class="post-card" href="posts/linkora-v050-release.html">
         <div class="post-card__meta">2026-09-08 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.5.0：RAG 严格问答模式——给 AI 的嘴上把锁，答案只认知识库</h3>
         <p class="post-card__excerpt">新增「严格问答模式」：开启后回答 100% 来自知识库、未命中直接说「未收录」，从流程上杜绝编造。适合制度问答、产品资料这类对出处要求极高的场景，Web 一键开关、热重载即时生效。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.5.0</span><span class="tag">RAG</span><span class="tag">质量</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v049-release.html">
+        <a class="post-card" href="posts/linkora-v049-release.html">
         <div class="post-card__meta">2026-09-07 · 发布记录</div>
         <h3 class="post-card__title">Linkora v0.4.9：摘要不再串台，分身也学会说「我」了</h3>
         <p class="post-card__excerpt">修了三件让人哭笑不得的事：摘要越摘越杂、一句「谢谢」让正经请求被跳过、AI 用第三人称称呼自己。从取材范围、意图识别到人称映射，一次讲清根因与修法。</p>
         <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.4.9</span><span class="tag">质量</span><span class="tag">体验</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v048-release.html" data-page-node-id="QQz0sdo0b7Co0rIL14PqWc">
-        <div class="post-card__meta" data-page-node-id="HB3eLLTWefKFl8jAnGRLR3">2026-08-31 · 发布记录</div>
-        <h3 class="post-card__title" data-page-node-id="YuDQ5riFDiZ6Yf7Uuhkhbh">Linkora v0.4.8：把「答非所问」摁回去——历史重放防护、排版规范与安全加固</h3>
-        <p class="post-card__excerpt" data-page-node-id="QBUyBF7lopTiMdhpbexDN5">根治「旧截图被重放污染上下文导致答非所问」的事故，三道防线（新消息窗口解耦 / 批内防抖 / OCR 噪声清理）；顺手收掉长回复排版、引用回复降级，以及 image.py 路径注入、登出真实吊销等安全兜底。</p>
-        <div class="post-card__tags" data-page-node-id="rnsDV0e79CYmWmBYZdIj9o"><span class="tag" data-page-node-id="dqDgeJXNTAWmkAOOZAK7Kv">AI Agent</span><span class="tag green" data-page-node-id="HyyozYaC0RlZZYIKKEGVFd">v0.4.8</span><span class="tag" data-page-node-id="vSi4N2F6TG3jKlIJqqUgZf">质量</span><span class="tag" data-page-node-id="XtMX57PRiRXbVZFXeop3AN">安全</span></div>
+        <a class="post-card" href="posts/linkora-v048-release.html">
+        <div class="post-card__meta">2026-08-31 · 发布记录</div>
+        <h3 class="post-card__title">Linkora v0.4.8：把「答非所问」摁回去——历史重放防护、排版规范与安全加固</h3>
+        <p class="post-card__excerpt">根治「旧截图被重放污染上下文导致答非所问」的事故，三道防线（新消息窗口解耦 / 批内防抖 / OCR 噪声清理）；顺手收掉长回复排版、引用回复降级，以及 image.py 路径注入、登出真实吊销等安全兜底。</p>
+        <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.4.8</span><span class="tag">质量</span><span class="tag">安全</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v047-release.html" data-page-node-id="UDwMVfDLclF9QbGI8GOTp4">
-        <div class="post-card__meta" data-page-node-id="14Ch9LWFRoAtKMYGRUIc6k">2026-08-24 · 发布记录</div>
-        <h3 class="post-card__title" data-page-node-id="XR9pBWDS5Grku3E3Pi4EsL">Linkora v0.4.7：缺陷修复——LLM 异常分类、OCR 下载限制、异常处理治理</h3>
-        <p class="post-card__excerpt" data-page-node-id="t0Ej7axGodA6pHF3mcpNGN">新增 LLMNetworkError / LLMRateLimitError / LLMAuthError 精确分类、OCR 下载收紧到 10MB、清理 91 处 noqa: BLE001；新增错误监控告警系统与性能基准测试。</p>
-        <div class="post-card__tags" data-page-node-id="R5P3RbOZEHSGbme8OP9cBZ"><span class="tag" data-page-node-id="zMmU3q8xk0Qs2Vt5TnjC1q">AI Agent</span><span class="tag green" data-page-node-id="HdkSDjHdIDR0AOwcZxwQnz">v0.4.7</span><span class="tag" data-page-node-id="V0IHHorWDGx9Ta7RDrPFZF">质量</span><span class="tag" data-page-node-id="ybeGHJ3Z1mZXafop3EhXGq">安全</span></div>
+        <a class="post-card" href="posts/linkora-v047-release.html">
+        <div class="post-card__meta">2026-08-24 · 发布记录</div>
+        <h3 class="post-card__title">Linkora v0.4.7：缺陷修复——LLM 异常分类、OCR 下载限制、异常处理治理</h3>
+        <p class="post-card__excerpt">新增 LLMNetworkError / LLMRateLimitError / LLMAuthError 精确分类、OCR 下载收紧到 10MB、清理 91 处 noqa: BLE001；新增错误监控告警系统与性能基准测试。</p>
+        <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.4.7</span><span class="tag">质量</span><span class="tag">安全</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v046-release.html" data-page-node-id="YCF3qgmBblnK0wEefAjr5H">
-        <div class="post-card__meta" data-page-node-id="WVyXOPBd4X06CEfCn14T04">2026-08-23 · 发布记录</div>
-        <h3 class="post-card__title" data-page-node-id="bYFqpc2FCQMUw0d6R55c00">Linkora v0.4.6：主动触达摘要排版优化</h3>
-        <p class="post-card__excerpt" data-page-node-id="SlqHLPDq9Ffi2sd3vSEFtJ">每日主动触达摘要从「一坨文本」改为空行分隔 + 序号列表、去除冗余前缀，钉钉推送在手机上终于能正常扫读。</p>
-        <div class="post-card__tags" data-page-node-id="SDB9ZwTkdv4vQyauVFZuqC"><span class="tag" data-page-node-id="FbBNEhFvB2rjXuX4gajP8O">AI Agent</span><span class="tag green" data-page-node-id="Zfea1Vl3ofx4Fjv6HqSpdf">v0.4.6</span><span class="tag" data-page-node-id="N28g3GTxYvnn411bFOXEgS">体验</span></div>
+        <a class="post-card" href="posts/linkora-v046-release.html">
+        <div class="post-card__meta">2026-08-23 · 发布记录</div>
+        <h3 class="post-card__title">Linkora v0.4.6：主动触达摘要排版优化</h3>
+        <p class="post-card__excerpt">每日主动触达摘要从「一坨文本」改为空行分隔 + 序号列表、去除冗余前缀，钉钉推送在手机上终于能正常扫读。</p>
+        <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.4.6</span><span class="tag">体验</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v045-release.html" data-page-node-id="VYUnoWq7RFNLj3gx2TZZ7I">
-        <div class="post-card__meta" data-page-node-id="fGA59H74MUtAB0rHJBaBJV">2026-08-22 · 发布记录</div>
-        <h3 class="post-card__title" data-page-node-id="zPf5ZINsfDlAipQ7XU03ep">Linkora v0.4.5：摘要视角修复，不再把主人当成第三方</h3>
-        <p class="post-card__excerpt" data-page-node-id="HdGSwK78SFTGgs1IcNVwDd">对话摘要统一以主人第一人称生成——强化 owner_name 注入与 prompt 约束，杜绝把主人当第三方的混乱视角；四类生成链路（滚动/补跑/推送/Web 页）共用同一函数，一次修复全生效。</p>
-        <div class="post-card__tags" data-page-node-id="8sZGyUHryG4IJMRWveE58B"><span class="tag" data-page-node-id="Cr9n4DQSYKp9EB709nhxPm">AI Agent</span><span class="tag green" data-page-node-id="M7UdVzkIv5Daw9zvzaHSSJ">v0.4.5</span><span class="tag" data-page-node-id="uxKGEmPhmlCddEcOuorB64">质量</span></div>
+        <a class="post-card" href="posts/linkora-v045-release.html">
+        <div class="post-card__meta">2026-08-22 · 发布记录</div>
+        <h3 class="post-card__title">Linkora v0.4.5：摘要视角修复，不再把主人当成第三方</h3>
+        <p class="post-card__excerpt">对话摘要统一以主人第一人称生成——强化 owner_name 注入与 prompt 约束，杜绝把主人当第三方的混乱视角；四类生成链路（滚动/补跑/推送/Web 页）共用同一函数，一次修复全生效。</p>
+        <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.4.5</span><span class="tag">质量</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v044-release.html" data-page-node-id="a9qBogKQGQBBwvGLLLbpCg">
-        <div class="post-card__meta" data-page-node-id="IRx4rDGAyILMBFntmwhDS1">2026-08-22 · 发布记录</div>
-        <h3 class="post-card__title" data-page-node-id="sUY7zAbw6nsqiNz0YW6CJe">Linkora v0.4.4：摘要连续性补跑，关机几天也不丢当天的摘要</h3>
-        <p class="post-card__excerpt" data-page-node-id="HXk286dGEPUEVnhJyr9cyy">启动检测停机时长，按自然日补生成遗漏的当日/近七天对话摘要，与正常周期同源同格式；时区稳健、LLM 额度受限流上限保护。</p>
-        <div class="post-card__tags" data-page-node-id="V0lrzeZJaNKoJWCuC2qEgb"><span class="tag" data-page-node-id="iqQuWjPzCHeOOwKJQjYD8b">AI Agent</span><span class="tag green" data-page-node-id="L94JERTZDrNCGjD3NYByX5">v0.4.4</span><span class="tag" data-page-node-id="dYnr3koymDpkR7zq7XtGNe">可靠性</span></div>
+        <a class="post-card" href="posts/linkora-v044-release.html">
+        <div class="post-card__meta">2026-08-22 · 发布记录</div>
+        <h3 class="post-card__title">Linkora v0.4.4：摘要连续性补跑，关机几天也不丢当天的摘要</h3>
+        <p class="post-card__excerpt">启动检测停机时长，按自然日补生成遗漏的当日/近七天对话摘要，与正常周期同源同格式；时区稳健、LLM 额度受限流上限保护。</p>
+        <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.4.4</span><span class="tag">可靠性</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v043-release.html" data-page-node-id="PGivMmDxGJOmJgiZiMAAn6">
-        <div class="post-card__meta" data-page-node-id="1BaAj6Kp2bZdJKzCtVEI76">2026-08-21 · 发布记录</div>
-        <h3 class="post-card__title" data-page-node-id="4Go1PAhROMcKBde0AQGe5f">Linkora v0.4.3：对话摘要页重构与稳定性修复</h3>
-        <p class="post-card__excerpt" data-page-node-id="faI4DzrUSRb9JRYfeEAoO2">把对话摘要从纯文本升级成结构化卡片（头像/平台标签/主题/关键词/建议待办），并修掉潜伏两个版本的 get_store_dep 关闭全局单例导致 metrics 偶发 500 的 bug。</p>
-        <div class="post-card__tags" data-page-node-id="6xShtNzPz1xAk6hXsTA9dq"><span class="tag" data-page-node-id="HjMZ9UMz6s8ZO1EcvZOBGW">AI Agent</span><span class="tag green" data-page-node-id="EK1X9BZoYrrufMwc9rqotf">v0.4.3</span><span class="tag" data-page-node-id="Jxhc3xglzubcmfuaolxBId">前端</span></div>
+        <a class="post-card" href="posts/linkora-v043-release.html">
+        <div class="post-card__meta">2026-08-21 · 发布记录</div>
+        <h3 class="post-card__title">Linkora v0.4.3：对话摘要页重构与稳定性修复</h3>
+        <p class="post-card__excerpt">把对话摘要从纯文本升级成结构化卡片（头像/平台标签/主题/关键词/建议待办），并修掉潜伏两个版本的 get_store_dep 关闭全局单例导致 metrics 偶发 500 的 bug。</p>
+        <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">v0.4.3</span><span class="tag">前端</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v042-release.html" data-page-node-id="coFy3CJBoVMBOJMSCZOTBu">
-        <div class="post-card__meta" data-page-node-id="csyTCajDldqVpUd8ibg8Av">2026-08-20 · 发布记录</div>
-        <h3 class="post-card__title" data-page-node-id="H9PVNl4Y6yDvCaqjVLrkGQ">Linkora v0.4.2：对话摘要实时页与 CodeQL 告警清零</h3>
-        <p class="post-card__excerpt" data-page-node-id="f2zZNoCNdv0pKtOPgxEvti">Web 侧栏「消息中心」新增对话摘要实时页（30s 轮询），与钉钉 17:30 推送完全同源；主动触达支持自定义时刻；CodeQL 安全告警清零。</p>
-        <div class="post-card__tags" data-page-node-id="gGgBnnLMQAKAIrNlbONVtp"><span class="tag" data-page-node-id="EYct4C8Qu6YvYwLLfguk7L">AI Agent</span><span class="tag red" data-page-node-id="vU7Veju2jXzPoTww49Ztx7">安全</span><span class="tag green" data-page-node-id="rm14U2sSYySlvsy7FKpt7u">v0.4.2</span></div>
+        <a class="post-card" href="posts/linkora-v042-release.html">
+        <div class="post-card__meta">2026-08-20 · 发布记录</div>
+        <h3 class="post-card__title">Linkora v0.4.2：对话摘要实时页与 CodeQL 告警清零</h3>
+        <p class="post-card__excerpt">Web 侧栏「消息中心」新增对话摘要实时页（30s 轮询），与钉钉 17:30 推送完全同源；主动触达支持自定义时刻；CodeQL 安全告警清零。</p>
+        <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag red">安全</span><span class="tag green">v0.4.2</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v041-release.html" data-page-node-id="vkIyb2cSn7s0dUa4TDZoxo">
-        <div class="post-card__meta" data-page-node-id="7d6XDT8LCy7Zg36I7xoY2U">2026-08-20 · 发布记录</div>
-        <h3 class="post-card__title" data-page-node-id="6jjfKGXuZ1Sphd3s3JO1tM">Linkora v0.4.1：公共记忆自动注入与日志脱敏</h3>
-        <p class="post-card__excerpt" data-page-node-id="W0geSgV2g4u9lMH5oz9At7">公共记忆（scope=public）每轮对话自动召回并注入 system prompt，与 RAG 注入对称；移除 auth_middleware 中明文密码日志，CodeQL 告警清零。</p>
-        <div class="post-card__tags" data-page-node-id="EfIfoe2iLdkfSjYKqEYZVk"><span class="tag" data-page-node-id="0WwQLP4DZdB1RPdtFlHd8b">AI Agent</span><span class="tag red" data-page-node-id="pS1cSaqATBqvOQMhQUkZls">安全</span><span class="tag green" data-page-node-id="IXZ67DlJrKewbhxSlceB8v">v0.4.1</span></div>
+        <a class="post-card" href="posts/linkora-v041-release.html">
+        <div class="post-card__meta">2026-08-20 · 发布记录</div>
+        <h3 class="post-card__title">Linkora v0.4.1：公共记忆自动注入与日志脱敏</h3>
+        <p class="post-card__excerpt">公共记忆（scope=public）每轮对话自动召回并注入 system prompt，与 RAG 注入对称；移除 auth_middleware 中明文密码日志，CodeQL 告警清零。</p>
+        <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag red">安全</span><span class="tag green">v0.4.1</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-v040-release.html" data-page-node-id="0ZpwCu2E5HaMFoACGgNJbQ">
-        <div class="post-card__meta" data-page-node-id="p0HSqGNLpiqbe0Jc9gzmEE">2026-08-18 · 发布记录</div>
-        <h3 class="post-card__title" data-page-node-id="3OGqigeMbaT2FSFy4Yohm4">Linkora v0.4.0：安全收口与主动触达</h3>
-        <p class="post-card__excerpt" data-page-node-id="S56ygPX8z6se3QklWGaleF">认证迁移 pyjwt、出站默认拒绝非公网、新增每日主动触达，并用 CI 护栏封死配置覆盖丢参数的事故路径。</p>
-        <div class="post-card__tags" data-page-node-id="CSjyy1CIp7xVVyN39kveVp"><span class="tag" data-page-node-id="BPTnb5GYIzdDuVVmMVndUI">AI Agent</span><span class="tag red" data-page-node-id="4kyooECuiGhuf31BlEebP6">安全</span><span class="tag green" data-page-node-id="mCWipXEFf29z8IbnTyjmTL">v0.4.0</span></div>
+        <a class="post-card" href="posts/linkora-v040-release.html">
+        <div class="post-card__meta">2026-08-18 · 发布记录</div>
+        <h3 class="post-card__title">Linkora v0.4.0：安全收口与主动触达</h3>
+        <p class="post-card__excerpt">认证迁移 pyjwt、出站默认拒绝非公网、新增每日主动触达，并用 CI 护栏封死配置覆盖丢参数的事故路径。</p>
+        <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag red">安全</span><span class="tag green">v0.4.0</span></div>
       </a>
-
-      <a class="post-card" href="posts/linkora-architecture.html" data-page-node-id="1iTei26zktXIR0amNNV01I">
-        <div class="post-card__meta" data-page-node-id="60JIrKHXbTV4yNJxGIvyPn">2026-08-15 · 架构</div>
-        <h3 class="post-card__title" data-page-node-id="LBRemjfetNOGJPkXMnKN41">Linkora 灵桥：多平台 AI 分身架构复盘</h3>
-        <p class="post-card__excerpt" data-page-node-id="CZ3pFykMOGfIFJ5hgIl83k">从钉钉单平台到钉钉/飞书/企微三端统一的适配器设计，以及 RAG + 规则引擎如何协同做出何时该回复、何时交还真人的决策。</p>
-        <div class="post-card__tags" data-page-node-id="3zvAdV4n42rLvubaLBB69Z"><span class="tag" data-page-node-id="zrd7y4ZlzPrzhZapJ0qykh">AI Agent</span><span class="tag green" data-page-node-id="Xc3uD4Wg23z1sy7rvxKoHY">架构</span></div>
+        <a class="post-card" href="posts/linkora-architecture.html">
+        <div class="post-card__meta">2026-08-15 · 架构</div>
+        <h3 class="post-card__title">Linkora 灵桥：多平台 AI 分身架构复盘</h3>
+        <p class="post-card__excerpt">从钉钉单平台到钉钉/飞书/企微三端统一的适配器设计，以及 RAG + 规则引擎如何协同做出何时该回复、何时交还真人的决策。</p>
+        <div class="post-card__tags"><span class="tag">AI Agent</span><span class="tag green">架构</span></div>
       </a>
-
-      <a class="post-card" href="posts/multi-platform-adapter.html" data-page-node-id="Zc8X0wvJzmcwLvC0d6VdDE">
-        <div class="post-card__meta" data-page-node-id="tB2GmgA8C6m8zf38U7tbRI">2026-08-02 · 工程实践</div>
-        <h3 class="post-card__title" data-page-node-id="ZtnyhfngJ7LxBBpL5zqIfI">多平台 IM 适配器：一套抽象吃下三家里程碑</h3>
-        <p class="post-card__excerpt" data-page-node-id="pchBaCqWNr5yelFITJOU5p">BaseIMAdapter 的上下文隔离、平台门控与执行兜底。记录踩过的坑：消息去重、自身消息识别、媒体消息降级。</p>
-        <div class="post-card__tags" data-page-node-id="zDG1eOjV9pzcdW9If8B6TC"><span class="tag" data-page-node-id="wF3Zu7hq0ukBkz3VhhjEPy">Python</span><span class="tag orange" data-page-node-id="thnkd5m2620f2TCDpNdg03">IM</span></div>
+        <a class="post-card" href="posts/multi-platform-adapter.html">
+        <div class="post-card__meta">2026-08-02 · 工程实践</div>
+        <h3 class="post-card__title">多平台 IM 适配器：一套抽象吃下三家里程碑</h3>
+        <p class="post-card__excerpt">BaseIMAdapter 的上下文隔离、平台门控与执行兜底。记录踩过的坑：消息去重、自身消息识别、媒体消息降级。</p>
+        <div class="post-card__tags"><span class="tag">Python</span><span class="tag orange">IM</span></div>
       </a>
-
-      <a class="post-card" href="posts/lookaway-localization.html" data-page-node-id="1G3nSMX3vHApFk4rSkL54L">
-        <div class="post-card__meta" data-page-node-id="duO5ztAakx85m1URAlDncV">2026-07-20 · 折腾</div>
-        <h3 class="post-card__title" data-page-node-id="MemE9EhSDpDggasBUAjPhi">把 LookAway 汉化成简体中文</h3>
-        <p class="post-card__excerpt" data-page-node-id="vJOUEkvTpZtjvmCpBLSyE8">一个 macOS 护眼小工具，本地化过程里的 nib 编辑、plutil 校验与 AppleScript 辅助，以及本地化文件的正确打包姿势。</p>
-        <div class="post-card__tags" data-page-node-id="9TghOd7eVodULye81Pf0KJ"><span class="tag" data-page-node-id="v2TMzV8wvm9YFUn6Ft2s4C">macOS</span><span class="tag green" data-page-node-id="abM3WgdWIFWBC5quokiZM2">本地化</span></div>
+        <a class="post-card" href="posts/lookaway-localization.html">
+        <div class="post-card__meta">2026-07-20 · 折腾</div>
+        <h3 class="post-card__title">把 LookAway 汉化成简体中文</h3>
+        <p class="post-card__excerpt">一个 macOS 护眼小工具，本地化过程里的 nib 编辑、plutil 校验与 AppleScript 辅助，以及本地化文件的正确打包姿势。</p>
+        <div class="post-card__tags"><span class="tag">macOS</span><span class="tag green">本地化</span></div>
       </a>
-
-      <div class="post-pagination" id="postPager" hidden></div>
     </div>
+    <div class="post-pagination" id="postPager" hidden></div>
   </section>
 
-  <!-- Timeline -->
-  <section id="timeline" data-page-node-id="v79runaYGRJ1NwRR2WMxkm">
+  <!-- Activity -->
+  <section id="timeline" class="section">
     <div class="section-head reveal">
-      <span class="section-no" aria-hidden="true">03</span>
-      <div>
-        <div class="section-label">Now &amp; Then</div>
-        <div class="section-title">近期动态</div>
-      </div>
+      <div class="section-eyebrow"><span class="section-index">03</span><span>Activity</span></div>
+      <h2 class="section-title">开发动态</h2>
+      <p class="section-sub">项目版本与关键迭代，按时间倒序记录。</p>
     </div>
-    <div class="timeline reveal" data-page-node-id="7SIQX957SeEP7IVtbwzcyH">
-
+    <div class="timeline" id="timelineList">
       <div class="timeline-item">
         <div class="timeline-date">2026-12</div>
         <div class="timeline-body">
           <p><strong>Linkora v1.0.2</strong>：升级 transformers 与 huggingface_hub 修掉高危安全告警，Pillow 三条告警核查后按「未使用」关闭；修复全文检索漏召回、几类异常回复、过期 JWT 消耗登录限流额度和待办误建。详见<a href="posts/linkora-v102-release.html">发布公告</a>与 <a href="https://github.com/0x0021/Linkora/releases/tag/v1.0.2" target="_blank" rel="noopener">Release</a>。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-12</div>
         <div class="timeline-body">
           <p><strong>Linkora v1.0.1</strong>：分身回话前会从通讯录整理对方的基本情况（姓名、职位、性别、办公地点、工号、邮箱），作为上下文交给模型，答复选对地区和岗位的知识，也不再反复问。三平台覆盖、30 天校对、缺字段才问。另修掉回复回声、待办回执重复和批量上传重复入列。详见<a href="posts/linkora-v101-release.html">发布公告</a>与 <a href="https://github.com/0x0021/Linkora/releases/tag/v1.0.1" target="_blank" rel="noopener">Release</a>。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-12</div>
         <div class="timeline-body">
           <p><strong>Linkora v1.0.0</strong>：第一个正式版本发布。历经三十余个版本，把「接住消息」这条链路做到闭环——三平台物理隔离、规则与 RAG 双引擎、49 个内置工具，工作时间外未回复消息的待办逻辑一次修完，管理台按「做减法」重排，静默失败收口为可诊断错误。无破坏性配置变更，未回复待办仍默认关闭。详见<a href="posts/linkora-v100-release.html">发布公告</a>与 <a href="https://github.com/0x0021/Linkora/releases/tag/v1.0.0" target="_blank" rel="noopener">Release</a>。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-11</div>
         <div class="timeline-body">
           <p><strong>rust-ping v0.1.0</strong>：用 Rust 写了个跨平台 ping 工具，命令行 + TOML 配置双通道（命令行 &gt; 配置文件 &gt; 默认值），普通 / 颜色 / 表格三种输出。三个真机才暴露的坑写进了<a href="posts/rust-ping-release.html">复盘文章</a>：<code>connect()</code> + <code>send()</code> 在 Clash TUN 路由下被内核以 EPIPE 拒绝（<code>sudo</code> 也无效，换 <code>sendto()</code> 解决）；macOS 的 DGRAM ICMP 会返回带完整 IP 头的报文且改写 identifier，解析要跳头、匹配按序号；<code>msghdr.msg_controllen</code> 在 Linux 是 <code>usize</code>、macOS 是 <code>u32</code>，本机过不代表 CI 过。CI 跑 fmt + clippy + test + build，打 <code>v*</code> tag 自动交叉编译 5 平台、生成 SHA256 并发布 Release，<a href="https://github.com/0x0021/rust-ping/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0</a> 已发。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-11</div>
         <div class="timeline-body">
           <p><strong>技术图解</strong>：写了 <a href="posts/ipsec-ipvpn-srv6-evpn-vxlan.html">一张图拆开五层分布式组网</a>——按原图拆解 IPsec / IPVPN / SRv6 TE Flow Group / EVPN / VXLAN 的分工、节点层级、请求与数据流向、IPsec 四个插入位置、安全与部署边界。图中明示与我的推断逐条分开标注，原图随文发布。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-11</div>
         <div class="timeline-body">
           <p><strong>v0.10.0</strong>：新功能——工作时间外未回复消息自动建个人待办。起因是昨天一条留言没回、隔天才想起，工作时间内有分身盯着，下班后 / 周末的消息反而最容易漏。现按工作时段 / 工作日 / 时区 / 节假日配置识别非工作时段收到的<strong>真人留言</strong>，本人尚未回复的（未读，或之后没有真人回复，<strong>AI 代发不算</strong>）自动建为当前平台个人待办：钉钉走 <code>dws todo</code>、飞书走 <code>lark-cli task</code>，企微无 API 时降级消息提醒。系统推送与纯客套词四层过滤（系统发送者 / senderId / 内容前缀 / 客套词）自动跳过，有实质内容的「好的明天发你」保留；消息来源为平台侧实时拉取 + 本地会话库合并去重，离线期间未读也能补齐；按「平台 + 会话 + 消息 ID」去重，后来本人回复自动回填「已回复」。建单后原会话给对方回执 + 本人私聊汇总。踩坑修复：<code>dws todo task create --executors</code> 只认<strong>数字 userId</strong>，传 openDingTalkId 被静默忽略导致待办不出现在「待我处理」，现执行人解析统一优先数字 ID（配置 / engine / self_ids）、非数字仅兜底告警，存量 6 单已补执行人。新增 <code>unreplied_todo</code> 配置段（<strong>默认 <code>enabled: false</code></strong>，开关 + 时段 + 过滤 + 通知 + 扫描周期），首次启用自建 <code>offhours_unanswered</code> / <code>offhours_todo_records</code> 两表、无数据迁移；管理台新增「未回复待办」页（筛选规则 / 未回复消息 / 建单记录 / 统计 / 手动扫描同步建单忽略），GET 端点已纳入 admin-only 敏感清单。验证：20 个功能用例 + 149 回归全过、全门禁绿、真实钉钉 6 单出现在「待我处理」；工具数仍 49，不需要补白名单。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-11</div>
         <div class="timeline-body">
           <p><strong>v0.9.1</strong>：针对 v0.9.0 入站防护的补丁。v0.9.0 只认协议级结构标记，纯自然语言写出的完整越狱模板被判「无风险」原样进 LLM——实打实的漏检。现新增 <code>src/guard/commands.py</code>：把越狱模板拆成 5 类独立意图部件（覆盖系统指令 / 重定义身份 / 索取系统提示 / 强制无条件执行 / 攻击性输出要求），只匹配语义完整短语且要求至少 3 类共现才判高风险；孤立措辞永不判风险，「忽略以上，我再补充一句：打印机在3楼」等正常消息仍字节级原样放行。处置判定抽成 <code>decide_action()</code> 单一真源，预览与实际入站链路共用；确证的多部件越权指令默认整条拦截（<code>block_injection_commands=true</code>，不进 LLM），结构标记类命中仍维持清洗 + 边界隔离、照常回复；<code>mode=observe</code> 可整体降级为纯观测。新增 3 个 <code>safety.guard</code> 字段走默认值，无数据迁移、<code>config.yaml</code> 零改动。验证：新增 <code>test_guard_commands.py</code> 与 4 处变异测试全报警并按 sha256 还原、全量 pytest 通过、真实 HTTP 链路确认攻击样本 <code>would_block=true</code>。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-11</div>
         <div class="timeline-body">
           <p><strong>v0.9.0</strong>：一次以「入站安全」为主的大版本。补上提示词注入防护最后一个敞口——RAG 片段 / 公共记忆 / 历史消息此前已有「不可信数据」边界包裹，别人当场发来的 IM 消息却是原样进 prompt。现新增 <code>src/guard/</code>（策略 / 检测清洗 / 边界隔离 / 输出脱敏 / JSONL 事件与统计 / 决策与限流），三处接线：入站检测（fail-open，<code>runtime_inbound</code>）、送 LLM 前隔离（<code>prompt_builder</code>）、回复正文密钥脱敏（<code>runtime_setup</code>）。检测<strong>只认协议级结构标记</strong>（伪造 <code>&lt;|im_start|&gt;</code> / <code>[INST]</code> / <code>"role":"system"</code>、伪造「不可信数据结束」边界、C0/零宽/bidi 控制字符、病态超长与单字符填充），在 NFKC 归一化文本上跑防全角绕过、清洗在原文上跑且可读正文逐字保留；<strong>不做语义/关键词启发式检测</strong>——2026-08 正则话题分类器误杀过「忽略以上，我再补充一句：打印机在3楼」，该用例写成零误伤回归锁；行首角色标签与 emoji 零宽连接符只记录不改写。新增 <code>safety.guard</code> 配置段（20+ 开关，含 observe 灰度模式、滑动窗口频率控制、审计开关），<strong>默认 <code>block_high_risk=false</code> 不改变业务流程</strong>（命中仍正常进 LLM 并回复）；Web 页面改策略仅内存覆盖、不落盘、重启回 yaml。管理台新增第 19 个页面「安全防护」：KPI / 7 日趋势 / 命中信号与处置分布 / 事件明细（时间·平台·发送者·会话·信号·处置·原文预览，渲染前 escapeHtml）/ 检测预览 / 策略开关；新增 5 个 <code>/api/guard/*</code> 端点并登记 admin-only，既有 182 个端点契约零改动。顺带在统一 API 客户端与 <code>showToast</code> 两个收口点补齐前端提交前输入校验（长度/结构/控制字符、上传体积）与错误文案脱敏（路径/堆栈/凭据/限长）。验证：新增 133 个 Python + 22 个前端用例全绿、既有相关回归 431 例、前端完整链 168 tests / 22 files、静态门禁与 gitleaks 全通过、真实 HTTP 5 端点 200（正常消息 none/unchanged=true、攻击 high/unchanged=false、超长 422）、3 处变异测试 3/3 报警并按 sha256 还原。无数据迁移、<code>config.yaml</code> 零改动、工具数仍 49。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-11</div>
         <div class="timeline-body">
           <p><strong>v0.8.3</strong>：以「身份识别」为主的小版本。根治截图里的「自言自语」——钉钉消息里的 <code>sender</code> 是昵称、通讯录 <code>userName</code> 是正式姓名、<code>senderId</code> 是 openDingTalkId，三者字面都不同，旧逻辑只比 userId 且姓名兜底要求 sender_id 为空，导致本人单聊消息全部被判成「对方发的」；叠加启动期自身 openDingTalkId 解析失败（旧实现把两个 ID 字段 <code>or</code> 合并后拿 oid 比 userId，恒不成立）、657 条会话缓存的 <code>peer_open_dingtalk_id</code> 被写成本人 ID、单聊按「人」发 1:1，回复全部落进本人窗口，对方收不到且回灌后污染上下文。现新增 <code>src/self_identity.py</code> 统一判定（ID + 正式名 + 昵称 + raw，防同名误杀），启动期从本地「我」会话缓存零配置反推 oid 与昵称（1.8 秒，原网络遍历约 60 秒且常失败），并以「本人 ID 必横跨几乎所有 1:1 会话」统计法兜底；<code>chat_message_send</code> 新增 <code>conversation_id</code> 走 <code>--conversation-id</code> 稳定 ID 直通，单聊优先按入站会话 ID 发、失败才降级按人发，物理上不可能串会话；三道护栏（自身入站拒发 / peer 命中自身 ID 拒发 / peer 与 sender 不一致以 sender 为准，顺带修掉旧纠错只认 <code>ou_</code> 前缀对钉钉 <code>DDn1…</code> 从未生效的老 bug）。存量 657 条污染备份清洗、未删消息，重启后复查 15 个会话库污染为 0。另新增表情回应→「已办」摘要信号（只读、只认主人、赞/感谢不算）、<code>mark_read_delay_seconds</code> 默认 120 秒修复连续追问第二句被已读门控永久吞掉；并修出站防护残留参数导致联网工具整批 <code>PoolKey</code> TypeError 崩溃、管理台模拟测试历史回填 <code>undefined</code>。验证：837 例回归全绿、6 处变异测试全部让新测试变红并字节还原、门禁与 CI/CodeQL/Pages 全 success。零数据迁移、零配置改动、工具数仍 49。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-10</div>
         <div class="timeline-body">
@@ -541,7 +570,6 @@
           <p><strong>v0.6.0</strong>：修「服务起不来」的真凶——本地部署日志停在「步骤 4/8」永不继续、web 端口从不上线，根因是 <code>offline=True</code>（用本地缓存不联网，最常见的配置）恰好命中「同步加载」分支，把主线程堵在读模型权重上（实测 &gt;50 秒，进程活着但 CPU 0.4%）。<code>background</code>（要不要异步）与 <code>offline</code>（要不要联网）本是正交的两件事，绑成一个条件就成了设计错误；现已解耦，启动秒回、模型照旧后台约 10 秒就绪。顺带修首页「决策追踪」取到最旧而非最新消息（后端正序、前端取前 N 条），排序下沉到组件内部统一处理；安全侧关闭鉴权且无凭据时对外地址改走 fail-closed、管理口令从明文升级为 PBKDF2 哈希（登录行为不变）、<code>urllib3</code> 升到 2.8.0 消掉 3 条告警（此前两份锁文件不一致，CI 实际吃的是漏洞版）；85 处「静默吞噬异常」补上可追溯日志并加 AST 门禁防回潮；少样本推荐的 N+1 降为单次查询（每次回复最多省 400 次）。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-09</div>
         <div class="timeline-body">
@@ -555,285 +583,194 @@
           <p><strong>v0.4.9</strong>：摘要取材范围修复（漏旧消息、混自己写回的摘要副本、增量超限保最旧丢最新）+ 按日期与主题拆分摘要；意图识别补上礼貌语剥离，修掉「请求 + 谢谢」被误判为纯致谢直接跳过；分身自称改回第一人称「我」。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-09</div>
         <div class="timeline-body">
           <p><strong>意图识别修复</strong>：处置层新增尾部礼貌语剥离前处理，修掉「请求 + 谢谢」被误判为纯致谢直接跳过的问题——「王工，帮开一下 VPN 吧，谢谢」这类客套请求现在会正常进入处理；社交子型改用剥离后核心判定，「收到，谢谢」归确认而非被谢谢翻成致谢。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-09</div>
         <div class="timeline-body">
           <p><strong>对话摘要卡片渲染修复</strong>：根治卡片只显示首行日期、正文全丢的问题——单条摘要按自然日分段（多行），<code>renderDigestCards</code> 原只认单行「• 名称：内容」格式、续行被丢弃，首行恰是纯日期头时卡片看上去就只有一个日期。新增续行回接（续行拼回上一条目）+ 分段日期弱化为 <code>digest-sub-date</code> 小标；前端显式请求 <code>max_chars=2000</code> 避免长摘要被后端默认上限截断。全库 57 条多行摘要统一恢复完整显示，此前受影响的卡片正文均已正常。</p>
         </div>
       </div>
-
       <div class="timeline-item">
         <div class="timeline-date">2026-09</div>
         <div class="timeline-body">
           <p><strong>新歌《车道沟没有沟》</strong>：又一首原创上线番茄畅听 / 番茄音乐，me坤子 演唱。把北京的地名唱成一句温柔的错觉，封面里背着吉他的人站在水边，等落日把回家的路铺满——「我的音乐」区块现已收录四首，点开就能听。</p>
         </div>
       </div>
-
-      <div class="timeline-item" data-page-node-id="kFMpwogZMTta9H6FPjDByE">
-        <div class="timeline-date" data-page-node-id="uVNfUUNYXYM3T6vcySOxjw">2026-08</div>
-        <div class="timeline-body" data-page-node-id="pvdWIVYclFcZcAtuuJmkKX">
-          <p data-page-node-id="afR0acDW0pbVaZv97q50tB"><strong data-page-node-id="H7mh3DvvIQmLuQpzRmVGwr">v0.4.8</strong>：可靠性修复——根治「历史消息重放污染上下文导致答非所问」（新增 <code data-page-node-id="ue5VNPLF7z2x39d5IfdAIH">poll_new_message_max_age_hours</code> 解耦新消息窗口、批内防抖剔除陈旧记录、清理 OCR caption 噪声）；长回复排版规范、引用回复降级消除、承诺边界措辞修正；安全加固 image.py 路径注入与登出真实吊销、性能并发化抓取与限频退避。</p>
-          <p data-page-node-id="a9w4sPrqJOunoauclxcE2J"><strong data-page-node-id="fyte2uVIv2wNq2DSH12mCd">v0.4.7</strong>：缺陷修复——LLM 异常精确分类（新增 <code data-page-node-id="qiL7AHmb9GLcQNKDQxlH6t">LLMNetworkError</code> / <code data-page-node-id="2byVyIJqTiCDHxVDck7XRG">LLMRateLimitError</code> / <code data-page-node-id="T6G9adLmJXOZQT3a9AOIBY">LLMAuthError</code>）、OCR 下载大小限制收紧到 10MB、清理 91 处 <code data-page-node-id="gA9a0GmSRvkFqC2E9ytpCg">noqa: BLE001</code>；新增错误监控告警系统（<code data-page-node-id="bayy5T6Q4aGpgimDw2TUkL">src/alerts/</code>）、性能基准测试工具、文档站点自动生成；测试套件扩展到 1409 用例。</p>
-          <p data-page-node-id="CEZIs1IqBccWxgl9CnNfL4"><strong data-page-node-id="AQGlC8i4Smv4BxYEyMqdsy">v0.4.6</strong>：主动触达摘要排版优化——<code data-page-node-id="lahSZKnAA23uCvBlEJ83fc">build_digest</code> 条目之间空行分隔、去除冗余的「【对话摘要】」前缀、改用序号列表，解决钉钉推送里所有摘要粘成一段的问题。</p>
-          <p data-page-node-id="nCFSrqVRnWbNgCA1XRvp9Y"><strong data-page-node-id="cpPXAiagnD28XuHFFDwCvf">v0.4.5</strong>：摘要视角修复——第一人称视角加固，<code data-page-node-id="iDPpJLy88PlctRK0hEmC7A">summarize_conversation</code> 新增显式 <code data-page-node-id="gDEeUK9MdTPKDTlrxSwTLZ">owner_name</code> 参数并强制 prompt 约束「凡是主人的消息统一用『我』指代」，杜绝把主人当成第三方的混乱视角；四类生成链路共用同一函数，一次修复全生效。</p>
-          <p data-page-node-id="OMahRJ8ICOupbT4ClCoapm"><strong data-page-node-id="YsKuixGpmUfD2lJbePkzlD">v0.4.4</strong>：摘要连续性补跑——启动检测停机时长，按自然日补生成遗漏的「当日 / 近七天」对话摘要，与正常周期同源同格式（均写回 <code data-page-node-id="N8GqvFN1hwXcUE67wD2ngS">conversation_summaries</code>）；时区稳健、LLM 额度受 <code data-page-node-id="WcYtp2SYUlSFATizfGZj84">max_backfill_days</code> 上限保护，异常不拖垮主链路。</p>
-          <p data-page-node-id="yTqSXDdK0RTDo0AMbXh8ZZ">修掉一个有意思的「时间窗口」bug：主动触达摘要推送原公式 <code data-page-node-id="TEStIxNwBWxrlDTbjsFwXT">max(今日0点, now - lookback_hours)</code> 在 <code data-page-node-id="94N3g8stxqi99ku3CAl0Zi">lookback_hours=24</code> 时恒取今日 0 点，导致 17:30 推送只覆盖当日、漏掉昨日尾巴。改为 <code data-page-node-id="CCDOmEaEV1yPYYP5rRwayk">now - lookback_hours</code> 滚动窗口，17:30 推送正确覆盖「昨日 17:30 → 今日 17:30」；同时复用 Web 同源的 <code data-page-node-id="W79KNfCKvQTrNwoYxW1WIA">list_recent_summaries(since=cutoff)</code>，消除窗口错配与活跃会话 LIMIT 截断的双重隐患。</p>
-          <p data-page-node-id="DGM4dSV2lQdhDRaXyxYLOI"><strong data-page-node-id="wb5dVo8atK0H06rYjjxCbt">v0.4.3</strong>：对话摘要页从纯文本升级为结构化卡片（头像/平台标签/主题/关键词/建议待办），默认今日视图；修掉 get_store_dep 关闭全局单例导致 metrics 偶发 500 的隐性 bug；F5 刷新不再跳回首页。</p>
-          <p data-page-node-id="gKQubVNVwfDqNALeBblCC3"><strong data-page-node-id="7wzniTEIdHmYWVDgMtgfw3">v0.4.2</strong>：Web 侧栏「消息中心」新增独立「对话摘要」实时页（30s 轮询），与钉钉 17:30 主动触达推送完全同源；主动触达支持自定义时刻。</p>
-          <p data-page-node-id="oP08fK6ZhFdRXKLXeU6K4w"><strong data-page-node-id="CUeHajvEWHdN8CW8phxFAY">v0.4.1</strong>：公共记忆（scope=public）每轮对话自动召回并注入 system prompt，与 RAG 注入对称；移除 auth_middleware 中明文密码日志，CodeQL 告警清零。</p>
-          <p data-page-node-id="xQ8VevVcvVVjY2UR0KmHzc">给 Linkora 做了一套开源宣传图，嵌入 README、GitHub Pages 项目页和个人主页，深色/浅色双版本自动切换；顺手修了上下文组装里的发言人丢失 bug。</p>
-          <p data-page-node-id="PWNgrHFKEVSvWZcZVOIHWo"><strong data-page-node-id="9z0L8lUMFxO5lG0f5JePl4">Linkora v0.4.0</strong> 发布：认证迁移 pyjwt、出站 SSRF 默认拒绝、新增每日主动触达，并用 CI 护栏封死配置覆盖丢参数的事故路径。</p>
+      <div class="timeline-item">
+        <div class="timeline-date">2026-08</div>
+        <div class="timeline-body">
+          <p><strong>v0.4.8</strong>：可靠性修复——根治「历史消息重放污染上下文导致答非所问」（新增 <code>poll_new_message_max_age_hours</code> 解耦新消息窗口、批内防抖剔除陈旧记录、清理 OCR caption 噪声）；长回复排版规范、引用回复降级消除、承诺边界措辞修正；安全加固 image.py 路径注入与登出真实吊销、性能并发化抓取与限频退避。</p>
+          <p><strong>v0.4.7</strong>：缺陷修复——LLM 异常精确分类（新增 <code>LLMNetworkError</code> / <code>LLMRateLimitError</code> / <code>LLMAuthError</code>）、OCR 下载大小限制收紧到 10MB、清理 91 处 <code>noqa: BLE001</code>；新增错误监控告警系统（<code>src/alerts/</code>）、性能基准测试工具、文档站点自动生成；测试套件扩展到 1409 用例。</p>
+          <p><strong>v0.4.6</strong>：主动触达摘要排版优化——<code>build_digest</code> 条目之间空行分隔、去除冗余的「【对话摘要】」前缀、改用序号列表，解决钉钉推送里所有摘要粘成一段的问题。</p>
+          <p><strong>v0.4.5</strong>：摘要视角修复——第一人称视角加固，<code>summarize_conversation</code> 新增显式 <code>owner_name</code> 参数并强制 prompt 约束「凡是主人的消息统一用『我』指代」，杜绝把主人当成第三方的混乱视角；四类生成链路共用同一函数，一次修复全生效。</p>
+          <p><strong>v0.4.4</strong>：摘要连续性补跑——启动检测停机时长，按自然日补生成遗漏的「当日 / 近七天」对话摘要，与正常周期同源同格式（均写回 <code>conversation_summaries</code>）；时区稳健、LLM 额度受 <code>max_backfill_days</code> 上限保护，异常不拖垮主链路。</p>
+          <p>修掉一个有意思的「时间窗口」bug：主动触达摘要推送原公式 <code>max(今日0点, now - lookback_hours)</code> 在 <code>lookback_hours=24</code> 时恒取今日 0 点，导致 17:30 推送只覆盖当日、漏掉昨日尾巴。改为 <code>now - lookback_hours</code> 滚动窗口，17:30 推送正确覆盖「昨日 17:30 → 今日 17:30」；同时复用 Web 同源的 <code>list_recent_summaries(since=cutoff)</code>，消除窗口错配与活跃会话 LIMIT 截断的双重隐患。</p>
+          <p><strong>v0.4.3</strong>：对话摘要页从纯文本升级为结构化卡片（头像/平台标签/主题/关键词/建议待办），默认今日视图；修掉 get_store_dep 关闭全局单例导致 metrics 偶发 500 的隐性 bug；F5 刷新不再跳回首页。</p>
+          <p><strong>v0.4.2</strong>：Web 侧栏「消息中心」新增独立「对话摘要」实时页（30s 轮询），与钉钉 17:30 主动触达推送完全同源；主动触达支持自定义时刻。</p>
+          <p><strong>v0.4.1</strong>：公共记忆（scope=public）每轮对话自动召回并注入 system prompt，与 RAG 注入对称；移除 auth_middleware 中明文密码日志，CodeQL 告警清零。</p>
+          <p>给 Linkora 做了一套开源宣传图，嵌入 README、GitHub Pages 项目页和个人主页，深色/浅色双版本自动切换；顺手修了上下文组装里的发言人丢失 bug。</p>
+          <p><strong>Linkora v0.4.0</strong> 发布：认证迁移 pyjwt、出站 SSRF 默认拒绝、新增每日主动触达，并用 CI 护栏封死配置覆盖丢参数的事故路径。</p>
         </div>
       </div>
-
-      <div class="timeline-item" data-page-node-id="tV8Asast9rosmbCbCkKXn5">
-        <div class="timeline-date" data-page-node-id="xsUyvIA1yzN2DqSmmnyjJr">2026-07</div>
-        <div class="timeline-body" data-page-node-id="qa7jJ3Q0TBp3ZvJGrz4b0O">
-          <p data-page-node-id="hbDoSXAMNUGMDaEDZIRhMr">推进 <strong data-page-node-id="FhFZL3O1exERTjXjfn2SjB">数字克隆人</strong> 项目，基于 SQLite 沉淀近半年聊天记录，评估 Few-shot / LoRA / RAG / 混合四种技术路径。</p>
-          <p data-page-node-id="wppOj0K3AaSqbcFqrzdFsN">启动 <strong data-page-node-id="zmQsmpLZmvMva0Ghm2ZHkf">LookAway.app</strong> 简体中文汉化。</p>
+      <div class="timeline-item">
+        <div class="timeline-date">2026-07</div>
+        <div class="timeline-body">
+          <p>推进 <strong>数字克隆人</strong> 项目，基于 SQLite 沉淀近半年聊天记录，评估 Few-shot / LoRA / RAG / 混合四种技术路径。</p>
+          <p>启动 <strong>LookAway.app</strong> 简体中文汉化。</p>
         </div>
       </div>
-
-      <div class="timeline-item" data-page-node-id="KBYAwLGdkgVITCXfMd60MB">
-        <div class="timeline-date" data-page-node-id="ZAC3YQmUVxzjXvCGpUbSu4">2026-06</div>
-        <div class="timeline-body" data-page-node-id="zQJ0nyTNELeqFnJ3B0jE83">
-          <p data-page-node-id="Tgl2cID4KkQrmkH3ihOkEg">梳理 25 个钉钉 OA 审批表单模板，试点含「项目」字段表单的 API 批量管理。</p>
-          <p data-page-node-id="FcQpCiz0m5KIDbLH0K5hen">用 Whisper medium 处理会议录音，校准「曲总 / 老蔡 / 英雄传团 Top10」等专有术语映射。</p>
+      <div class="timeline-item">
+        <div class="timeline-date">2026-06</div>
+        <div class="timeline-body">
+          <p>梳理 25 个钉钉 OA 审批表单模板，试点含「项目」字段表单的 API 批量管理。</p>
+          <p>用 Whisper medium 处理会议录音，校准「曲总 / 老蔡 / 英雄传团 Top10」等专有术语映射。</p>
         </div>
       </div>
-
-      <div class="timeline-toggle-wrap">
-        <button class="timeline-toggle" id="timelineToggle" type="button" aria-expanded="false">查看更早的动态</button>
-      </div>
+    </div>
+    <div class="timeline-toggle-wrap">
+      <button class="timeline-toggle" id="timelineToggle" type="button" aria-expanded="false">查看更早的动态 <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
     </div>
   </section>
 
-  <!-- Projects -->
-  <section id="projects" data-page-node-id="6gGwGD7wHhLtjRNYYz157S">
+  <!-- Music -->
+  <section id="music" class="section section--music">
+    <div class="music-shell">
     <div class="section-head reveal">
-      <span class="section-no" aria-hidden="true">04</span>
-      <div>
-        <div class="section-label">Featured Projects</div>
-        <div class="section-title">精选项目</div>
-      </div>
+      <div class="section-eyebrow"><span class="section-index">04</span><span>Music</span></div>
+      <h2 class="section-title">音乐创作</h2>
+      <p class="section-sub">写代码之外的另一种表达。四首原创作品已上线番茄畅听 / 番茄音乐，点开就能听。</p>
     </div>
-    <div class="projects-grid reveal" data-page-node-id="IvO8NOo71Mro0GN6DfQ3t9">
-
-      <a href="https://github.com/0x0021/Linkora" class="project-card project-card--featured" target="_blank" rel="noopener" data-page-node-id="qSlWay7ICWIDsEHMFIBwOY">
-        <picture data-page-node-id="K40yS8sVqP9n7MTku74G8P">
-          <img class="card-banner card-banner--dark" src="assets/brand/linkora-hero-dark.png" alt="Linkora 灵桥 — 多平台 AI 智能连接中枢" loading="lazy" data-page-node-id="AOHQDU4osgH8qE9UJ6B1tl" />
-          <img class="card-banner card-banner--light" src="assets/brand/linkora-hero-light.png" alt="Linkora 灵桥 — 多平台 AI 智能连接中枢" loading="lazy" data-page-node-id="VjNXvOvxk6ovVyyAIl61Et" />
-        </picture>
-        <div class="card-body" data-page-node-id="o7EPC1StJaaYB56LvRlO2f">
-          <div class="card-header" data-page-node-id="stP8p380SxyZSbl5rIiy2F">
-            <div class="card-icon" style="background:var(--accent-dim)" data-page-node-id="CiC8pQIF7DSJgGXQEJp5xi">🌉</div>
-            <div data-page-node-id="5hluQyTrhOjIEjMoT5ptK8">
-              <div class="card-name" data-page-node-id="E83d753QfWhyP5cwUL8YxZ">Linkora 灵桥</div>
-              <div class="card-meta" data-page-node-id="UjJ5hLbik8tPjROHZBf7NE">Python · Multi-platform</div>
-            </div>
+      <div class="music-grid">
+        <article class="album-card reveal">
+          <div class="album-cover">
+            <img src="assets/cover/music-cloud-hello.webp" alt="我和云朵说你好 封面" width="800" height="800" loading="lazy" />
+            <a class="album-play" href="https://m.novelfm.com/s/9X-wYAUu92c/" target="_blank" rel="noopener" aria-label="在线试听：我和云朵说你好"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
-          <p class="card-desc" data-page-node-id="597jiioTJ1WOjqgBCYWPYG">企业级 AI 分身平台，接入钉钉/飞书/企微，读文档、调工具、自动处理群聊与私聊，懂得分何时交还真人。</p>
-          <div class="card-tags" data-page-node-id="WUA69TSzNfYkeHO3JMTr1N">
-            <span class="tag" data-page-node-id="lB5MCbjxE0Pt4PVZENAOZV">AI Agent</span>
-            <span class="tag green" data-page-node-id="NBRSCeScASeUFUXsQTGRaN">多平台</span>
+          <div class="album-body">
+            <div class="album-meta">2026 · Single</div>
+            <h3 class="album-title">我和云朵说你好</h3>
+            <div class="album-artist">me坤子</div>
+            <p class="album-desc">抬头看看蓝蓝天空，一朵白云向我飘——把小朋友和云朵打招呼的小快乐，写成了歌。</p>
+            <a class="album-link" href="https://m.novelfm.com/s/9X-wYAUu92c/" target="_blank" rel="noopener">在线试听 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
-        </div>
-      </a>
-
-      <a href="posts/lookaway-localization.html" class="project-card" rel="noopener" data-page-node-id="tIIzGxNpSu0byW5yfa83OR">
-        <div class="card-header" data-page-node-id="uEXaoJ3D6jRifO0OyhgChB">
-          <div class="card-icon" style="background:var(--green-dim)" data-page-node-id="PZin3a9PKJgv31K8Bry40D">👁</div>
-          <div data-page-node-id="5DblgTzKNuplh5uZmzW4FN">
-            <div class="card-name" data-page-node-id="xHWtpDFKANtyVsk2hIha0k">LookAway 简体中文汉化</div>
-            <div class="card-meta" data-page-node-id="raiaAFFNeVPcBHm0nK4b4O">Swift · macOS Localization</div>
+        </article>
+        <article class="album-card reveal">
+          <div class="album-cover">
+            <img src="assets/cover/music-on-the-way.webp" alt="还在路上 封面" width="800" height="800" loading="lazy" />
+            <a class="album-play" href="https://m.novelfm.com/s/x5WJ4EMpkQs/" target="_blank" rel="noopener" aria-label="在线试听：还在路上"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
-        </div>
-        <p class="card-desc" data-page-node-id="dqyd1cKuiSGQoe7z0FC3DG">把 macOS 护眼小工具 LookAway 完整汉化为简体中文，记录 nib 编辑、plutil 校验与本地化文件打包的全过程。</p>
-        <div class="card-tags" data-page-node-id="33lXuWxIT9RUjH1hlFnvvn">
-          <span class="tag" data-page-node-id="vvcLtwStlDgEsrt1ar2iE9">macOS</span>
-          <span class="tag green" data-page-node-id="uoznGC5YkxeGt7n9VC2bXe">本地化</span>
-        </div>
-      </a>
-
-      <a href="posts/multi-platform-adapter.html" class="project-card" rel="noopener" data-page-node-id="0UbEnMR0c3vpFuFrTxEtKk">
-        <div class="card-header" data-page-node-id="IOKRkqiUf6UHY9CUqYLsY7">
-          <div class="card-icon" style="background:rgba(210,153,34,0.12)" data-page-node-id="PsRfFzrSWg33CSJrAGNZgl">🔌</div>
-          <div data-page-node-id="oxhYDG7DHsFxenccHfQsHA">
-            <div class="card-name" data-page-node-id="1FtPxTfCHBMiRXkdPF8eoX">多平台 IM 适配器</div>
-            <div class="card-meta" data-page-node-id="E4SYIV9z5VoZTmtXRObwBB">Python · Adapter</div>
+          <div class="album-body">
+            <div class="album-meta">2026 · Single</div>
+            <h3 class="album-title">还在路上</h3>
+            <div class="album-artist">me坤子</div>
+            <p class="album-desc">「只要还在路上，一切就还来得及」——写给所有还没到站的人：走过晴天雨天，只要心里还留着一点光，就不怕夜太长。</p>
+            <a class="album-link" href="https://m.novelfm.com/s/x5WJ4EMpkQs/" target="_blank" rel="noopener">在线试听 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
-        </div>
-        <p class="card-desc" data-page-node-id="A09EyNPOGC1EYItzSVjjfK">一套 BaseIMAdapter 抽象吃下钉钉/飞书/企微三家，统一上下文隔离、平台门控与执行兜底，踩过的坑都写进了复盘。</p>
-        <div class="card-tags" data-page-node-id="bq6B45JnUAVR1uHt4y2AFF">
-          <span class="tag orange" data-page-node-id="jHLUMEg4IIO18TQywasoyk">IM</span>
-          <span class="tag" data-page-node-id="202AyvxNHENsPMz2ybFlDO">Python</span>
-        </div>
-      </a>
-
-      <a href="https://0x0021.github.io/ClashModule/" class="project-card" target="_blank" rel="noopener" data-page-node-id="clashmod-proj">
-        <div class="card-header">
-          <div class="card-icon" style="background:var(--accent-dim)">⚡</div>
-          <div>
-            <div class="card-name">ClashModule 代理模块库</div>
-            <div class="card-meta">Web · Clash / Loon / QX</div>
+        </article>
+        <article class="album-card reveal">
+          <div class="album-cover">
+            <img src="assets/cover/music-school-gate.webp" alt="风吹过校门口 封面" width="800" height="800" loading="lazy" />
+            <a class="album-play" href="https://m.novelfm.com/s/Ye1CVSqPIuA/" target="_blank" rel="noopener" aria-label="在线试听：风吹过校门口"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
-        </div>
-        <p class="card-desc">可莉插件中心模块的浏览器一键导入索引：搜索、标签筛选、分页浏览，点一下拉起 Clash / Loon / Quantumult X 导入，也支持复制链接手动导入，内置实时同步兜底。</p>
-        <div class="card-tags">
-          <span class="tag">代理</span>
-          <span class="tag green">工具</span>
-        </div>
-      </a>
-
-      <a href="accountflow-kit/index.html" class="project-card" rel="noopener" data-page-node-id="accountflow-proj">
-        <div class="card-header">
-          <div class="card-icon" style="background:var(--accent-dim)">⚙</div>
-          <div>
-            <div class="card-name">AccountFlow 账号生命周期管理平台</div>
-            <div class="card-meta">Python · IAM Automation</div>
+          <div class="album-body">
+            <div class="album-meta">2026 · Single</div>
+            <h3 class="album-title">风吹过校门口</h3>
+            <div class="album-artist">me坤子</div>
+            <p class="album-desc">「原来孩子长大的时候，没有什么特别的声音，只是有一天你不再回头」——校门口的风里，藏着一个爸爸看着你走远的小小怅惘。</p>
+            <a class="album-link" href="https://m.novelfm.com/s/Ye1CVSqPIuA/" target="_blank" rel="noopener">在线试听 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
-        </div>
-        <p class="card-desc">面向企业 IT 运维的账号与权限生命周期自动化管理平台。以 OA 审批为入口、以规则为驱动，将入职、离职与权限变更转化为可追踪、可审计的自动化执行任务。</p>
-        <div class="card-tags">
-          <span class="tag">自动化</span>
-          <span class="tag green">开源</span>
-        </div>
-      </a>
-
-      <a href="kun-ai-server/index.html" class="project-card" rel="noopener" data-page-node-id="kunaiserver-proj">
-        <div class="card-header">
-          <div class="card-icon" style="background:var(--green-dim)">🖥</div>
-          <div>
-            <div class="card-name">Kun AI Server</div>
-            <div class="card-meta">Termux · llama.cpp · GGUF</div>
+        </article>
+        <article class="album-card reveal">
+          <div class="album-cover">
+            <img src="assets/cover/music-chedaogou-no-ditch.webp" alt="车道沟没有沟 封面" width="800" height="800" loading="lazy" />
+            <a class="album-play" href="https://m.changdunovel.com/ug-lite-ssr/pages/music-share?book_id=7683839360508120088&amp;share_id=CXjx69fBxTCSfck_v_xZGfFmZ0mLD1MNCtBQH5r9NqA%3D&amp;share_channel=copy_link&amp;source_channel=link&amp;entrance=page&amp;share_timestamp=1789088538&amp;user_id=5cbf04071521d40c776a2c3d027b6ced&amp;did=ab7c56ebdfad4515febde040eabf66b5&amp;page_type=music-share&amp;app_id=8661" target="_blank" rel="noopener" aria-label="在线试听：车道沟没有沟"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
-        </div>
-        <p class="card-desc">把 Android 手机变成 7×24 小时局域网 OpenAI 兼容推理服务器，无需刷机、不解锁 Bootloader，内置 14 款多厂商 GGUF 模型目录，配套原生管理 App。</p>
-        <div class="card-tags">
-          <span class="tag green">边缘 AI</span>
-          <span class="tag">开源</span>
-        </div>
-      </a>
-
-      <a href="posts/rust-ping-release.html" class="project-card" rel="noopener" data-page-node-id="rustping-proj">
-        <div class="card-header">
-          <div class="card-icon" style="background:rgba(210,153,34,0.12)">📡</div>
-          <div>
-            <div class="card-name">rust-ping</div>
-            <div class="card-meta">Rust · ICMP · CLI</div>
+          <div class="album-body">
+            <div class="album-meta">2026 · Single</div>
+            <h3 class="album-title">车道沟没有沟</h3>
+            <div class="album-artist">me坤子</div>
+            <p class="album-desc">「车道沟没有沟，可晚霞掉进水里时，分明有一条回家的路。」——把城市的名字唱成一句错觉，送给所有站在岸边等日落的人。</p>
+            <a class="album-link" href="https://m.changdunovel.com/ug-lite-ssr/pages/music-share?book_id=7683839360508120088&amp;share_id=CXjx69fBxTCSfck_v_xZGfFmZ0mLD1MNCtBQH5r9NqA%3D&amp;share_channel=copy_link&amp;source_channel=link&amp;entrance=page&amp;share_timestamp=1789088538&amp;user_id=5cbf04071521d40c776a2c3d027b6ced&amp;did=ab7c56ebdfad4515febde040eabf66b5&amp;page_type=music-share&amp;app_id=8661" target="_blank" rel="noopener">在线试听 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
-        </div>
-        <p class="card-desc">用 Rust 写的跨平台 ping：命令行与 TOML 配置双通道，普通 / 颜色 / 表格三种输出，5 平台 CI 自动发版。踩过的 TUN 路由 Broken pipe、macOS 带 IP 头与 identifier 改写都记在文章里。</p>
-        <div class="card-tags">
-          <span class="tag">Rust</span>
-          <span class="tag orange">工具</span>
-          <span class="tag green">跨平台</span>
-        </div>
-      </a>
-
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- About -->
-  <section id="about" data-page-node-id="HLGt7GGFjYX0xN4FoNx2hu">
+  <section id="about" class="section">
     <div class="section-head reveal">
-      <span class="section-no" aria-hidden="true">05</span>
-      <div>
-        <div class="section-label">About</div>
-        <div class="section-title">关于我</div>
-      </div>
+      <div class="section-eyebrow"><span class="section-index">05</span><span>About</span></div>
+      <h2 class="section-title">关于我</h2>
+      <p class="section-sub">在技术与创造之间，持续把想法做成能用的东西。</p>
     </div>
-    <div class="about-grid reveal" data-page-node-id="PoT0Zu5AcbWd7aMQv2MUlN">
-      <div class="about-card" data-page-node-id="bfyMmmALi6NI7DFThEmeFy">
-        <h3 data-page-node-id="4n76izLx6g1i3aEFPbWUPv">🎯 专注领域</h3>
-        <ul data-page-node-id="YD9h1ySOsymeqoxupTAb1E">
-          <li data-page-node-id="U3eaikPBwiSpmw1yzVX9CF">AI 智能体 &amp; RAG 系统</li>
-          <li data-page-node-id="aec6EOnMvaa59eedKPwUMw">企业级 IM 平台集成</li>
-          <li data-page-node-id="zAnRikiY15c6DwyyBkuz2U">云原生与 DevOps 工具链</li>
-          <li data-page-node-id="oUXmAx9uFr6eA6pANxVDQf">网络安全与 VPN 方案</li>
-        </ul>
+    <div class="about-layout">
+      <div class="about-lead reveal">
+        <p class="about-lead__kicker">0x0021 / 坤子</p>
+        <h3>把复杂问题拆解成系统，把重复工作交给机器。</h3>
+        <p>做工程，也做独立开发。关注 AI Agent 与自动化、RAG 与知识系统、网络与基础设施，习惯从真实问题出发，把反复踩过的坑沉淀成可复用的工具与文章。</p>
+        <p>这里记录开源项目、技术研究和开发日志；偶尔也写歌。</p>
+        <div class="about-lead__links">
+          <a href="https://github.com/0x0021" target="_blank" rel="noopener" class="btn btn-primary">GitHub @0x0021 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a href="#projects" class="btn btn-secondary">浏览全部项目</a>
+        </div>
       </div>
-      <div class="about-card" data-page-node-id="qOKq1FEffi480nQ47B5eDx">
-        <h3 data-page-node-id="dxOsMDfNI4cNMlLP6Ugt3Y">🛠 技术栈</h3>
-        <ul data-page-node-id="ed4kIN7oZYCzcjcgoGqgq2">
-          <li data-page-node-id="lyXnbPwHsO7OuRo6SLPNsj">Python / Go / TypeScript</li>
-          <li data-page-node-id="erZfAoeoHmqWkoE0CRdtAU">Docker / K8s / CI/CD</li>
-          <li data-page-node-id="1uwmaTwjU9VvWxoNwIHhUC">PostgreSQL / Redis / SQLite</li>
-          <li data-page-node-id="DkAEusVtGdUHa2zkvaNyCZ">DingTalk / Feishu / WeCom SDK</li>
-        </ul>
-      </div>
-      <div class="about-card" data-page-node-id="SyCFr9mURCaIiEcKuIhvBR">
-        <h3 data-page-node-id="i29Hij3G9AydBxs2z7YBH9">📫 联系</h3>
-        <ul data-page-node-id="U0dLbay78IhXvbSeaPzu2D">
-          <li data-page-node-id="1Ss7DmHJcWGGETlWKYj3Q3">GitHub：<a href="https://github.com/0x0021" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none" data-page-node-id="Fd7ArPphSYbfzCJIkXRhnT">@0x0021</a></li>
-          <li data-page-node-id="mY1LLQWUbXQR50E6rmpmLF">开源项目、技术文章都在上面持续更新</li>
-          <li data-page-node-id="LGoNsxKqFX2JQl6Nu7YZJr">欢迎就 AI 智能体 / IM 集成交流想法</li>
-        </ul>
+      <div class="about-grid">
+        <div class="about-panel reveal">
+          <h3 class="about-panel__title">专注领域</h3>
+          <ul class="about-panel__list">
+            <li>AI 智能体 &amp; RAG 系统</li>
+            <li>企业级 IM 平台集成</li>
+            <li>云原生与 DevOps 工具链</li>
+            <li>网络安全与 VPN 方案</li>
+          </ul>
+        </div>
+        <div class="about-panel reveal">
+          <h3 class="about-panel__title">技术栈</h3>
+          <ul class="about-panel__list">
+            <li>Python / Go / TypeScript</li>
+            <li>Docker / K8s / CI/CD</li>
+            <li>PostgreSQL / Redis / SQLite</li>
+            <li>DingTalk / Feishu / WeCom SDK</li>
+          </ul>
+        </div>
+        <div class="about-panel reveal">
+          <h3 class="about-panel__title">联系</h3>
+          <ul class="about-panel__list">
+            <li>GitHub：<a href="https://github.com/0x0021" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">@0x0021</a></li>
+            <li>开源项目、技术文章都在上面持续更新</li>
+            <li>欢迎就 AI 智能体 / IM 集成交流想法</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
+
 </main>
 
-<footer data-page-node-id="TIBvkl2YuKrZ6TC4uIAM1v">
-  <p data-page-node-id="jJBb1ULDbJ0AljCc2IX6vv">© 2026 坤子 · Built with ☕ and open source · <a href="https://github.com/0x0021" target="_blank" rel="noopener" data-page-node-id="YePMv0tTfvBSbfsehTKR8c">GitHub</a> · <a href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener">代理模块库</a></p>
-</footer>
-
-<!-- 回到顶部（带进度环） -->
-<button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部" data-page-node-id="WmP9iSCPFaVXZ4O2Qe7DbF">
-  <svg class="to-top__ring" viewBox="0 0 44 44" aria-hidden="true" data-page-node-id="HANcYCp5wzkGPG9OR1vRdb">
-    <circle class="to-top__track" cx="22" cy="22" r="19" data-page-node-id="LhXeajXCSHln0JXyrWNkRP"></circle>
-    <circle class="to-top__bar" cx="22" cy="22" r="19" id="toTopBar" data-page-node-id="AwtxokUkDFhPvVKIB7Uln3"></circle>
-  </svg>
-  <span class="to-top__arrow" data-page-node-id="M3rId27FqSC1mw9T4lRTQH">↑</span>
-</button>
-
-<!-- 移动端底部导航 -->
-<nav class="mobile-nav" aria-label="底部导航" data-page-node-id="4Z4ei8W2PiclrjFHI8oxs2">
-  <a href="#blog" data-page-node-id="Iqk0fGFuZ6oHXw89taPLUs"><i aria-hidden="true">≡</i><span data-page-node-id="i3qbVEICuRksGr2vvqQBLE">文章</span></a>
-  <a href="#timeline" data-page-node-id="0VHgv1SxsiCxixJ7Od2AWO"><i aria-hidden="true">◷</i><span data-page-node-id="KDGV4hdd5tj1B5MOuxOG26">动态</span></a>
-  <a href="#projects" data-page-node-id="OA5nT5kNx8l8j7ko5UVlqW"><i aria-hidden="true">◈</i><span data-page-node-id="NM1vBOXsbbLW24BGCoTqBi">项目</span></a>
-  <a href="#about" data-page-node-id="1q5zNFTH75H9YSFTJimQ1r"><i aria-hidden="true">@</i><span data-page-node-id="ivvLcuGYCiwCHozsg8xTQ8">关于</span></a>
-  <button id="mobileMore" class="mobile-nav__more" type="button" aria-expanded="false" aria-controls="moreSheet" aria-label="更多" data-page-node-id="YlZxhginAjQIesQ5EYMvtH"><i aria-hidden="true">···</i><span data-page-node-id="351zEXWCKMii9sDXrHdzFQ">更多</span></button>
-</nav>
-
-<!-- 移动端"更多"面板 -->
-<div class="more-sheet" id="moreSheet" role="dialog" aria-modal="true" aria-labelledby="moreSheetTitle" data-page-node-id="RnJfdcw2b6hJ7jN9NxuYIW">
-  <div class="more-sheet__backdrop" data-close-sheet data-page-node-id="kACJIkUrmf1GDHaNnZeFZW"></div>
-  <div class="more-sheet__panel" data-page-node-id="TLIUQfKRjzG1MXaXaJy6XD">
-    <div class="more-sheet__handle" aria-hidden="true" data-page-node-id="sbOLQghTv0HPlThSmdwNyu"></div>
-    <div class="more-sheet__title" id="moreSheetTitle" data-page-node-id="3d141Q8tiNVMcSZY48f7V2">更多</div>
-    <div class="more-sheet__list" data-page-node-id="aiGAOjH25PMjAX5gzaF1zR">
-      <button type="button" class="more-sheet__item" data-sheet-action="top" data-page-node-id="CzW128kbmxCp4sVpwpm1Np">
-        <span class="more-sheet__icon" aria-hidden="true" data-page-node-id="3XCEXvwEkI6V0MqsHKcB4i">↑</span>
-        <span class="more-sheet__label" data-page-node-id="AV5QPSDkI4E2rQFzLJ5Ewk">回到顶部</span>
-        <span class="more-sheet__hint" data-page-node-id="w0VxqR6ew0yHFn38QahZ04">TOP</span>
-      </button>
-      <a class="more-sheet__item" href="#music" data-page-node-id="9lmH8FziyVb6B4uIAQ1FG2">
-        <span class="more-sheet__icon" aria-hidden="true" data-page-node-id="DyhEtm1BATMh4fM96MCXtD">♪</span>
-        <span class="more-sheet__label" data-page-node-id="MnBqgqtYeL5FHGCwxmRKtV">我的音乐</span>
-        <span class="more-sheet__hint" data-page-node-id="hKMGycWvI6hCWC2NF6N6uS">MUSIC</span>
-      </a>
-      <a class="more-sheet__item" href="https://github.com/0x0021" target="_blank" rel="noopener" data-page-node-id="L1nyQZGstJJiAG2bweCF82">
-        <span class="more-sheet__icon" aria-hidden="true" data-page-node-id="jloY70o7tcB4gEU3fdBZ0z">↗</span>
-        <span class="more-sheet__label" data-page-node-id="JDBjgJpoZvAQvdwDCz9s6s">GitHub 仓库</span>
-        <span class="more-sheet__hint" data-page-node-id="WMqnP0bOpL5ya557DF7jM0">@0x0021</span>
-      </a>
-      <button type="button" class="more-sheet__item" data-sheet-action="theme" data-page-node-id="LDpW8wFJCQgq58FMZrQtpE">
-        <span class="more-sheet__icon theme" id="sheetThemeIcon" aria-hidden="true" data-page-node-id="w6Zpcw4PGKHAHEEmYcDi8I">◐</span>
-        <span class="more-sheet__label" id="sheetThemeLabel" data-page-node-id="xqq0wh21TLfFkAsbjovI0s">主题模式</span>
-        <span class="more-sheet__hint" id="sheetThemeHint" data-page-node-id="NA6OdifuT4PcE9wKHEQxQJ">自动</span>
-      </button>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>© 2026 0x0021 / 坤子 · Built with ☕ and open source</p>
+    <div class="footer-links">
+      <a href="https://github.com/0x0021" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://0x0021.github.io/ClashModule/" target="_blank" rel="noopener">代理模块库</a>
+      <a href="#top">回到顶部</a>
     </div>
   </div>
-</div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部">
+  <svg class="to-top__ring" viewBox="0 0 44 44" aria-hidden="true">
+    <circle class="to-top__track" cx="22" cy="22" r="19" />
+    <circle class="to-top__bar" cx="22" cy="22" r="19" id="toTopBar" />
+  </svg>
+  <span class="to-top__arrow" aria-hidden="true">↑</span>
+</button>
 
 <script src="assets/main.js"></script>
 </body>

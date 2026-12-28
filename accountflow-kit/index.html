@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-home="1">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AccountFlow — 审批驱动的账号自动维护框架</title>
+<meta name="description" content="把 OA 审批 → 建号/停号 → 自动同意 → 通知抽成业务无关骨架。适配器加插件即可接入自己的系统，附一份给 agent 的二次开发提示词模板。" />
+<meta property="og:title" content="AccountFlow — 审批驱动的账号自动维护框架" />
+<meta property="og:description" content="业务无关的账号生命周期编排内核：四协议、幂等账本、延迟队列、Web 控制台，以及给 agent 的二次开发提示词模板。" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#15171c" />
+<script src="../assets/theme.js"></script>
+<style>
+/* ==========================================================================
+   AccountFlow · Product Landing
+   与 0x0021.github.io 共享「macOS Material」设计语言：柔光 / 毛玻璃 / 发丝边框
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  color-scheme: dark;
+  --bg: #15171c;
+  --glow-1: rgba(10, 132, 255, .20);
+  --glow-2: rgba(56, 189, 248, .16);
+  --glow-3: rgba(124, 92, 220, .14);
+  --surface: rgba(44, 47, 56, .50);
+  --surface-hi: rgba(60, 64, 75, .60);
+  --surface-solid: #1e2128;
+  --nav-bg: rgba(26, 28, 34, .72);
+  --line: rgba(255, 255, 255, .09);
+  --line-strong: rgba(255, 255, 255, .16);
+  --inset-hi: inset 0 1px 0 rgba(255, 255, 255, .07);
+  --ink: #f2f3f6;
+  --ink-2: #a9afbc;
+  --ink-3: #767e8c;
+  --accent: #0a84ff;
+  --accent-2: #38bdf8;
+  --accent-dim: rgba(10, 132, 255, .14);
+  --green: #10b981;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.16), 0 2px 8px rgba(0,0,0,.10);
+  --shadow: 0 2px 8px rgba(0,0,0,.18), 0 14px 34px rgba(0,0,0,.22);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,.24), 0 32px 72px rgba(0,0,0,.32);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --r-lg: 22px;
+  --maxw: 1140px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eceef2;
+  --glow-1: rgba(10, 132, 255, .20);
+  --glow-2: rgba(56, 189, 248, .26);
+  --glow-3: rgba(168, 132, 226, .20);
+  --surface: rgba(255, 255, 255, .62);
+  --surface-hi: rgba(255, 255, 255, .84);
+  --surface-solid: #ffffff;
+  --nav-bg: rgba(250, 251, 253, .76);
+  --line: rgba(0, 0, 0, .08);
+  --line-strong: rgba(0, 0, 0, .15);
+  --inset-hi: inset 0 1px 0 rgba(255, 255, 255, .88);
+  --ink: #1d1f24;
+  --ink-2: #59606d;
+  --ink-3: #878e9b;
+  --accent: #0071e3;
+  --accent-2: #0a9bd8;
+  --accent-dim: rgba(0, 113, 227, .11);
+  --green: #009e68;
+  --shadow-sm: 0 1px 2px rgba(20,28,44,.06), 0 2px 8px rgba(20,28,44,.05);
+  --shadow: 0 2px 8px rgba(20,28,44,.07), 0 14px 34px rgba(20,28,44,.09);
+  --shadow-lg: 0 8px 24px rgba(20,28,44,.10), 0 32px 72px rgba(20,28,44,.14);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  position: relative; min-height: 100vh; font-family: var(--font);
+  font-size: 15px; line-height: 1.7; background: var(--bg); color: var(--ink);
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  transition: background-color .3s, color .3s;
+}
+body::before {
+  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(46% 38% at 18% 12%, var(--glow-1), transparent 70%),
+    radial-gradient(42% 36% at 86% 8%, var(--glow-2), transparent 72%),
+    radial-gradient(48% 42% at 52% 92%, var(--glow-3), transparent 74%);
+  filter: blur(30px); opacity: .9;
+}
+::selection { background: var(--accent-dim); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.wrap { width: min(100% - 40px, var(--maxw)); margin-inline: auto; }
+.mono { font-family: var(--mono); }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--nav-bg); backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  width: min(100% - 40px, var(--maxw)); margin-inline: auto; height: 62px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.02em; font-size: 15px; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(145deg, var(--accent-2), var(--accent));
+  color: #fff; box-shadow: 0 4px 12px var(--accent-dim), var(--inset-hi);
+}
+.brand-mark svg { width: 18px; height: 18px; }
+.brand small { color: var(--ink-3); font-weight: 450; font-size: 12px; margin-left: 2px; }
+.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-links a, .nav-links button {
+  padding: 6px 11px; border-radius: 9px; font-size: 13px; color: var(--ink-2);
+  border: 1px solid transparent; background: transparent; transition: .2s var(--ease);
+}
+.nav-links a:hover, .nav-links button:hover { color: var(--ink); background: var(--surface-hi); }
+.nav-links .nav-cta {
+  color: #fff; background: var(--accent); border-color: transparent;
+  font-weight: 600; margin-left: 4px;
+}
+.nav-links .nav-cta:hover { background: var(--accent-2); color: #fff; transform: translateY(-1px); }
+.theme-toggle { font-size: 16px !important; line-height: 1; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 600;
+  border: 1px solid var(--line-strong); background: var(--surface);
+  box-shadow: var(--shadow-sm), var(--inset-hi);
+  transition: transform .22s var(--ease), background .22s, box-shadow .22s;
+}
+.btn:hover { transform: translateY(-2px); background: var(--surface-hi); box-shadow: var(--shadow); }
+.btn-primary {
+  background: linear-gradient(145deg, var(--accent-2), var(--accent)); color: #fff; border-color: transparent;
+  box-shadow: 0 6px 20px var(--accent-dim), var(--inset-hi);
+}
+.btn-primary:hover { background: linear-gradient(145deg, var(--accent), var(--accent-2)); color: #fff; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 72px 0 58px; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px;
+  border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .02em;
+  color: var(--accent); background: var(--accent-dim); border: 1px solid var(--line);
+}
+.eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.hero h1 {
+  margin: 22px 0 18px; font-size: clamp(32px, 4.3vw, 50px); line-height: 1.18;
+  letter-spacing: -.035em; font-weight: 750;
+}
+.hero h1 .grad {
+  background: linear-gradient(105deg, var(--accent-2), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-lead { font-size: 16px; line-height: 1.8; color: var(--ink-2); max-width: 540px; }
+.hero-lead strong { color: var(--ink); font-weight: 600; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 38px;
+  padding-top: 26px; border-top: 1px solid var(--line);
+}
+.stat b { display: block; font-size: 22px; letter-spacing: -.03em; font-weight: 700; line-height: 1.25; }
+.stat span { font-size: 11.5px; color: var(--ink-3); }
+
+/* ---------- Terminal showcase ---------- */
+.showcase { position: relative; }
+.showcase::before {
+  content: ""; position: absolute; width: 86%; height: 76%; top: 8%; left: 7%;
+  border-radius: 50%; background: radial-gradient(circle, var(--glow-1), transparent 68%);
+  filter: blur(28px); z-index: -1;
+}
+.terminal {
+  border-radius: var(--r-lg); overflow: hidden; background: var(--surface-solid);
+  border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg), var(--inset-hi);
+}
+.terminal-bar {
+  display: flex; align-items: center; gap: 10px; padding: 11px 16px;
+  border-bottom: 1px solid var(--line); background: var(--surface-hi);
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
+}
+.terminal-dots { display: flex; gap: 6px; margin-right: 4px; }
+.terminal-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.terminal-dots i:first-child { background: #ff5f57; }
+.terminal-dots i:nth-child(2) { background: #febc2e; }
+.terminal-dots i:nth-child(3) { background: #28c840; }
+.terminal-body {
+  padding: 20px 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.95;
+  color: var(--ink-2); overflow-x: auto;
+}
+.terminal-body .p { color: var(--accent); }
+.terminal-body .g { color: var(--green); }
+.terminal-body .dim { color: var(--ink-3); }
+.flow {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+  margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line); text-align: center;
+}
+.flow span {
+  font-family: var(--mono); font-size: 11px; color: var(--ink-2);
+  padding: 6px 2px; border-radius: 8px; background: var(--surface-hi);
+}
+.flow i { display: none; }
+
+/* ---------- Section ---------- */
+.section { padding: 64px 0; }
+.section + .section { border-top: 1px solid var(--line); }
+.sec-head { margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.03em; line-height: 1.25; }
+.sec-head p { margin-top: 8px; color: var(--ink-2); font-size: 14.5px; }
+
+/* ---------- Features ---------- */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card {
+  padding: 22px; border-radius: var(--r-lg); background: var(--surface);
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm), var(--inset-hi);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: transform .28s var(--ease), background .28s, box-shadow .28s;
+}
+.card:hover { transform: translateY(-3px); background: var(--surface-hi); box-shadow: var(--shadow); }
+.f-icon {
+  width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--accent-dim); color: var(--accent); margin-bottom: 14px;
+  border: 1px solid var(--line);
+}
+.f-icon svg { width: 19px; height: 19px; }
+.card h3 { font-size: 15px; font-weight: 650; margin-bottom: 6px; letter-spacing: -.01em; }
+.card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; text-wrap: pretty; }
+
+/* ---------- Steps / Quick start ---------- */
+.code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.code-card {
+  border-radius: var(--r-lg); background: var(--surface-solid); border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm), var(--inset-hi); overflow: hidden;
+}
+.code-head {
+  display: flex; align-items: center; justify-content: space-between; padding: 12px 16px;
+  border-bottom: 1px solid var(--line); background: var(--surface-hi);
+}
+.code-head span { font-size: 12.5px; font-weight: 650; }
+.copy-btn {
+  font-size: 11.5px; padding: 4px 10px; border-radius: 8px; color: var(--ink-2);
+  background: var(--surface); border: 1px solid var(--line); transition: .2s;
+}
+.copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+pre {
+  padding: 18px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px;
+  line-height: 1.85; color: var(--ink-2);
+}
+pre .c { color: var(--ink-3); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.step {
+  padding: 22px; border-radius: var(--r-lg); background: var(--surface);
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm), var(--inset-hi);
+}
+.step-no {
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+  color: var(--accent); margin-bottom: 10px;
+}
+.step h3 { font-size: 15px; font-weight: 650; margin-bottom: 6px; }
+.step p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+.step code {
+  font-family: var(--mono); font-size: 12px; padding: 1px 5px; border-radius: 5px;
+  background: var(--accent-dim); color: var(--accent);
+}
+
+/* ---------- Footer ---------- */
+footer { padding: 32px 0 44px; border-top: 1px solid var(--line); }
+.foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--ink-3); }
+.foot-inner a:hover { color: var(--accent); }
+
+/* ---------- Reveal ---------- */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation-duration: .001ms !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+  .hero { padding-top: 48px; }
+  .showcase { order: -1; }
+  .features, .steps { grid-template-columns: repeat(2, 1fr); }
+  .nav-links a:not(.nav-cta):not(.theme-toggle) { display: none; }
+}
+@media (max-width: 640px) {
+  .wrap, .nav-inner { width: min(100% - 32px, var(--maxw)); }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .features, .code-grid, .steps { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: repeat(3, 1fr); }
+  .hero-cta .btn { flex: 1; }
+  .section { padding: 48px 0; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="主导航">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h11M4 12h16M4 17h8"/><circle cx="19" cy="7" r="2"/><circle cx="16" cy="17" r="2"/>
+        </svg>
+      </span>
+      AccountFlow <small>/ 0x0021</small>
+    </a>
+    <div class="nav-links">
+      <a href="#features">特性</a>
+      <a href="#extend">二次开发</a>
+      <a href="#start">快速开始</a>
+      <a class="nav-cta" href="https://github.com/0x0021/accountflow-kit" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题" title="切换主题">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Open Source · MIT</div>
+        <h1>审批一到，<br /><span class="grad">账号自己到位</span></h1>
+        <p class="hero-lead">
+          <strong>AccountFlow</strong> 把「OA 审批 → 建号/停号 → 自动同意 → 结果通知」抽成一层业务无关骨架。
+          幂等账本、状态机、延迟队列、Web 控制台都已经写好，你只需要接自己的 OA 和账号系统。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/0x0021/accountflow-kit" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            查看开源仓库
+          </a>
+          <a class="btn" href="https://github.com/0x0021/accountflow-kit/blob/main/PROMPT_TEMPLATE.md" target="_blank" rel="noopener">提示词模板 ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>4 个</b><span>核心协议</span></div>
+          <div class="stat"><b>0 处</b><span>业务耦合</span></div>
+          <div class="stat"><b>7 项</b><span>内核单测</span></div>
+          <div class="stat"><b>1 份</b><span>Agent 提示词</span></div>
+        </div>
+      </div>
+
+      <div class="showcase">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>accountflow-kit — dry-run</span>
+          </div>
+          <div class="terminal-body"><span class="p">$</span> python3 main.py --config config.yaml --dry-run --once
+
+<span class="dim">[accountflow]</span> dry_run=True  auto_approve=True
+<span class="dim">[core.engine]</span> 已启用插件: your_account | 数据源: your_oa
+<span class="dim">[core.engine]</span> 命中插件: your_account → 预览建号
+<span class="g">[core.engine]</span> 本轮完成: 待办 3 | 处理 1 | 跳过 2 | 失败 0</div>
+        </div>
+        <div class="flow" aria-label="处理流程">
+          <span>拉待办</span><span>匹配</span><span>执行</span><span>补审批</span><span>通知</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>框架管流程，你管业务</h2>
+        <p>核心目录不含任何公司、OA 或账号系统知识，换一套环境不改内核。</p>
+      </div>
+      <div class="features">
+        <article class="card reveal">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg></div>
+          <h3>四个协议解耦</h3>
+          <p>WorkSource / ApprovalSink / Notifier / AccountHandler，新增系统只加实现，不改入口。</p>
+        </article>
+        <article class="card reveal">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h3>幂等与状态机</h3>
+          <p>done / skipped / waiting / failed / account_done。动作成功但审批失败时，下轮只补审批，不重复建号。</p>
+        </article>
+        <article class="card reveal">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>通用延迟队列</h3>
+          <p>「等人进组织」「到日期再停用」这类延后动作由引擎统一入队和推进。</p>
+        </article>
+        <article class="card reveal">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h10M7 13h6"/></svg></div>
+          <h3>开箱即用的外围</h3>
+          <p>Web 控制台、增量实时日志、运行期设置、SQLite 账本与 Docker Compose 都已备好。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Extend -->
+  <section class="section" id="extend">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>三步接进自己的环境</h2>
+        <p>更省事的办法：把仓库里的 PROMPT_TEMPLATE.md 填好占位符，直接交给 agent。</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div class="step-no">01 / ADAPTER</div>
+          <h3>对接 OA 与通知</h3>
+          <p>写 <code>adapters/&lt;your_oa&gt;.py</code>，实现拉待办、取详情、同意审批、发通知。仓库里有一份脱敏参考实现。</p>
+        </div>
+        <div class="step">
+          <div class="step-no">02 / PLUGIN</div>
+          <h3>对接账号系统</h3>
+          <p>写 <code>plugins/&lt;your_plugin&gt;.py</code>，实现 <code>matches()</code> 与 <code>execute()</code>。一张单可以联动多个系统。</p>
+        </div>
+        <div class="step">
+          <div class="step-no">03 / CONFIG</div>
+          <h3>填配置，先预览</h3>
+          <p>在 <code>config.yaml</code> 里指定适配器与插件，凭据只放 <code>.env</code>，先 <code>--dry-run</code> 再灰度上线。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick start -->
+  <section class="section" id="start">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>快速开始</h2>
+        <p>Python 3.10+，零外部服务依赖即可跑内核测试与预览。</p>
+      </div>
+      <div class="code-grid reveal">
+        <div class="code-card">
+          <div class="code-head"><span>① 本地跑起来</span><button class="copy-btn" type="button" data-copy="deploy">复制</button></div>
+          <pre id="deploy"><span class="c"># 克隆并验证内核</span>
+git clone https://github.com/0x0021/accountflow-kit.git
+cd accountflow-kit
+python3 -m pytest tests -q
+
+<span class="c"># 预览模式跑一轮</span>
+cp config.example.yaml config.yaml
+python3 main.py --config config.yaml --dry-run --once</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>② 交给 agent 改造</span><button class="copy-btn" type="button" data-copy="agent">复制</button></div>
+          <pre id="agent"><span class="c"># 把提示词填好占位符，贴给 agent</span>
+打开 PROMPT_TEMPLATE.md
+替换 {{OA系统}} / {{账号系统}} / {{字段映射}}
+
+<span class="c"># 部署</span>
+cp .env.example .env   # 只在这里放凭据
+docker compose up -d --build</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 0x0021 · AccountFlow · MIT License</span>
+    <span><a href="../index.html">← 返回博客</a> &nbsp;·&nbsp; <a href="https://github.com/0x0021/accountflow-kit" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/0x0021" target="_blank" rel="noopener">0x0021</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.dataset.copy);
+      if (!el) return;
+      var text = el.textContent;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+  });
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

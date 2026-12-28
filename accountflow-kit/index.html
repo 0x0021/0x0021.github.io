@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AccountFlow — 审批驱动的账号自动维护框架</title>
-<meta name="description" content="把 OA 审批 → 建号/停号 → 自动同意 → 通知抽成业务无关骨架。适配器加插件即可接入自己的系统，附一份给 agent 的二次开发提示词模板。" />
+<meta name="description" content="OA 审批过来，按规则建号、停号、同意审批、发通知。编排和账本已经写好，接自己的 OA 和账号系统只需补适配器和插件。附一份给 agent 的二次开发提示词模板。" />
 <meta property="og:title" content="AccountFlow — 审批驱动的账号自动维护框架" />
-<meta property="og:description" content="业务无关的账号生命周期编排内核：四协议、幂等账本、延迟队列、Web 控制台，以及给 agent 的二次开发提示词模板。" />
+<meta property="og:description" content="接上自己的 OA 和账号系统，剩下的交给它。附 agent 二次开发提示词模板。" />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#15171c" />
 <script src="../assets/theme.js"></script>
@@ -158,15 +158,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: linear-gradient(105deg, var(--accent-2), var(--accent));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero-lead { font-size: 16px; line-height: 1.8; color: var(--ink-2); max-width: 540px; }
+.hero-lead { font-size: 16px; line-height: 1.85; color: var(--ink-2); max-width: 540px; }
 .hero-lead strong { color: var(--ink); font-weight: 600; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hero-stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 38px;
-  padding-top: 26px; border-top: 1px solid var(--line);
+.hero-meta {
+  margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 12px; color: var(--ink-3);
 }
-.stat b { display: block; font-size: 22px; letter-spacing: -.03em; font-weight: 700; line-height: 1.25; }
-.stat span { font-size: 11.5px; color: var(--ink-3); }
 
 /* ---------- Terminal showcase ---------- */
 .showcase { position: relative; }
@@ -205,7 +203,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-family: var(--mono); font-size: 11px; color: var(--ink-2);
   padding: 6px 2px; border-radius: 8px; background: var(--surface-hi);
 }
-.flow i { display: none; }
 
 /* ---------- Section ---------- */
 .section { padding: 64px 0; }
@@ -230,7 +227,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .f-icon svg { width: 19px; height: 19px; }
 .card h3 { font-size: 15px; font-weight: 650; margin-bottom: 6px; letter-spacing: -.01em; }
-.card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; text-wrap: pretty; }
+.card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.75; text-wrap: pretty; }
+
+/* ---------- Screenshots ---------- */
+.shots { display: flex; flex-direction: column; gap: 28px; max-width: 980px; margin-inline: auto; }
+.shot { display: block; }
+.shot-frame {
+  border-radius: var(--r-lg); overflow: hidden; background: var(--surface-solid);
+  border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg), var(--inset-hi);
+}
+.shot-bar {
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+  border-bottom: 1px solid var(--line); background: var(--surface-hi);
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
+}
+.shot-frame img { display: block; width: 100%; height: auto; }
+.shot-cap { margin-top: 10px; font-size: 13px; color: var(--ink-3); text-align: center; }
 
 /* ---------- Steps / Quick start ---------- */
 .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -263,7 +275,7 @@ pre .c { color: var(--ink-3); }
   color: var(--accent); margin-bottom: 10px;
 }
 .step h3 { font-size: 15px; font-weight: 650; margin-bottom: 6px; }
-.step p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+.step p { font-size: 13.5px; color: var(--ink-2); line-height: 1.75; }
 .step code {
   font-family: var(--mono); font-size: 12px; padding: 1px 5px; border-radius: 5px;
   background: var(--accent-dim); color: var(--accent);
@@ -293,7 +305,6 @@ footer { padding: 32px 0 44px; border-top: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
   .wrap, .nav-inner { width: min(100% - 32px, var(--maxw)); }
-  .hero-stats { grid-template-columns: repeat(2, 1fr); }
   .features, .code-grid, .steps { grid-template-columns: 1fr; }
   .flow { grid-template-columns: repeat(3, 1fr); }
   .hero-cta .btn { flex: 1; }
@@ -314,9 +325,10 @@ footer { padding: 32px 0 44px; border-top: 1px solid var(--line); }
       AccountFlow <small>/ 0x0021</small>
     </a>
     <div class="nav-links">
-      <a href="#features">特性</a>
-      <a href="#extend">二次开发</a>
-      <a href="#start">快速开始</a>
+      <a href="#shots">界面</a>
+      <a href="#features">做了什么</a>
+      <a href="#extend">怎么接</a>
+      <a href="#start">跑起来</a>
       <a class="nav-cta" href="https://github.com/0x0021/accountflow-kit" target="_blank" rel="noopener">GitHub ↗</a>
       <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题" title="切换主题">◐</button>
     </div>
@@ -329,24 +341,20 @@ footer { padding: 32px 0 44px; border-top: 1px solid var(--line); }
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow"><span class="dot"></span> Open Source · MIT</div>
-        <h1>审批一到，<br /><span class="grad">账号自己到位</span></h1>
+        <h1>OA 审批过了，<br /><span class="grad">账号自己建好、停掉</span></h1>
         <p class="hero-lead">
-          <strong>AccountFlow</strong> 把「OA 审批 → 建号/停号 → 自动同意 → 结果通知」抽成一层业务无关骨架。
-          幂等账本、状态机、延迟队列、Web 控制台都已经写好，你只需要接自己的 OA 和账号系统。
+          干的是同一件事：审批单过来，按规则建号、停号、点同意、发通知。
+          难的地方是每家 OA 和账号系统都不一样。<strong>AccountFlow</strong> 把编排和账本单独抽出来，
+          你只写接自己系统的那两块。
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://github.com/0x0021/accountflow-kit" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            查看开源仓库
+            开源仓库
           </a>
-          <a class="btn" href="https://github.com/0x0021/accountflow-kit/blob/main/PROMPT_TEMPLATE.md" target="_blank" rel="noopener">提示词模板 ↓</a>
+          <a class="btn" href="https://github.com/0x0021/accountflow-kit/blob/main/PROMPT_TEMPLATE.md" target="_blank" rel="noopener">提示词模板 ↗</a>
         </div>
-        <div class="hero-stats">
-          <div class="stat"><b>4 个</b><span>核心协议</span></div>
-          <div class="stat"><b>0 处</b><span>业务耦合</span></div>
-          <div class="stat"><b>7 项</b><span>内核单测</span></div>
-          <div class="stat"><b>1 份</b><span>Agent 提示词</span></div>
-        </div>
+        <div class="hero-meta">Python 3.10+ · SQLite · Docker · MIT</div>
       </div>
 
       <div class="showcase">
@@ -369,33 +377,65 @@ footer { padding: 32px 0 44px; border-top: 1px solid var(--line); }
     </div>
   </section>
 
+  <!-- Screenshots -->
+  <section class="section" id="shots">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>跑起来长这样</h2>
+        <p>下面三张截自一套实际在跑的控制台。姓名、账号、部门都换成了占位值。</p>
+      </div>
+      <div class="shots">
+        <a href="assets/overview.png" class="shot" target="_blank" rel="noopener">
+          <div class="shot-frame">
+            <div class="shot-bar"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>运行概览 · 工单状态与统计</span></div>
+            <img src="assets/overview.png" alt="AccountFlow 运行概览界面" loading="lazy" />
+          </div>
+          <div class="shot-cap">每天处理了多少、卡在哪儿，一眼看完</div>
+        </a>
+        <a href="assets/events.png" class="shot" target="_blank" rel="noopener">
+          <div class="shot-frame">
+            <div class="shot-bar"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>操作明细 · 按工单聚合</span></div>
+            <img src="assets/events.png" alt="AccountFlow 操作明细界面" loading="lazy" />
+          </div>
+          <div class="shot-cap">一张单走了哪些系统、哪一步跳过，都在一张卡里</div>
+        </a>
+        <a href="assets/logs.png" class="shot" target="_blank" rel="noopener">
+          <div class="shot-frame">
+            <div class="shot-bar"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>实时日志 · 增量读取与过滤</span></div>
+            <img src="assets/logs.png" alt="AccountFlow 实时日志界面" loading="lazy" />
+          </div>
+          <div class="shot-cap">出问题按关键字和级别捞日志，不用登服务器</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Features -->
   <section class="section" id="features">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>框架管流程，你管业务</h2>
-        <p>核心目录不含任何公司、OA 或账号系统知识，换一套环境不改内核。</p>
+        <h2>框架里没有你们公司的东西</h2>
       </div>
       <div class="features">
         <article class="card reveal">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg></div>
-          <h3>四个协议解耦</h3>
-          <p>WorkSource / ApprovalSink / Notifier / AccountHandler，新增系统只加实现，不改入口。</p>
+          <h3>四个接口</h3>
+          <p>拉单、点审批、发通知、干业务，各是一个协议。换 OA 或换账号系统，只补对应实现，入口不用动。</p>
         </article>
         <article class="card reveal">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-          <h3>幂等与状态机</h3>
-          <p>done / skipped / waiting / failed / account_done。动作成功但审批失败时，下轮只补审批，不重复建号。</p>
+          <h3>不会重复干活</h3>
+          <p>每一步都记进 SQLite。账号建好了但审批没点上，下一轮只补审批，不重复建号、不重发密码。</p>
         </article>
         <article class="card reveal">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>通用延迟队列</h3>
-          <p>「等人进组织」「到日期再停用」这类延后动作由引擎统一入队和推进。</p>
+          <h3>等人、等日期</h3>
+          <p>入职等人进组织、离职等日期到，统一进延迟队列，到点再跑，不用自己写定时任务。</p>
         </article>
         <article class="card reveal">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h10M7 13h6"/></svg></div>
-          <h3>开箱即用的外围</h3>
-          <p>Web 控制台、增量实时日志、运行期设置、SQLite 账本与 Docker Compose 都已备好。</p>
+          <h3>带了个控制台</h3>
+          <p>看工单、查实时日志、改运行参数，Docker Compose 拉起来就能用。凭据只走 .env。</p>
         </article>
       </div>
     </div>
@@ -405,24 +445,24 @@ footer { padding: 32px 0 44px; border-top: 1px solid var(--line); }
   <section class="section" id="extend">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>三步接进自己的环境</h2>
-        <p>更省事的办法：把仓库里的 PROMPT_TEMPLATE.md 填好占位符，直接交给 agent。</p>
+        <h2>接进来的顺序</h2>
+        <p>懒得自己摸的话，把仓库里的 <code class="mono">PROMPT_TEMPLATE.md</code> 填上占位符，整段贴给 agent 就行。</p>
       </div>
       <div class="steps reveal">
         <div class="step">
           <div class="step-no">01 / ADAPTER</div>
-          <h3>对接 OA 与通知</h3>
-          <p>写 <code>adapters/&lt;your_oa&gt;.py</code>，实现拉待办、取详情、同意审批、发通知。仓库里有一份脱敏参考实现。</p>
+          <h3>写适配器</h3>
+          <p><code>adapters/&lt;your_oa&gt;.py</code>：拉待办、取详情、点同意、发通知。仓库里放了一份脱敏参考实现，常见坑都标在注释里。</p>
         </div>
         <div class="step">
           <div class="step-no">02 / PLUGIN</div>
-          <h3>对接账号系统</h3>
-          <p>写 <code>plugins/&lt;your_plugin&gt;.py</code>，实现 <code>matches()</code> 与 <code>execute()</code>。一张单可以联动多个系统。</p>
+          <h3>写插件</h3>
+          <p><code>plugins/&lt;your_plugin&gt;.py</code>：判断这张单归不归自己管、该做什么。一张单可以同时挂几个插件。</p>
         </div>
         <div class="step">
           <div class="step-no">03 / CONFIG</div>
           <h3>填配置，先预览</h3>
-          <p>在 <code>config.yaml</code> 里指定适配器与插件，凭据只放 <code>.env</code>，先 <code>--dry-run</code> 再灰度上线。</p>
+          <p><code>config.yaml</code> 里填适配器名和插件名，密码放 <code>.env</code>。先 <code>--dry-run</code> 跑几轮，确认没问题再放开。</p>
         </div>
       </div>
     </div>
@@ -432,13 +472,12 @@ footer { padding: 32px 0 44px; border-top: 1px solid var(--line); }
   <section class="section" id="start">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>快速开始</h2>
-        <p>Python 3.10+，零外部服务依赖即可跑内核测试与预览。</p>
+        <h2>先跑一下</h2>
       </div>
       <div class="code-grid reveal">
         <div class="code-card">
-          <div class="code-head"><span>① 本地跑起来</span><button class="copy-btn" type="button" data-copy="deploy">复制</button></div>
-          <pre id="deploy"><span class="c"># 克隆并验证内核</span>
+          <div class="code-head"><span>本地试</span><button class="copy-btn" type="button" data-copy="deploy">复制</button></div>
+          <pre id="deploy"><span class="c"># 克隆，跑内核测试</span>
 git clone https://github.com/0x0021/accountflow-kit.git
 cd accountflow-kit
 python3 -m pytest tests -q
@@ -448,13 +487,12 @@ cp config.example.yaml config.yaml
 python3 main.py --config config.yaml --dry-run --once</pre>
         </div>
         <div class="code-card">
-          <div class="code-head"><span>② 交给 agent 改造</span><button class="copy-btn" type="button" data-copy="agent">复制</button></div>
-          <pre id="agent"><span class="c"># 把提示词填好占位符，贴给 agent</span>
-打开 PROMPT_TEMPLATE.md
-替换 {{OA系统}} / {{账号系统}} / {{字段映射}}
+          <div class="code-head"><span>交给 agent 改</span><button class="copy-btn" type="button" data-copy="agent">复制</button></div>
+          <pre id="agent"><span class="c"># 打开 PROMPT_TEMPLATE.md，替换占位符</span>
+{{OA系统}} / {{账号系统}} / {{字段映射}}
 
 <span class="c"># 部署</span>
-cp .env.example .env   # 只在这里放凭据
+cp .env.example .env   # 凭据只放这里
 docker compose up -d --build</pre>
         </div>
       </div>

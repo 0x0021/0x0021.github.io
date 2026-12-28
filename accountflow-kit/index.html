@@ -10,6 +10,68 @@
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#15171c" />
 <script src="../assets/theme.js"></script>
+<script>
+/* 配色 + 日间/夜间/自动三态；首屏同步执行，刷新无闪烁。
+   主题键与主站一致（kp-theme），配色独立（af-accent）。 */
+(function () {
+  'use strict';
+  var TK = 'kp-theme', AK = 'af-accent';
+  var MODES = ['auto', 'light', 'dark'];
+  var ACCENTS = ['blue', 'indigo', 'purple', 'cyan', 'green', 'amber'];
+  var NAMES = {blue: '湛蓝', indigo: '靛青', purple: '雅紫', cyan: '碧青', green: '翠绿', amber: '琥珀'};
+  function read(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+  function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function resolve(m) {
+    if (m === 'auto') return window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return m;
+  }
+  function apply() {
+    var mode = read(TK, 'auto');
+    if (MODES.indexOf(mode) < 0) mode = 'auto';
+    var actual = resolve(mode);
+    var root = document.documentElement;
+    root.setAttribute('data-theme-mode', mode);
+    if (actual === 'light') root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', actual === 'light' ? '#f7f8fa' : '#12151b');
+    var acc = read(AK, 'blue');
+    if (ACCENTS.indexOf(acc) < 0) acc = 'blue';
+    root.setAttribute('data-accent', acc);
+    syncUI(mode, acc);
+  }
+  function syncUI(mode, acc) {
+    document.querySelectorAll('.ap-mode').forEach(function (b) {
+      var on = b.dataset.mode === mode;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.className = 'ap-mode' + (on ? ' on' : '');
+    });
+    document.querySelectorAll('.ap-swatch').forEach(function (b) {
+      var on = b.dataset.accent === acc;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.title = '配色：' + NAMES[b.dataset.accent] + (on ? '（当前）' : '');
+    });
+  }
+  window.setThemeMode = function (m) { write(TK, m); apply(); };
+  window.setAccent = function (a) { write(AK, a); apply(); };
+  window.toggleTheme = function () {
+    var cur = read(TK, 'auto');
+    write(TK, MODES[(MODES.indexOf(cur) + 1) % MODES.length]);
+    apply();
+  };
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: light)');
+    var onChange = function () { if (read(TK, 'auto') === 'auto') apply(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+  var q = new URLSearchParams(location.search);
+  if (q.get('accent') && ACCENTS.indexOf(q.get('accent')) >= 0) write(AK, q.get('accent'));
+  if (q.get('theme') && MODES.indexOf(q.get('theme')) >= 0) write(TK, q.get('theme'));
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { syncUI(read(TK, 'auto'), read(AK, 'blue')); });
+})();
+</script>
 <style>
 /* ==========================================================================
    AccountFlow · Enterprise Product Page
@@ -64,6 +126,18 @@
   --nav-bg: rgba(247, 248, 250, .88);
 }
 
+/* 配色轴：与明暗模式正交，每款含明暗两套令牌 */
+:root[data-accent="indigo"] { --accent: #7c86ff; --accent-soft: rgba(124,134,255,.13); --accent-border: rgba(124,134,255,.36); }
+[data-theme="light"][data-accent="indigo"] { --accent: #4338ca; --accent-soft: rgba(67,56,202,.08); --accent-border: rgba(67,56,202,.28); }
+:root[data-accent="purple"] { --accent: #b47cff; --accent-soft: rgba(180,124,255,.13); --accent-border: rgba(180,124,255,.36); }
+[data-theme="light"][data-accent="purple"] { --accent: #7e22ce; --accent-soft: rgba(126,34,206,.08); --accent-border: rgba(126,34,206,.28); }
+:root[data-accent="cyan"] { --accent: #38c8d8; --accent-soft: rgba(56,200,216,.13); --accent-border: rgba(56,200,216,.36); }
+[data-theme="light"][data-accent="cyan"] { --accent: #0e7490; --accent-soft: rgba(14,116,144,.08); --accent-border: rgba(14,116,144,.28); }
+:root[data-accent="green"] { --accent: #34d399; --accent-soft: rgba(52,211,153,.13); --accent-border: rgba(52,211,153,.36); }
+[data-theme="light"][data-accent="green"] { --accent: #047857; --accent-soft: rgba(4,120,87,.08); --accent-border: rgba(4,120,87,.28); }
+:root[data-accent="amber"] { --accent: #f5a524; --accent-soft: rgba(245,165,36,.13); --accent-border: rgba(245,165,36,.36); }
+[data-theme="light"][data-accent="amber"] { --accent: #b45309; --accent-soft: rgba(180,83,9,.08); --accent-border: rgba(180,83,9,.28); }
+
 html { scroll-behavior: smooth; }
 body {
   font-family: var(--font); font-size: 15px; line-height: 1.75;
@@ -104,6 +178,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: #fff; background: var(--accent); font-weight: 600; margin-left: 8px;
 }
 .nav-links .nav-cta:hover { color: #fff; background: var(--accent); opacity: .9; }
+.appearance { display: flex; align-items: center; gap: 6px; margin-left: 6px; }
+.ap-swatch {
+  width: 14px; height: 14px; border-radius: 50%; padding: 0;
+  border: 2px solid transparent; background: var(--sw);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+.ap-swatch[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
+[data-theme="light"] .ap-swatch[data-accent="blue"] { --sw: #0b63d6; }
+[data-theme="light"] .ap-swatch[data-accent="indigo"] { --sw: #4338ca; }
+[data-theme="light"] .ap-swatch[data-accent="purple"] { --sw: #7e22ce; }
+[data-theme="light"] .ap-swatch[data-accent="cyan"] { --sw: #0e7490; }
+[data-theme="light"] .ap-swatch[data-accent="green"] { --sw: #047857; }
+[data-theme="light"] .ap-swatch[data-accent="amber"] { --sw: #b45309; }
+.ap-sep { width: 1px; height: 16px; background: var(--border); margin: 0 4px; }
+.ap-mode {
+  min-width: 26px; height: 26px; padding: 0 5px; border-radius: 6px;
+  font-size: 13px; line-height: 1; color: var(--ink-3);
+  background: transparent; border: 1px solid transparent;
+}
+.ap-mode:hover { color: var(--ink); background: var(--surface-2); }
+.ap-mode.on { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); }
 .theme-toggle { font-size: 15px !important; line-height: 1; }
 
 /* ---------- Buttons ---------- */
@@ -322,8 +417,12 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--border); }
   .wrap, .nav-inner { width: min(100% - 32px, var(--maxw)); }
   .nav-inner { gap: 8px; }
   .brand small { display: none; }
-  .nav-links a:not(.nav-cta):not(.theme-toggle) { display: none; }
+  .nav-links > a:not(.nav-cta) { display: none; }
   .nav-links .nav-cta { margin-left: 0; padding: 6px 9px; }
+  .appearance { gap: 4px; margin-left: 0; }
+  .ap-swatch { width: 12px; height: 12px; }
+  .ap-sep { margin: 0 2px; }
+  .ap-mode { min-width: 22px; padding: 0 3px; font-size: 12px; }
   .grid-4, .grid-3, .grid-2, .flow-grid { grid-template-columns: 1fr; }
   .hero { padding: 44px 0; }
   .section { padding: 46px 0; }
@@ -351,7 +450,18 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--border); }
       <a href="#architecture">技术架构</a>
       <a href="#deploy">部署与接入</a>
       <a class="nav-cta" href="https://github.com/0x0021/accountflow-kit" target="_blank" rel="noopener">GitHub ↗</a>
-      <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题" title="切换主题">◐</button>
+      <div class="appearance" role="group" aria-label="外观设置">
+        <button class="ap-swatch" type="button" data-accent="blue" style="--sw:#4c9aff" onclick="setAccent('blue')" aria-label="配色：湛蓝" title="配色：湛蓝"></button>
+        <button class="ap-swatch" type="button" data-accent="indigo" style="--sw:#7c86ff" onclick="setAccent('indigo')" aria-label="配色：靛青" title="配色：靛青"></button>
+        <button class="ap-swatch" type="button" data-accent="purple" style="--sw:#b47cff" onclick="setAccent('purple')" aria-label="配色：雅紫" title="配色：雅紫"></button>
+        <button class="ap-swatch" type="button" data-accent="cyan" style="--sw:#38c8d8" onclick="setAccent('cyan')" aria-label="配色：碧青" title="配色：碧青"></button>
+        <button class="ap-swatch" type="button" data-accent="green" style="--sw:#34d399" onclick="setAccent('green')" aria-label="配色：翠绿" title="配色：翠绿"></button>
+        <button class="ap-swatch" type="button" data-accent="amber" style="--sw:#f5a524" onclick="setAccent('amber')" aria-label="配色：琥珀" title="配色：琥珀"></button>
+        <span class="ap-sep" aria-hidden="true"></span>
+        <button class="ap-mode" type="button" data-mode="auto" onclick="setThemeMode('auto')" aria-label="自动主题" title="跟随系统">◐</button>
+        <button class="ap-mode" type="button" data-mode="light" onclick="setThemeMode('light')" aria-label="日间模式" title="日间模式">☀</button>
+        <button class="ap-mode" type="button" data-mode="dark" onclick="setThemeMode('dark')" aria-label="夜间模式" title="夜间模式">☾</button>
+      </div>
     </div>
   </div>
 </nav>

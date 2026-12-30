@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Linkora v1.1.1：能听懂语音消息了 · 0x0021</title>
+<meta name="description" content="灵桥 Linkora v1.1.1：同事发来的语音消息在本地转成文字再交给分身理解和回复，基于 TinyASR 中文模型，离线运行，不上传第三方。" />
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<div class="post-progress" aria-hidden="true"></div>
+
+<nav>
+  <a href="../index.html" class="nav-brand">0x0021</a>
+  <div class="nav-links">
+    <a href="../index.html#blog">文章</a>
+    <a href="../index.html#timeline">动态</a>
+    <a href="../index.html#projects">项目</a>
+    <a href="https://github.com/0x0021" target="_blank" rel="noopener">GitHub</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">◑</button>
+  </div>
+</nav>
+
+<main class="post has-toc">
+    <aside class="toc" aria-label="目录"></aside>
+  <a class="post-back" href="../index.html">← 返回博客</a>
+  <header class="post-header">
+    <div class="post-meta">2026-12-30 · 发布记录</div>
+    <h1>Linkora v1.1.1：能听懂语音消息了</h1>
+    <div class="post-tags">
+      <span class="tag">AI Agent</span>
+      <span class="tag green">v1.1.1</span>
+      <span class="tag">语音转写</span>
+    </div>
+  </header>
+
+  <article class="post-content">
+    <p>这个版本只加了一件事：同事发来的语音消息，分身现在能听懂并接着回复了。</p>
+
+    <h2>怎么工作的</h2>
+    <p>收到语音后先在本地转成文字，再按普通消息交给分身理解。用的是 TinyASR 的简体中文模型，整条链路离线跑，语音不上传第三方服务。钉钉的 AMR、飞书的 OPUS，以及常见的 mp3、m4a 都能解；几秒钟的语音通常不到半秒转完。</p>
+    <p>下载或转写失败不会卡住收消息，只是跳过这条语音，其余流程照常。默认开启，想关掉可以在各平台 poller 下设 <code>voice_asr_enabled: false</code>。</p>
+
+    <h2>升级注意</h2>
+    <p>服务器上需要装 <code>ffmpeg</code>，并跑一次 <code>bash scripts/setup_tinyasr.sh</code> 准备模型和本地程序。用 <code>install-ubuntu.sh</code> 部署的话这两步已经自动带上，更新重启即可。模型文件放在 <code>data/models/tinyasr/</code>，不进 git。</p>
+
+    <h2>延伸阅读</h2>
+    <ul>
+      <li><a href="https://github.com/0x0021/Linkora/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">完整变更日志（CHANGELOG）</a></li>
+      <li><a href="https://github.com/0x0021/Linkora/releases/tag/v1.1.1" target="_blank" rel="noopener">GitHub Release v1.1.1</a></li>
+      <li><a href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">项目源码</a></li>
+    </ul>
+  </article>
+  <footer class="post-footer">
+    <a class="post-back" href="../index.html">← 返回博客</a>
+  </footer>
+</main>
+<script src="../assets/main.js"></script>
+</body>
+</html>

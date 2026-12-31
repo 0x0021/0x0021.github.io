@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Linkora v1.1.3：回复不再复读，面板不再断流 · 0x0021</title>
+<meta name="description" content="灵桥 Linkora v1.1.3：拦截回复内部自复读并流式去重，收紧上下文与知识库注入，修复管理台实时刷新断流，顺手处理安全告警。" />
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<div class="post-progress" aria-hidden="true"></div>
+
+<nav>
+  <a href="../index.html" class="nav-brand">0x0021</a>
+  <div class="nav-links">
+    <a href="../index.html#blog">文章</a>
+    <a href="../index.html#timeline">动态</a>
+    <a href="../index.html#projects">项目</a>
+    <a href="https://github.com/0x0021" target="_blank" rel="noopener">GitHub</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">◑</button>
+  </div>
+</nav>
+
+<main class="post has-toc">
+  <aside class="toc" aria-label="目录"></aside>
+  <a class="post-back" href="../index.html">← 返回博客</a>
+  <header class="post-header">
+    <div class="post-meta">2026-12-31 · 发布记录</div>
+    <h1>Linkora v1.1.3：回复不再复读，面板不再断流</h1>
+    <div class="post-tags">
+      <span class="tag">AI Agent</span>
+      <span class="tag green">v1.1.3</span>
+      <span class="tag">稳定性</span>
+      <span class="tag">Web 管理台</span>
+    </div>
+  </header>
+
+  <article class="post-content">
+    <p>这一版没有新功能，主要是把最近发现的几个毛病修掉：模型偶尔自己跟自己复读、长对话下容易被无关资料带偏、管理台实时刷新偶尔断开。</p>
+
+    <h2>回复不再自己跟自己复读</h2>
+    <p>模型偶尔会卡壳，把同一句话换个说法连发好几遍，看起来像坏掉了。现在检测到回复内部在复读，会自动撤回并重试一次；流式输出途中的重复句也会先去重，不会再满屏刷重复内容。</p>
+
+    <h2>说话更克制，少被无关内容带偏</h2>
+    <p>给模型看的上下文做了一轮瘦身。长对话里会优先保住最近、最关键的指令，不会越聊越忘；检索知识库时更挑剔，不相关的文档不会再硬塞进回答，查不到就直说或者反问一句，而不是照着不相干的资料硬编。</p>
+    <p>顺手也把单次请求能带的内容放宽了一些，给对话留的空间更宽裕。</p>
+
+    <h2>仪表盘不再断流</h2>
+    <p>实时看板以前每隔几秒就会掉一下连接，Safari 上表现为「网络连接已中断」，实时日志和消息流会漏掉一拍。现在连接留得更久了，错开了轮询节奏，看起来顺畅多了。</p>
+
+    <h2>安全与依赖更新</h2>
+    <p>在线试转写失败时只显示通用提示，不再把内部报错带到页面上；升级了几个前端开发依赖，修掉对应的安全告警。语音功能本身没有改动。</p>
+
+    <h2>升级说明</h2>
+    <p>这次没有配置格式变更，拉取新版本重启即可。</p>
+
+    <h2>延伸阅读</h2>
+    <ul>
+      <li><a href="https://github.com/0x0021/Linkora/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">完整变更日志（CHANGELOG）</a></li>
+      <li><a href="https://github.com/0x0021/Linkora/releases/tag/v1.1.3" target="_blank" rel="noopener">GitHub Release v1.1.3</a></li>
+      <li><a href="https://github.com/0x0021/Linkora" target="_blank" rel="noopener">项目源码</a></li>
+    </ul>
+  </article>
+  <footer class="post-footer">
+    <a class="post-back" href="../index.html">← 返回博客</a>
+  </footer>
+</main>
+<script src="../assets/main.js"></script>
+</body>
+</html>

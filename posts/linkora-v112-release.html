@@ -41,22 +41,22 @@
 
     <h2>模型状态页：一张卡片看清语音转写</h2>
     <p>模型状态页新增了 TinyASR 卡片，<code>ffmpeg</code>、本地程序、模型文件和 VAD 逐项检查，缺什么会在卡片里直接提示安装命令。卡片底部可以选一段本地音频现场试转写，走的是真实的 ffmpeg → tinyasr-cli 链路，结果和耗时会直接显示出来。</p>
-    <p><img src="../assets/posts/linkora-v112/models-asr.png" alt="模型状态页的语音转写卡片，显示依赖全部就绪与试转写结果" width="1152" height="772" loading="lazy" /></p>
+    <p><img src="../assets/posts/linkora-v112/models-asr.png" alt="模型状态页的语音转写卡片，显示依赖全部就绪与试转写结果" loading="lazy" /></p>
     <p style="text-align:center;font-size:13px;color:var(--text-3);margin:-18px 0 26px">模型状态页的 TinyASR 卡片，上传一段音频就能现场试转写</p>
 
     <h2>设置页：三平台一起生效</h2>
     <p>系统配置的「轮询高级」里新增了语音转写区块，开关、识别语言、单步超时、模型目录和 CLI 路径都能在这里改。保存时会同步写入钉钉、飞书、企微各平台的 poller，不用再逐个平台翻配置。</p>
-    <p><img src="../assets/posts/linkora-v112/settings-voice.png" alt="设置页轮询高级中的语音转写区块" width="1724" height="476" loading="lazy" /></p>
+    <p><img src="../assets/posts/linkora-v112/settings-voice.png" alt="设置页轮询高级中的语音转写区块" loading="lazy" /></p>
     <p style="text-align:center;font-size:13px;color:var(--text-3);margin:-18px 0 26px">「轮询高级」里的语音转写区块</p>
 
     <h2>消息记录：转写单独成块</h2>
     <p>语音消息的转写结果现在渲染成独立的引用块，和普通文本区分开；没有转写文本的语音会标出「未转写」，不会再出现空白气泡。会话列表的预览也顺手修了：以前最后一条是语音时会露出 <code>[语音消息](mediaId=…)</code> 这种原始占位，现在直接显示「🎙 转写摘要」。</p>
-    <p><img src="../assets/posts/linkora-v112/messages-voice.png" alt="消息记录中语音转写的引用块与未转写标记" width="2000" height="1250" loading="lazy" /></p>
+    <p><img src="../assets/posts/linkora-v112/messages-voice.png" alt="消息记录中语音转写的引用块与未转写标记" loading="lazy" /></p>
     <p style="text-align:center;font-size:13px;color:var(--text-3);margin:-18px 0 26px">消息记录里的语音转写块，以及没有转写文本时的弱提示</p>
 
     <h2>仪表盘：多了一枚语音状态胶囊</h2>
     <p>系统概览的能力胶囊里加了「语音」：TinyASR 就绪、未就绪、未启用三种状态一眼可见，没就绪时显示警告色，点一下可以直接跳到模型状态页。</p>
-    <p><img src="../assets/posts/linkora-v112/dashboard-voice.png" alt="仪表盘能力胶囊中的语音状态" width="2000" height="917" loading="lazy" /></p>
+    <p><img src="../assets/posts/linkora-v112/dashboard-voice.png" alt="仪表盘能力胶囊中的语音状态" loading="lazy" /></p>
     <p style="text-align:center;font-size:13px;color:var(--text-3);margin:-18px 0 26px">仪表盘系统概览里的「语音 TinyASR 就绪」胶囊</p>
 
     <h2>升级说明</h2>
